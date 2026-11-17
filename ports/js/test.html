@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gl1-seq JS conformance</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1d2125; --muted: #5b6570; --ok: #1f7a3d; --bad: #b3261e; --panel: #f4f5f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181b; --fg: #e3e6e9; --muted: #9aa4ad; --ok: #6fcf8f; --bad: #ff8a80; --panel: #1f2327; }
+  }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 24px 16px; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 16px; }
+  #status { font-weight: 600; color: var(--fg); }
+  #status.ok { color: var(--ok); }
+  #status.bad { color: var(--bad); }
+  pre { background: var(--panel); padding: 12px 14px; border-radius: 6px; overflow-x: auto; font: 13px/1.45 ui-monospace, monospace; }
+</style>
+<script>
+  // a module that fails to load or parse never runs: report that too
+  window.addEventListener("error", function (ev) {
+    var out = document.getElementById("report");
+    if (out && !out.dataset.final) {
+      out.textContent += "ERROR " + (ev.message || "script error") + " (" + (ev.filename || "") + ":" + (ev.lineno || "") + ")\nFAIL 1";
+      out.dataset.final = "1";
+      fetch("/__report", { method: "POST", body: out.textContent }).catch(function () {});
+    }
+  });
+</script>
+</head>
+<body>
+<main>
+  <h1>gl1-seq v3: JavaScript port conformance</h1>
+  <p>Runs every group of <code>tests/vectors/core_vectors.json</code>, <code>layer_vectors.json</code>,
+     <code>extra_vectors.json</code> and <code>splice_vectors.json</code>, the Python cross-check, decoder fuzz,
+     certificate fuzz and history fixtures, and self-tests. Serve the repository root over HTTP and open
+     <code>/ports/js/test.html</code>.</p>
+  <p id="status">running...</p>
+  <pre id="report"></pre>
+</main>
+<script type="module">
+  import { runAll, report } from "./test/run.mjs";
+  const status = document.getElementById("status");
+  const out = document.getElementById("report");
+  try {
+    const R = await runAll();
+    out.textContent = report(R);
+    status.textContent = R.failed ? `FAIL ${R.failed}` : "ALL PASS";
+    status.className = R.failed ? "bad" : "ok";
+  } catch (e) {
+    out.textContent = "ERROR " + ((e && e.stack) || e) + "\nFAIL 1";
+    status.textContent = "FAIL 1";
+    status.className = "bad";
+  }
+  out.dataset.final = "1";
+  // run_tests.sh waits for this; opened by hand from any static server, the request just fails
+  fetch("/__report", { method: "POST", body: out.textContent }).catch(() => {});
+</script>
+</body>
+</html>

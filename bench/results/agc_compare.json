@@ -1,0 +1,25 @@
+{
+ "samples": 17,
+ "length": 46709983,
+ "gl1seq": {
+  "object_bytes": 137749712,
+  "build_s": 108.4360911370004,
+  "add_one_s": 5.882028263000393,
+  "read_200_ranges_s": 0.04476526600046782,
+  "proof_binary_bytes_mean": 7793.34,
+  "verify_ms_mean": 0.9033474200259661
+ },
+ "agc": {
+  "archive_bytes": 11351712,
+  "build_s": 14.441174507001051,
+  "add_one_s": 3.002601444000902,
+  "read_200_ranges_s": 2.055599170000278,
+  "read_200_ranges_one_call_s": 0.06417477799914195,
+  "coordinates": "0-based inclusive",
+  "commands": [
+   "agc create -o c.agc ref.fa hap00.fa hap01.fa hap02.fa hap03.fa hap04.fa hap05.fa hap06.fa hap07.fa hap08.fa hap09.fa hap10.fa hap11.fa hap12.fa hap13.fa hap14.fa hap15.fa"
+  ],
+  "threads": 1,
+  "threads_note": "run without -t; AGC 3.2.5's default on the benchmark machine is one thread (agc create prints 'default: 1')"
+ }
+}

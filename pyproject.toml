@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gl1seq"
+version = "5.11.18"
+description = "Verifiable, versioned biological sequences: one content id everywhere, git-like history at base resolution, and EVM verification without precompiles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Unlicense"}
+authors = [{name = "gl1-seq contributors"}]
+keywords = ["bioinformatics", "genomics", "sequence", "merkle", "content-defined chunking",
+            "refget", "version control", "evm", "verifiable computation", "mcp", "ai agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: The Unlicense (Unlicense)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pycryptodome>=3.18",     # Keccak-256; a pure-Python fallback is used if it is missing
+]
+
+[project.optional-dependencies]
+chain = ["eth-account>=0.10"]                        # sign uploads locally (plans need nothing)
+evm = ["vyper==0.4.3", "pyrevm>=0.3.7", "eth-abi>=5"] # compile and test the contracts
+bench = ["zstandard>=0.22"]                           # baselines in bench/b1, bench/b2
+
+[project.scripts]
+gsq = "gl1seq.cli:main"
+
+[tool.setuptools]
+packages = ["gl1seq", "gl1seq.genome"]

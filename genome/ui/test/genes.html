@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<script type="module">
+// Headless check of the genes engine (src/genes.mjs) against gl1seq/genome/genes.py: genome/ui/check.py
+// serves a pack with genes and /genes_expected.json, what Python computes from the same pack (every
+// transcript's protein; every genome's haplotypes' consequences; six frames of a window). Results go
+// to document.title as JSON.
+import { PackSource } from "../src/sources.mjs";
+import { Model } from "../src/genome.mjs";
+import { protein, consequence, sixFrames, translate, lengths } from "../src/genes.mjs";
+import { hapConsequence } from "../src/genes_ui.mjs";
+
+// what the page does: read only a gene's exons (three bases each side) and pass only the edits near them
+function exonPieces(ref, g) {
+  const ivs = [];
+  for (const t of g.transcripts) for (const [s, e] of t.exons) ivs.push([Math.max(ref.start, s - 3), Math.min(ref.start + ref.codes.length, e + 3)]);
+  ivs.sort((a, b) => a[0] - b[0]);
+  const m = [];
+  for (const [s, e] of ivs) { const l = m[m.length - 1]; if (l && s <= l[1]) l[1] = Math.max(l[1], e); else m.push([s, e]); }
+  const pieces = m.map(([s, e]) => [s, e, ref.codes.slice(s - ref.start, e - ref.start)]);
+  return { get(a, b) { const p = pieces.find(([s, e]) => s <= a && b <= e); if (!p) throw new Error(`slice ${a}-${b} outside the exons`); return p[2].subarray(a - p[0], b - p[0]); } };
+}
+
+const q = new URLSearchParams(location.search);
+const out = { ok: false, checks: {}, mismatches: [] };
+try {
+  const want = await (await fetch(q.get("expected") || "/genes_expected.json")).json();
+  const src = await PackSource.fromUrl(q.get("pack"));
+  const m = await new Model(src).open();
+  let proteins = 0, consequences = 0, sparseSame = 0;
+  for (const [chrom, genes] of Object.entries(want.genes)) {
+    const layer = await m.genes(chrom);
+    if (!layer) throw new Error("no gene layer for " + chrom);
+    if (layer.length !== genes.length) out.mismatches.push(`${chrom}: ${layer.length} genes, Python ${genes.length}`);
+    const span = [Math.min(...layer.map((g) => g.start)) - 2, Math.max(...layer.map((g) => g.end)) + 2];
+    const a = Math.max(0, span[0]), b = Math.min(m.member(chrom).n, span[1]);
+    const ref = { codes: await m.sequence(chrom, a, b), start: a };
+    const edits = {};
+    for (const g of m.genomes) for (const [hap, x] of await m.haplotypes(g, chrom)) edits[`${g.name}/${hap}`] = x.edits;
+    layer.forEach((g, gi) => {
+      const w = genes[gi];
+      if (g.id !== w.id || g.symbol !== w.symbol) out.mismatches.push(`${chrom} gene ${gi}: ${g.id} ${g.symbol}, Python ${w.id} ${w.symbol}`);
+      const sparse = exonPieces(ref, g);
+      g.transcripts.forEach((t, ti) => {
+        const wt = w.transcripts[ti];
+        const p = protein(ref, g, t);
+        proteins++;
+        if (p !== wt.protein) out.mismatches.push(`${g.symbol} ${t.id}: protein differs (${p.slice(0, 30)} / ${wt.protein.slice(0, 30)})`);
+        if (protein(sparse, g, t) !== p) out.mismatches.push(`${g.symbol} ${t.id}: the protein from the exons alone differs`);
+        if (lengths(t).aa !== wt.aa) out.mismatches.push(`${g.symbol} ${t.id}: ${lengths(t).aa} residues, Python ${wt.aa}`);
+        for (const [key, e] of Object.entries(edits)) {
+          const c = consequence(ref, e, g, t);
+          const wc = wt.consequences[key];
+          consequences++;
+          if (!wc || c.class !== wc.class || c.hgvs !== wc.hgvs || (c.splice || 0) !== wc.splice)
+            out.mismatches.push(`${g.symbol} ${t.id} ${key}: ${c.class} ${c.hgvs} ${c.splice}, Python ${wc && wc.class} ${wc && wc.hgvs} ${wc && wc.splice}`);
+          const c2 = hapConsequence(sparse, g, t, e);
+          if (c2.class !== c.class || c2.hgvs !== c.hgvs || (c2.splice || 0) !== (c.splice || 0))
+            out.mismatches.push(`${g.symbol} ${t.id} ${key}: from the edits near the exons ${c2.class} ${c2.hgvs}, from all ${c.class} ${c.hgvs}`);
+          else sparseSame++;
+        }
+      });
+    });
+  }
+  out.checks.proteins = proteins;
+  out.checks.consequences = consequences;
+  out.checks.nearExons = sparseSame;
+  // six frames of a window, every supported code
+  const fw = want.frames;
+  const codes = await m.sequence(fw.chrom, fw.start, fw.end);
+  let frames = 0;
+  for (const [table, rows] of Object.entries(fw.tables)) {
+    const got = sixFrames(codes, Number(table)).map((f) => f.aa);
+    got.forEach((aa, k) => { frames++; if (aa !== rows[k]) out.mismatches.push(`table ${table} frame ${k}: differs`); });
+  }
+  out.checks.frames = frames;
+  // the proteins layer: every entry read from its tree, against UniProt's sequence as Python read it
+  const P = await m.proteins();
+  let same = 0;
+  for (const r of P.rows) {
+    const s = await m.proteinLetters(r);
+    if (s !== want.proteins[r.accession]) out.mismatches.push(`protein ${r.accession}: differs`);
+    else same++;
+  }
+  out.checks.proteinEntries = same;
+  const ix = await m.geneIndex();
+  out.checks.index = ix.rows.length;
+  if (ix.rows.length !== want.index) out.mismatches.push(`index: ${ix.rows.length} rows, Python ${want.index}`);
+  out.ok = out.mismatches.length === 0 && proteins > 0 && consequences > 0;
+} catch (e) {
+  out.error = String(e && e.stack || e);
+}
+document.title = JSON.stringify(out);
+</script>

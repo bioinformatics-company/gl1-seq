@@ -1,0 +1,179 @@
+{
+ "_note": "Public inputs of the whole-genome runs. URLs were current when written (3.3a4/3.3a5; the 5.11 entries on 2026-11-10) and are configuration, not trust: fetch.py downloads each into a new directory, records its SHA-256 in sources.lock.json the first time, and refuses a different file later. If a URL has moved, take the new one from the collection page named in 'page' and keep the lock file's hash check. 'listing' entries are resolved from a directory listing or an index file with 'pattern'.",
+ "reference": {
+  "page": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/",
+  "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz",
+  "what": "GRCh38 no-alt analysis set (the old reference)"
+ },
+ "fixitfelix": {
+  "page": "https://github.com/srbehera/FixItFelix",
+  "urls": [
+   "https://raw.githubusercontent.com/srbehera/FixItFelix/main/duplicated.bed",
+   "https://raw.githubusercontent.com/srbehera/FixItFelix/main/collapsed.bed"
+  ],
+  "fallback_branch": "master",
+  "what": "GRCh38 regions found falsely duplicated or collapsed (Behera et al. 2023). duplicated.bed lists both members of each of twelve pairs (24 intervals): the false copies, which the GRC and GIAB mask, and the twelve true loci they duplicate. The v59 update 'fixitfelix' masked all 24 (kept for comparison; not a published reference); 5.11 uses the list to name the true loci (an accuracy stratum) and takes its documented updates from the published references below"
+ },
+ "panel_sites": {
+  "page": "https://www.internationalgenome.org/data-portal/data-collections/30x-grch38",
+  "urls": [
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr1.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr2.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr3.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr4.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr5.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr6.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr7.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr8.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr9.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr10.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr11.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr12.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr13.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr14.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr15.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr16.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr17.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr18.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr19.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr20.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr21.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr22.recalibrated_variants.annotated.vcf.gz",
+   "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chrX.recalibrated_variants.annotated.vcf.gz"
+  ],
+  "what": "1000 Genomes 30x call set (3,202 samples, NYGC joint genotyping, GRCh38): the sites-only annotated VCFs, chr1-22 and X, from the project's copy on AWS Open Data (EBI's own copy of the phased panel came at under 1 MB/s from the mini PC; AWS holds only placeholders of it). The major-allele updates take the sites with FILTER PASS, one ALT, REF and ALT in ACGT and AF > 0.5. panel_sites_phased (the phased panel at EBI, 3.3a5's source) is kept for comparison and is not fetched by the campaign."
+ },
+ "panel_sites_phased": {
+  "page": "https://www.internationalgenome.org/data-portal/data-collections/30x-grch38",
+  "listing": "http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20201028_3202_phased/",
+  "pattern": "CCDG_14151_B01_GRM_WGS_2020-08-05_chr([0-9]+|X)\\.filtered\\.(shapeit2-duohmm-phased|eagle2-phased(\\.v2)?)\\.vcf\\.gz$",
+  "what": "1000 Genomes 30x phased panel (3,202 samples; autosomes phased with SHAPEIT2-duoHMM, chrX with Eagle2); the major-allele updates take sites with AF > 0.5. `fetch.py DATA --list panel_sites` shows the files the pattern picks."
+ },
+ "sample_reference": {
+  "page": "https://www.internationalgenome.org/data-portal/data-collections/30x-grch38",
+  "url": "http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa",
+  "what": "the reference the 30x CRAMs were written against (needed only to decode them into FASTQ)"
+ },
+ "sample": {
+  "page": "https://www.internationalgenome.org/data-portal/data-collections/30x-grch38",
+  "listing": [
+   "http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/1000G_2504_high_coverage.sequence.index",
+   "http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/additional_698_related/1000G_698_related_high_coverage.sequence.index"
+  ],
+  "pattern": "^(?P<url>\\S+\\.cram)\\t.*\\b{SAMPLE}\\b",
+  "what": "one sample's 30x CRAM (2 x 150 bp, NYGC); fetch.py sample:NA12878 picks the row of that sample; samtools collate | fastq turns it into read pairs"
+ },
+ "truth_NA12878": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/",
+  "urls": [
+   "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh38/HG001_GRCh38_1_22_v4.2.1_benchmark.vcf.gz",
+   "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh38/HG001_GRCh38_1_22_v4.2.1_benchmark.bed"
+  ],
+  "what": "GIAB HG001 (NA12878) v4.2.1 small-variant benchmark on GRCh38 (VCF and regions): the truth set of the biological readout (bio_readout.py)"
+ },
+ "annotation": {
+  "page": "https://www.gencodegenes.org/human/",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_46/gencode.v46.basic.annotation.gtf.gz",
+  "what": "GENCODE 46 basic gene annotation (GRCh38, chr names): names the genes in the masked false duplications' partner regions (bio_readout.py --genes)"
+ },
+ "reference_grc_v1": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/references/GRCh38/",
+  "url": "https://giab.s3.amazonaws.com/release/references/GRCh38/GCA_000001405.15_GRCh38_no_alt_analysis_set_maskedGRC_exclusions.fasta.gz",
+  "what": "GIAB's GRCh38 analysis set with the GRC exclusions masked, first release (bedtools maskFastaFromBed with NCBI's GCA_000001405.15_GRCh38_GRC_exclusions.bed; README_GIAB_Mapping_References): the published new reference of update grc-v1"
+ },
+ "reference_grc_v2": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/references/GRCh38/",
+  "url": "https://giab.s3.amazonaws.com/release/references/GRCh38/GCA_000001405.15_GRCh38_no_alt_analysis_set_maskedGRC_exclusions_v2.fasta.gz",
+  "what": "GIAB's GRCh38 analysis set with the false duplications and contamination masked, second release (the T2T Variants team's list, GCA_000001405.15_GRCh38_GRC_exclusions_T2Tv2.bed: 12 intervals): the published new reference of update grc-v2, the campaign's headline update"
+ },
+ "grc_exclusions": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/references/GRCh38/",
+  "urls": [
+   "https://giab.s3.amazonaws.com/release/references/GRCh38/GCA_000001405.15_GRCh38_GRC_exclusions_T2Tv2.bed",
+   "https://giab.s3.amazonaws.com/release/references/GRCh38/README_GIAB_Mapping_References.md.txt"
+  ],
+  "what": "the list of intervals masked in reference_grc_v2 and GIAB's note on how each of its references was made: make_updates.py checks the difference between the old reference and the published file against this list"
+ },
+ "grc_exclusions_v1": {
+  "page": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/",
+  "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/GCA_000001405.15_GRCh38_GRC_exclusions.bed",
+  "optional": true,
+  "what": "NCBI's list of GRC exclusions, which reference_grc_v1 masks (optional: without it grc-v1 is built from the two FASTA files alone and its record says so)"
+ },
+ "chm13": {
+  "page": "https://github.com/marbl/CHM13",
+  "url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0.fa.gz",
+  "what": "T2T-CHM13v2.0 (analysis set, the Y chromosome of HG002/NA24385): the old reference of the second-assembly experiment (E11)"
+ },
+ "chm13_maskedY": {
+  "page": "https://github.com/marbl/CHM13",
+  "url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0_maskedY.fa.gz",
+  "what": "T2T-CHM13v2.0 with the pseudoautosomal regions of chrY hard-masked, the analysis set its authors recommend for mapping: the published new reference of update chm13-maskedY (E11)"
+ },
+ "chm13_notes": {
+  "page": "https://github.com/marbl/CHM13",
+  "urls": [
+   "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0_PAR.bed",
+   "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/README.txt"
+  ],
+  "what": "the pseudoautosomal intervals of CHM13v2.0 and the analysis set's note: the list the chm13-maskedY difference is checked against (its chrY rows)"
+ },
+ "truth_HG002": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh38/",
+  "urls": [
+   "https://giab.s3.amazonaws.com/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh38/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz",
+   "https://giab.s3.amazonaws.com/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh38/HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed"
+  ],
+  "what": "GIAB HG002 v4.2.1 small-variant benchmark on GRCh38 (VCF and regions)"
+ },
+ "truth_HG002_CMRG": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/CMRG_v1.00/GRCh38/SmallVariant/",
+  "urls": [
+   "https://giab.s3.amazonaws.com/release/AshkenazimTrio/HG002_NA24385_son/CMRG_v1.00/GRCh38/SmallVariant/HG002_GRCh38_CMRG_smallvar_v1.00.vcf.gz",
+   "https://giab.s3.amazonaws.com/release/AshkenazimTrio/HG002_NA24385_son/CMRG_v1.00/GRCh38/SmallVariant/HG002_GRCh38_CMRG_smallvar_v1.00.bed"
+  ],
+  "what": "GIAB HG002 challenging medically relevant genes benchmark v1.00, small variants (Wagner et al. 2022): 273 genes, among them the genes in GRCh38's false duplications on chr21 (CBS, CRYAA, KCNE1, U2AF1)"
+ },
+ "truth_HG005": {
+  "page": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/ChineseTrio/HG005_NA24631_son/NISTv4.2.1/GRCh38/",
+  "urls": [
+   "https://giab.s3.amazonaws.com/release/ChineseTrio/HG005_NA24631_son/NISTv4.2.1/GRCh38/HG005_GRCh38_1_22_v4.2.1_benchmark.vcf.gz",
+   "https://giab.s3.amazonaws.com/release/ChineseTrio/HG005_NA24631_son/NISTv4.2.1/GRCh38/HG005_GRCh38_1_22_v4.2.1_benchmark.bed"
+  ],
+  "what": "GIAB HG005 v4.2.1 small-variant benchmark on GRCh38 (VCF and regions)"
+ },
+ "reads": {
+  "page": "https://console.cloud.google.com/storage/browser/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x",
+  "samples": {
+   "HG001": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG001.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG001.novaseq.pcr-free.30x.R2.fastq.gz"
+   ],
+   "HG002": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG002.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG002.novaseq.pcr-free.30x.R2.fastq.gz"
+   ],
+   "HG003": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG003.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG003.novaseq.pcr-free.30x.R2.fastq.gz"
+   ],
+   "HG004": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG004.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG004.novaseq.pcr-free.30x.R2.fastq.gz"
+   ],
+   "HG005": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG005.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG005.novaseq.pcr-free.30x.R2.fastq.gz"
+   ],
+   "HG006": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG006.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG006.novaseq.pcr-free.30x.R2.fastq.gz"
+   ],
+   "HG007": [
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG007.novaseq.pcr-free.30x.R1.fastq.gz",
+    "https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x/HG007.novaseq.pcr-free.30x.R2.fastq.gz"
+   ]
+  },
+  "what": "Google's PCR-free NovaSeq paired-end read sets of the GIAB samples at 30x (Baid et al. 2020), as two gzip FASTQ files each (about 26 GB a file): fetch.py reads:HG002. The campaign writes them again as BGZF (bench/v4/campaign.py cohort_reads)"
+ }
+}

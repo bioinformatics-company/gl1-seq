@@ -1,0 +1,82 @@
+{
+ "chr21": {
+  "record": "chr21",
+  "length": 46709983,
+  "mask_runs": 48677,
+  "FASTA": 47644190,
+  "gzip -9 (whole file)": 12323566,
+  "xz -9e (whole file)": 9875164,
+  "zstd -19 --long (whole file)": 10270809,
+  "UCSC .2bit": 12067370,
+  "GL1ENCv2/SeqNFT as shipped (dedup)": 21985178,
+  "v3 leaves (unique)": 10064185,
+  "v3 nodes": 445724,
+  "v3 soft-mask layer": 263067,
+  "v3 total": 10772976,
+  "v3 leaves": 10709,
+  "v3 depth": 4,
+  "v3 mean leaf": 4361.8,
+  "v3 build seconds": 7.65,
+  "v3 id": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+  "bits/base": {
+   "FASTA": 8.16,
+   "gzip -9 (whole file)": 2.1107,
+   "xz -9e (whole file)": 1.6913,
+   "zstd -19 --long (whole file)": 1.7591,
+   "UCSC .2bit": 2.0668,
+   "GL1ENCv2/SeqNFT as shipped (dedup)": 3.7654,
+   "v3 leaves (unique)": 1.7237,
+   "v3 nodes": 0.0763,
+   "v3 soft-mask layer": 0.0451,
+   "v3 total": 1.8451
+  }
+ },
+ "chr22": {
+  "record": "chr22",
+  "length": 50818468,
+  "mask_runs": 0,
+  "FASTA": 51326778,
+  "gzip -9 (whole file)": 10398955,
+  "xz -9e (whole file)": 8693532,
+  "zstd -19 --long (whole file)": 9051037,
+  "UCSC .2bit": 12704915,
+  "GL1ENCv2/SeqNFT as shipped (dedup)": 19920473,
+  "v3 leaves (unique)": 9428557,
+  "v3 nodes": 400165,
+  "v3 soft-mask layer": 0,
+  "v3 total": 9828722,
+  "v3 leaves": 10060,
+  "v3 depth": 3,
+  "v3 mean leaf": 5051.5,
+  "v3 build seconds": 8.0,
+  "v3 id": "0xff62f9f60bb7d4afb87dae74ba21e6600bac2d5f9f654b06a50f0e649e329b9b",
+  "bits/base": {
+   "FASTA": 8.08,
+   "gzip -9 (whole file)": 1.637,
+   "xz -9e (whole file)": 1.3686,
+   "zstd -19 --long (whole file)": 1.4248,
+   "UCSC .2bit": 2.0,
+   "GL1ENCv2/SeqNFT as shipped (dedup)": 3.1359,
+   "v3 leaves (unique)": 1.4843,
+   "v3 nodes": 0.063,
+   "v3 total": 1.5473
+  }
+ },
+ "human proteome": {
+  "proteins": 20610,
+  "unique proteins": 20541,
+  "residues": 11396153,
+  "FASTA (with headers)": 13667569,
+  "sequences only, 8 bit": 11396153,
+  "SIXBIT (GL1ENCv2, payload only)": 8542137,
+  "v3 leaves (P5, 5 bits + 5-byte header)": 7224537,
+  "v3 nodes (long proteins only)": 11802,
+  "v3 collection (name -> id record tree)": 1179727,
+  "GL1 SeqNFT deployed (review)": 29392366,
+  "bits/aa (sequence bytes only)": {
+   "sequences only, 8 bit": 8.0,
+   "SIXBIT (GL1ENCv2, payload only)": 5.997,
+   "v3 leaves (P5, 5 bits + 5-byte header)": 5.072
+  }
+ }
+}

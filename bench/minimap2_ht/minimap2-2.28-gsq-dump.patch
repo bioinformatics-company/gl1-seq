@@ -1,0 +1,81 @@
+--- a/map.c
++++ b/map.c
+@@ -162,6 +162,14 @@
+ 		memmove(a + n_for, a + (*n_a) - n_rev, n_rev * sizeof(mm128_t));
+ 		*n_a = n_for + n_rev;
+ 	}
++	if (getenv("GSQ_DUMP_ANCHORS")) { /* gl1-seq test build: the anchors in order, as a digest */
++		uint64_t h = 0xcbf29ce484222325ULL;
++		for (j = 0; j < *n_a; ++j) {
++			h = (h ^ a[j].x) * 0x100000001b3ULL;
++			h = (h ^ a[j].y) * 0x100000001b3ULL;
++		}
++		fprintf(stderr, "GSQA\t%s\t%d\t%lld\t%016llx\t%d\n", qname, max_occ, (long long)*n_a, (unsigned long long)h, *rep_len);
++	}
+ 	return a;
+ }
+ 
+@@ -224,6 +232,39 @@
+ 	return regs;
+ }
+ 
++static void gsq_dump_chains(const char *qname, int pass, int n_u, const uint64_t *u, const mm128_t *a) /* gl1-seq test build */
++{
++	uint64_t h = 0xcbf29ce484222325ULL;
++	int64_t i, nv = 0;
++	if (!getenv("GSQ_DUMP_ANCHORS")) return;
++	for (i = 0; i < n_u; ++i) {
++		h = (h ^ u[i]) * 0x100000001b3ULL;
++		nv += (uint32_t)u[i];
++	}
++	for (i = 0; i < nv; ++i) {
++		h = (h ^ a[i].x) * 0x100000001b3ULL;
++		h = (h ^ a[i].y) * 0x100000001b3ULL;
++	}
++	fprintf(stderr, "GSQC\t%s\t%d\t%d\t%lld\t%016llx\n", qname, pass, n_u, (long long)nv, (unsigned long long)h);
++}
++
++static void gsq_dump_regs(const char *qname, int n_regs, const mm_reg1_t *r, const mm128_t *a, int rep_len) /* gl1-seq test build */
++{
++	uint64_t h = 0xcbf29ce484222325ULL;
++	int64_t i, j;
++	if (!getenv("GSQ_DUMP_ANCHORS")) return;
++	for (i = 0; i < n_regs; ++i) {
++		h = (h ^ ((uint64_t)(uint32_t)r[i].score << 32 | (uint32_t)r[i].cnt)) * 0x100000001b3ULL;
++		h = (h ^ (uint64_t)r[i].hash) * 0x100000001b3ULL;
++		h = (h ^ (uint64_t)(uint32_t)r[i].parent) * 0x100000001b3ULL;
++		for (j = r[i].as; j < r[i].as + r[i].cnt; ++j) {
++			h = (h ^ a[j].x) * 0x100000001b3ULL;
++			h = (h ^ a[j].y) * 0x100000001b3ULL;
++		}
++	}
++	fprintf(stderr, "GSQR\t%s\t%d\t%d\t%016llx\n", qname, n_regs, rep_len, (unsigned long long)h);
++}
++
+ void mm_map_frag(const mm_idx_t *mi, int n_segs, const int *qlens, const char **seqs, int *n_regs, mm_reg1_t **regs, mm_tbuf_t *b, const mm_mapopt_t *opt, const char *qname)
+ {
+ 	int i, j, rep_len, qlen_sum, n_regs0, n_mini_pos;
+@@ -279,6 +320,7 @@
+ 		a = mg_lchain_dp(max_chain_gap_ref, max_chain_gap_qry, opt->bw, opt->max_chain_skip, opt->max_chain_iter, opt->min_cnt, opt->min_chain_score,
+ 						 chn_pen_gap, chn_pen_skip, is_splice, n_segs, n_a, a, &n_regs0, &u, b->km);
+ 	}
++	gsq_dump_chains(qname, 1, n_regs0, u, a);
+ 
+ 	if (opt->bw_long > opt->bw && (opt->flag & (MM_F_SPLICE|MM_F_SR|MM_F_NO_LJOIN)) == 0 && n_segs == 1 && n_regs0 > 1) { // re-chain/long-join for long sequences
+ 		int32_t st = (int32_t)a[0].y, en = (int32_t)a[(int32_t)u[0] - 1].y;
+@@ -312,6 +354,7 @@
+ 			else a = collect_seed_hits(b->km, opt, opt->max_occ, mi, qname, &mv, qlen_sum, &n_a, &rep_len, &n_mini_pos, &mini_pos);
+ 			a = mg_lchain_dp(max_chain_gap_ref, max_chain_gap_qry, opt->bw, opt->max_chain_skip, opt->max_chain_iter, opt->min_cnt, opt->min_chain_score,
+ 							 chn_pen_gap, chn_pen_skip, is_splice, n_segs, n_a, a, &n_regs0, &u, b->km);
++			gsq_dump_chains(qname, 2, n_regs0, u, a);
+ 		}
+ 	}
+ 	b->frag_gap = max_chain_gap_ref;
+@@ -330,6 +373,7 @@
+ 						i == regs0[j].as? 0 : ((int32_t)a[i].y - (int32_t)a[i-1].y) - ((int32_t)a[i].x - (int32_t)a[i-1].x));
+ 
+ 	chain_post(opt, max_chain_gap_ref, mi, b->km, qlen_sum, n_segs, qlens, &n_regs0, regs0, a);
++	gsq_dump_regs(qname, n_regs0, regs0, a, rep_len);
+ 	if (!is_sr && !(opt->flag&MM_F_QSTRAND)) {
+ 		mm_est_err(mi, qlen_sum, n_regs0, regs0, a, n_mini_pos, mini_pos);
+ 		n_regs0 = mm_filter_strand_retained(n_regs0, regs0);

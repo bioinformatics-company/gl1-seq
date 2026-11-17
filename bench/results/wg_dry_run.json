@@ -1,0 +1,593 @@
+{
+ "config": {
+  "work": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry",
+  "threads": "2",
+  "call_jobs": 2,
+  "gsq_jobs": 2,
+  "sort_threads": 1,
+  "sort_mem": "500M",
+  "deep_column": 1,
+  "audit_windows": 10,
+  "minimap2": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/mm2ht3/src/minimap2",
+  "samtools": "pysam",
+  "bcftools": "pysam",
+  "pysam": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/tools/py",
+  "old_reference": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/R.fa",
+  "max_symbols": 100000000,
+  "max_steps": 4000000,
+  "updates": [
+   {
+    "name": "five masks",
+    "new_reference": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/R2_certified.fa",
+    "certificates": [
+     "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/b20/correction.gsq"
+    ],
+    "moving_rules": [
+     "stationary"
+    ],
+    "certificate_names": {
+     "correction.gsq": "chr21"
+    },
+    "write_chain": true
+   }
+  ],
+  "liftover": [
+   {
+    "name": "keep-old",
+    "steps": [
+     [
+      "cp",
+      "{old_bam}",
+      "{out}.bam"
+     ]
+    ],
+    "output": "{out}.bam"
+   }
+  ]
+ },
+ "runs": [
+  {
+   "sample": "SIM",
+   "update": "five masks",
+   "rules": {
+    "stationary": {
+     "reuse_reads": {
+      "pairs": 100000,
+      "reused": 71664,
+      "to_remap": 28336,
+      "fraction_reused": 0.71664,
+      "k": 21,
+      "window": 2000,
+      "max_occ": null,
+      "semantics": "align/minimap2-sr/2",
+      "touched": 737946,
+      "zone_symbols": 791154,
+      "boundaries": 10,
+      "candidates": 738425,
+      "set": 738425,
+      "block_cache": null,
+      "plan": {
+       "reuse_s": 16.00319431624734,
+       "full_s": 11.7743788725,
+       "choice": "recompute",
+       "predicted_saving_s": 0.0,
+       "stage": "sample",
+       "classification_lower_s": 8.50936258498406,
+       "max_reuse": 0.983062421581271,
+       "pairs_estimated": 100211,
+       "pairs_counted": false,
+       "zone_symbols": 791154,
+       "block_set_s": 1.5346489309995377,
+       "sample_s": 0.8356309880000481,
+       "fraction_remap": 0.2874220374220374,
+       "model": "v2",
+       "reuse_typical_s": 12.719669439947962,
+       "sample": {
+        "sampled": 1924,
+        "to_remap": 553,
+        "n": 1924,
+        "fraction": 0.2874220374220374,
+        "low": 0.2676390948578779,
+        "high": 0.3080521860025413,
+        "fraction_sampled": 0.019957888854516968
+       },
+       "decision_s": 2.3856344400001035,
+       "applied": false
+      },
+      "input": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+      "output": "0xbe355ea71e80f2ad97341af1b8c807c0fa9778c6f8472761778084805f707e88",
+      "sequences": 1,
+      "changed_sequences": [
+       "chr21"
+      ],
+      "remap": [
+       "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.stationary.redo_1.fq",
+       "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.stationary.redo_2.fq"
+      ],
+      "record": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.stationary.redo.reuse.json",
+      "audit_needed": null,
+      "audit_exhaustive": null,
+      "moving_rule": null,
+      "moving_rule_condition": null,
+      "moved_block": null,
+      "aligner_domain": {
+       "status": "assumed (no old SAM or manifest names the aligner)"
+      },
+      "coordinate_preserving": true,
+      "manifest_checked": false,
+      "reference_ids": "computed"
+     },
+     "reuse_merge": {
+      "old_records_kept": 143330,
+      "new_records": 56675,
+      "remapped_reads": 28336,
+      "checks": {
+       "new": {
+        "records": 56675,
+        "paired": true,
+        "pairs": 28336,
+        "secondary": 0,
+        "supplementary": 3,
+        "names": {
+         "count": 28336,
+         "digest": "7b9c12a086f6edd3"
+        }
+       },
+       "old": {
+        "records": 200005,
+        "paired": true,
+        "pairs": 100000,
+        "secondary": 0,
+        "supplementary": 5,
+        "names": {
+         "count": 100000,
+         "digest": "4c6c749c2840ced4"
+        }
+       },
+       "merged": {
+        "records": 200005,
+        "paired": true,
+        "pairs": 100000,
+        "secondary": 0,
+        "supplementary": 5,
+        "names": {
+         "count": 100000,
+         "digest": "4c6c749c2840ced4"
+        }
+       }
+      },
+      "tools": {
+       "status": "checked",
+       "aligner": {
+        "program": "minimap2",
+        "version": "2.28-r1209-gsq-ht3",
+        "options": [
+         "-x sr",
+         "-a",
+         "--secondary no",
+         "-R @RG\\tID:SIM\\tSM:SIM"
+        ]
+       },
+       "old_from": "old SAM @PG",
+       "read_groups": 1,
+       "post_processing": [],
+       "domain": {
+        "status": "checked",
+        "semantics": "align/minimap2-sr/2",
+        "index_parts": 1
+       }
+      },
+      "order": "input",
+      "old_sam_bound": false
+     },
+     "reuse_regions": {
+      "remapped_pairs": 28336,
+      "changed_pairs": 3226,
+      "changed_reference_intervals": 5,
+      "regions": 833,
+      "compute": 714,
+      "region_bases": 3698954,
+      "fraction_of_sequence": 0.07918979546620687,
+      "checks": {
+       "new": {
+        "records": 56675,
+        "paired": true,
+        "pairs": 28336,
+        "secondary": 0,
+        "supplementary": 3,
+        "names": {
+         "count": 28336,
+         "digest": "7b9c12a086f6edd3"
+        }
+       },
+       "old": {
+        "records": 200005,
+        "paired": true,
+        "pairs": 100000,
+        "secondary": 0,
+        "supplementary": 5,
+        "names": {
+         "count": 100000,
+         "digest": "4c6c749c2840ced4"
+        }
+       }
+      },
+      "tools": {
+       "status": "checked",
+       "aligner": {
+        "program": "minimap2",
+        "version": "2.28-r1209-gsq-ht3",
+        "options": [
+         "-x sr",
+         "-a",
+         "--secondary no",
+         "-R @RG\\tID:SIM\\tSM:SIM"
+        ]
+       },
+       "old_from": "old SAM @PG",
+       "read_groups": 1,
+       "post_processing": [],
+       "domain": {
+        "status": "checked",
+        "semantics": "align/minimap2-sr/2",
+        "index_parts": 1
+       }
+      },
+      "plan": {
+       "reuse_s": 33.1923815,
+       "full_s": 210.19492350000002,
+       "choice": "reuse",
+       "predicted_saving_s": 177.002542
+      },
+      "regions_bed": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.stationary.r.bed",
+      "compute_bed": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.stationary.c.bed",
+      "old_sam_bound_by_manifest": false,
+      "regions_record": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.stationary.redo.reuse.regions.json",
+      "audit_windows": 10
+     },
+     "reuse_calls": {
+      "records_kept": 0,
+      "records_recomputed": 6374,
+      "records": 6374,
+      "binding": {
+       "samples": [
+        "SIM"
+       ],
+       "renamed": null,
+       "definitions": 22,
+       "status": "checked",
+       "programs": {
+        "bcftoolsCommand": [
+         "-f",
+         "<file>",
+         "-a",
+         "AD,DP",
+         "-d",
+         "2147483647",
+         "<file>"
+        ],
+        "bcftoolsVersion": "1.24 (pysam)+htslib-1.24",
+        "bcftools_callCommand": [
+         "-mv",
+         "-"
+        ],
+        "bcftools_callVersion": "1.24 (pysam)+htslib-1.24",
+        "bcftools_concatCommand": [
+         "<file>"
+        ],
+        "bcftools_concatVersion": "1.24 (pysam)+htslib-1.24"
+       },
+       "semantic_files": []
+      },
+      "old_vcf_bound_by_manifest": false,
+      "vcf_headers_checked": {
+       "old": true,
+       "new": true
+      },
+      "new_records_outside_compute": 0,
+      "whole_sequences": [
+       "chr21"
+      ],
+      "audit_windows_on_whole_sequences": 10,
+      "audit_windows_skipped": 0
+     },
+     "alignments_equal": true,
+     "alignment_records": 200005,
+     "calls_equal_every_field": true,
+     "call_records": 6374,
+     "first_differing_call": null,
+     "audit_pairs_differing": null,
+     "audit_windows_differing": null,
+     "whole_sequences_called": [
+      "chr21"
+     ],
+     "audit_windows_skipped": 0,
+     "merge_order": "input",
+     "reuse_s": 66.21422064599847,
+     "full_s": 61.04747128700001,
+     "reuse_bytes": 158801328,
+     "full_bytes": 111001762,
+     "peak_rss_mb": 825.76953125,
+     "peak_tree_mb": 733.2021484375,
+     "reuse_peak_tree_mb": 733.2021484375,
+     "full_peak_tree_mb": 336.9267578125,
+     "comparison_s": 3.465215917999558
+    }
+   },
+   "index_parameters": {
+    "w": 11,
+    "k": 21,
+    "b": 14,
+    "flag": 0,
+    "sequences": 1
+   },
+   "pipe_full": false,
+   "liftover": {
+    "keep-old": {
+     "seconds": 0.0363404059999084,
+     "peak_rss_mb": 11.05859375,
+     "records_equal": false,
+     "against_full": {
+      "reads": 100000,
+      "equal": 97994,
+      "mapq_only": 1180,
+      "placement": 826,
+      "mapped_unmapped": 0,
+      "other": 0,
+      "missing": 0
+     }
+    }
+   },
+   "genome_chain": "/tmp/claude-0/-home-claude/850c379c-b469-5bf4-b3fa-4c87691b832e/scratchpad/t9/wg_dry/SIM.five_masks.genome.chain",
+   "original_steps": [
+    "original map",
+    "original sort",
+    "original index",
+    "original call"
+   ],
+   "steps": {
+    "faidx R.fa": {
+     "s": 0.3785266140002932,
+     "peak_rss_mb": 18.58203125,
+     "peak_tree_mb": 19.912109375,
+     "disk_growth_gb": {
+      "work": 4.096e-06
+     },
+     "bytes": 23
+    },
+    "index R.fa": {
+     "s": 2.79010464699968,
+     "peak_rss_mb": 332.05078125,
+     "peak_tree_mb": 313.931640625,
+     "disk_growth_gb": {
+      "work": 0.123613184
+     },
+     "bytes": 123612146
+    },
+    "faidx R2_certified.fa": {
+     "s": 0.3686042590006764,
+     "peak_rss_mb": 18.4453125,
+     "peak_tree_mb": 19.810546875,
+     "disk_growth_gb": {
+      "work": 4.096e-06
+     },
+     "bytes": 23
+    },
+    "index R2_certified.fa": {
+     "s": 2.841344642999502,
+     "peak_rss_mb": 329.390625,
+     "peak_tree_mb": 331.84765625,
+     "disk_growth_gb": {
+      "work": 0.12167168
+     },
+     "bytes": 121669778
+    },
+    "original map": {
+     "s": 16.40136154999982,
+     "peak_rss_mb": 336.734375,
+     "peak_tree_mb": 339.2822265625,
+     "disk_growth_gb": {
+      "work": 0.095952896
+     },
+     "bytes": 95936063
+    },
+    "original sort": {
+     "s": 2.4668497040001967,
+     "peak_rss_mb": 107.77734375,
+     "peak_tree_mb": 107.5302734375,
+     "disk_growth_gb": {
+      "work": 0.014225408
+     },
+     "bytes": 14221875
+    },
+    "original index": {
+     "s": 0.33804292300010275,
+     "peak_rss_mb": 18.9921875,
+     "peak_tree_mb": 20.3349609375,
+     "disk_growth_gb": {
+      "work": 2.8672e-05
+     },
+     "bytes": 24664
+    },
+    "original call": {
+     "s": 48.27609285499966,
+     "chromosomes": 1,
+     "bytes": 843243,
+     "stripped": true,
+     "caller": {
+      "mpileup": [
+       "-a",
+       "AD,DP",
+       "-d",
+       "2147483647"
+      ],
+      "call": [
+       "-mv"
+      ],
+      "whole": []
+     },
+     "indel_records_stripped": 415
+    },
+    "full map": {
+     "s": 14.93502720000015,
+     "peak_rss_mb": 334.1796875,
+     "peak_tree_mb": 336.9267578125,
+     "disk_growth_gb": {
+      "work": 0.095936512
+     },
+     "bytes": 95930006
+    },
+    "full sort": {
+     "s": 2.322486408000259,
+     "peak_rss_mb": 107.71875,
+     "peak_tree_mb": 107.4580078125,
+     "disk_growth_gb": {
+      "work": 0.014200832
+     },
+     "bytes": 14197404
+    },
+    "full index": {
+     "s": 0.33241577399985545,
+     "peak_rss_mb": 18.9765625,
+     "peak_tree_mb": 20.421875,
+     "disk_growth_gb": {
+      "work": 2.4576e-05
+     },
+     "bytes": 24552
+    },
+    "full call": {
+     "s": 43.457541904999744,
+     "chromosomes": 1,
+     "bytes": 849800,
+     "stripped": true,
+     "caller": {
+      "mpileup": [
+       "-a",
+       "AD,DP",
+       "-d",
+       "2147483647"
+      ],
+      "call": [
+       "-mv"
+      ],
+      "whole": []
+     },
+     "indel_records_stripped": 421
+    },
+    "reuse-reads stationary": {
+     "s": 13.622755633999986,
+     "peak_rss_mb": 825.76953125,
+     "peak_tree_mb": 733.2021484375,
+     "disk_growth_gb": {
+      "work": 0.019914752
+     },
+     "bytes": 19678733,
+     "fastq_bytes": 19674898
+    },
+    "remap stationary": {
+     "s": 4.062760904999777,
+     "peak_rss_mb": 209.953125,
+     "peak_tree_mb": 214.2216796875,
+     "disk_growth_gb": {
+      "work": 0.027230208
+     },
+     "bytes": 27229828
+    },
+    "reuse-merge stationary": {
+     "s": 2.2685419380004532,
+     "peak_rss_mb": 218.16796875,
+     "peak_tree_mb": 354.341796875,
+     "disk_growth_gb": {
+      "work": 0.095936512
+     },
+     "bytes": 95931656
+    },
+    "merged stationary sort": {
+     "s": 2.097552672999882,
+     "peak_rss_mb": 107.7734375,
+     "peak_tree_mb": 107.5361328125,
+     "disk_growth_gb": {
+      "work": 0.014200832
+     },
+     "bytes": 14197540
+    },
+    "merged stationary index": {
+     "s": 0.3605797109994455,
+     "peak_rss_mb": 18.8515625,
+     "peak_tree_mb": 20.1630859375,
+     "disk_growth_gb": {
+      "work": 2.4576e-05
+     },
+     "bytes": 24552
+    },
+    "reuse-regions stationary": {
+     "s": 2.8430527059999804,
+     "peak_rss_mb": 139.8828125,
+     "peak_tree_mb": 266.6298828125,
+     "disk_growth_gb": {
+      "work": 6.5536e-05
+     },
+     "bytes": 38373
+    },
+    "deep columns stationary": {
+     "s": 1.4970024919994103,
+     "whole_chromosomes": 1,
+     "sequences_with_regions": 1,
+     "audit_windows_skipped": 0,
+     "bytes": 251
+    },
+    "region call stationary": {
+     "s": 39.09924848399987,
+     "chromosomes": 1,
+     "bytes": 849837,
+     "stripped": true,
+     "caller": {
+      "mpileup": [
+       "-a",
+       "AD,DP",
+       "-d",
+       "2147483647"
+      ],
+      "call": [
+       "-mv"
+      ],
+      "whole": [
+       "chr21"
+      ]
+     },
+     "whole_chromosomes": 1,
+     "indel_records_stripped": 421
+    },
+    "reuse-calls stationary": {
+     "s": 0.3627261029996589,
+     "peak_rss_mb": 40.26953125,
+     "peak_tree_mb": 40.7919921875,
+     "disk_growth_gb": {
+      "work": 0.000856064
+     },
+     "bytes": 850558
+    },
+    "lift keep-old 1": {
+     "s": 0.0363404059999084,
+     "peak_rss_mb": 11.05859375,
+     "peak_tree_mb": 0.072265625,
+     "disk_growth_gb": {
+      "work": 0.014225408
+     },
+     "bytes": 0
+    },
+    "chain chr21": {
+     "s": 0.42918758100040577,
+     "peak_rss_mb": 38.83984375,
+     "peak_tree_mb": 40.2548828125,
+     "disk_growth_gb": {
+      "work": 0.000278528
+     },
+     "bytes": 988
+    }
+   }
+  }
+ ],
+ "seconds": 213.06525546000012,
+ "dry_run": true
+}

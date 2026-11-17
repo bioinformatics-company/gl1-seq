@@ -1,0 +1,249 @@
+{
+ "sizes": [
+  125000,
+  250000,
+  500000,
+  1000000
+ ],
+ "points": [
+  {
+   "pairs": 125000,
+   "generate_s": 0.5053436939997482,
+   "old_sam_bytes": 91138383,
+   "merge": {
+    "records_kept": 225000,
+    "new_records": 25000,
+    "seconds": 2.7921114040000248,
+    "peak_rss_mb": 245.48046875,
+    "peak_total_mb": 184.47265625,
+    "rss_before_mb": 33.61328125,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "regions": {
+    "changed_pairs": 2500,
+    "regions": 411,
+    "seconds": 1.8907628320002914,
+    "peak_rss_mb": 153.6796875,
+    "peak_total_mb": 152.3671875,
+    "rss_before_mb": 33.61328125,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "merge_jobs2": {
+    "records_kept": 225000,
+    "new_records": 25000,
+    "seconds": 2.2812500780000846,
+    "peak_rss_mb": 148.50390625,
+    "peak_total_mb": 315.9296875,
+    "rss_before_mb": 33.61328125,
+    "jobs": 2,
+    "peak_worker_rss_mb": 201.53515625
+   },
+   "regions_jobs2": {
+    "changed_pairs": 2500,
+    "regions": 411,
+    "seconds": 1.369119015999786,
+    "peak_rss_mb": 44.0078125,
+    "peak_total_mb": 281.55859375,
+    "rss_before_mb": 33.61328125,
+    "jobs": 2,
+    "peak_worker_rss_mb": 145.515625
+   }
+  },
+  {
+   "pairs": 250000,
+   "generate_s": 0.9686187500001324,
+   "old_sam_bytes": 182277755,
+   "merge": {
+    "records_kept": 450000,
+    "new_records": 50000,
+    "seconds": 5.759088126000279,
+    "peak_rss_mb": 275.265625,
+    "peak_total_mb": 246.62890625,
+    "rss_before_mb": 34.48828125,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "regions": {
+    "changed_pairs": 5000,
+    "regions": 56,
+    "seconds": 3.605430157000228,
+    "peak_rss_mb": 155.15625,
+    "peak_total_mb": 154.51953125,
+    "rss_before_mb": 34.48828125,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "merge_jobs2": {
+    "records_kept": 450000,
+    "new_records": 50000,
+    "seconds": 3.9198044270005994,
+    "peak_rss_mb": 162.56640625,
+    "peak_total_mb": 392.390625,
+    "rss_before_mb": 34.48828125,
+    "jobs": 2,
+    "peak_worker_rss_mb": 208.14453125
+   },
+   "regions_jobs2": {
+    "changed_pairs": 5000,
+    "regions": 56,
+    "seconds": 2.3965230869998777,
+    "peak_rss_mb": 49.5,
+    "peak_total_mb": 285.81640625,
+    "rss_before_mb": 34.48828125,
+    "jobs": 2,
+    "peak_worker_rss_mb": 146.796875
+   }
+  },
+  {
+   "pairs": 500000,
+   "generate_s": 1.875189111000509,
+   "old_sam_bytes": 364556503,
+   "merge": {
+    "records_kept": 900000,
+    "new_records": 100000,
+    "seconds": 10.825800196999808,
+    "peak_rss_mb": 275.484375,
+    "peak_total_mb": 275.609375,
+    "rss_before_mb": 36.50390625,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "regions": {
+    "changed_pairs": 10000,
+    "regions": 2,
+    "seconds": 7.280411308000112,
+    "peak_rss_mb": 158.37890625,
+    "peak_total_mb": 156.9921875,
+    "rss_before_mb": 36.50390625,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "merge_jobs2": {
+    "records_kept": 900000,
+    "new_records": 100000,
+    "seconds": 8.09539493200009,
+    "peak_rss_mb": 248.5703125,
+    "peak_total_mb": 449.58203125,
+    "rss_before_mb": 36.50390625,
+    "jobs": 2,
+    "peak_worker_rss_mb": 328.23046875
+   },
+   "regions_jobs2": {
+    "changed_pairs": 10000,
+    "regions": 2,
+    "seconds": 4.7824780210003155,
+    "peak_rss_mb": 56.80859375,
+    "peak_total_mb": 295.59375,
+    "rss_before_mb": 36.50390625,
+    "jobs": 2,
+    "peak_worker_rss_mb": 148.6484375
+   }
+  },
+  {
+   "pairs": 1000000,
+   "generate_s": 3.8765113079998628,
+   "old_sam_bytes": 729113313,
+   "merge": {
+    "records_kept": 1800000,
+    "new_records": 200000,
+    "seconds": 23.984764842000004,
+    "peak_rss_mb": 291.546875,
+    "peak_total_mb": 280.296875,
+    "rss_before_mb": 40.35546875,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "regions": {
+    "changed_pairs": 20000,
+    "regions": 1,
+    "seconds": 14.654286330000104,
+    "peak_rss_mb": 169.15234375,
+    "peak_total_mb": 168.8046875,
+    "rss_before_mb": 40.35546875,
+    "jobs": 1,
+    "peak_worker_rss_mb": 0.0
+   },
+   "merge_jobs2": {
+    "records_kept": 1800000,
+    "new_records": 200000,
+    "seconds": 17.90489247200003,
+    "peak_rss_mb": 305.265625,
+    "peak_total_mb": 495.54296875,
+    "rss_before_mb": 40.35546875,
+    "jobs": 2,
+    "peak_worker_rss_mb": 325.3359375
+   },
+   "regions_jobs2": {
+    "changed_pairs": 20000,
+    "regions": 1,
+    "seconds": 8.333363548000307,
+    "peak_rss_mb": 69.5859375,
+    "peak_total_mb": 304.05078125,
+    "rss_before_mb": 40.35546875,
+    "jobs": 2,
+    "peak_worker_rss_mb": 151.02734375
+   }
+  }
+ ],
+ "cpus": 2,
+ "merge": {
+  "jobs": 1,
+  "seconds_fixed": -0.4923836463911986,
+  "seconds_per_pair": 2.4176692882434618e-05,
+  "predicted_30x_human_hours": 2.0817451138634278,
+  "peak_total_mb": [
+   184.47265625,
+   246.62890625,
+   275.609375,
+   280.296875
+  ],
+  "model_bytes_per_pair": 8.8,
+  "predicted_30x_human_peak_gb": 2.8061797618865967
+ },
+ "merge_jobs2": {
+  "jobs": 2,
+  "seconds_fixed": -0.4261705589126965,
+  "seconds_per_pair": 1.8083212877147512e-05,
+  "predicted_30x_human_hours": 1.5570471725991157,
+  "peak_total_mb": [
+   315.9296875,
+   392.390625,
+   449.58203125,
+   495.54296875
+  ],
+  "model_bytes_per_pair": 8.8,
+  "predicted_30x_human_peak_gb": 3.016381025314331,
+  "speedup_at_largest": 1.3395648635984707
+ },
+ "regions": {
+  "jobs": 1,
+  "seconds_fixed": -0.002066799782329376,
+  "seconds_per_pair": 1.4634217507269361e-05,
+  "predicted_30x_human_hours": 1.2601681556815887,
+  "peak_total_mb": [
+   152.3671875,
+   154.51953125,
+   156.9921875,
+   168.8046875
+  ],
+  "model_bytes_per_pair": 11.68,
+  "predicted_30x_human_peak_gb": 3.5261032581329346
+ },
+ "regions_jobs2": {
+  "jobs": 2,
+  "seconds_fixed": 0.48296806304326445,
+  "seconds_per_pair": 7.973126090574522e-06,
+  "predicted_30x_human_hours": 0.6867089044836513,
+  "peak_total_mb": [
+   281.55859375,
+   285.81640625,
+   295.59375,
+   304.05078125
+  ],
+  "model_bytes_per_pair": 11.68,
+  "predicted_30x_human_peak_gb": 3.658179521560669,
+  "speedup_at_largest": 1.758507983672041
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "stock": "2.28-r1209",
+ "patched": "2.28-r1209-gsq-ht3",
+ "comparisons": [
+  {
+   "identical_without_ht": true,
+   "records": 180000,
+   "mapped_records_without_tag": 0,
+   "case": "seed 1 old"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180000,
+   "mapped_records_without_tag": 0,
+   "case": "seed 1 shift"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180001,
+   "mapped_records_without_tag": 0,
+   "case": "seed 1 indels"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180013,
+   "mapped_records_without_tag": 0,
+   "case": "seed 1 move"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180009,
+   "mapped_records_without_tag": 0,
+   "case": "seed 1 swap"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180000,
+   "mapped_records_without_tag": 0,
+   "case": "seed 1 duplication"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180000,
+   "mapped_records_without_tag": 0,
+   "case": "seed 2 old"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180000,
+   "mapped_records_without_tag": 0,
+   "case": "seed 2 shift"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180005,
+   "mapped_records_without_tag": 0,
+   "case": "seed 2 indels"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180006,
+   "mapped_records_without_tag": 0,
+   "case": "seed 2 move"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180008,
+   "mapped_records_without_tag": 0,
+   "case": "seed 2 swap"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180008,
+   "mapped_records_without_tag": 0,
+   "case": "seed 2 duplication"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180001,
+   "mapped_records_without_tag": 0,
+   "case": "seed 3 old"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180001,
+   "mapped_records_without_tag": 0,
+   "case": "seed 3 shift"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180002,
+   "mapped_records_without_tag": 0,
+   "case": "seed 3 indels"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180023,
+   "mapped_records_without_tag": 0,
+   "case": "seed 3 move"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180022,
+   "mapped_records_without_tag": 0,
+   "case": "seed 3 swap"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 180004,
+   "mapped_records_without_tag": 0,
+   "case": "seed 3 duplication"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 1000020,
+   "mapped_records_without_tag": 0,
+   "case": "B20 chr21 R.fa, 500000 pairs"
+  },
+  {
+   "identical_without_ht": true,
+   "records": 1000020,
+   "mapped_records_without_tag": 0,
+   "case": "B20 chr21 R2.fa, 500000 pairs"
+  }
+ ],
+ "comparisons_identical": 20,
+ "records": 5240143,
+ "all_identical": true,
+ "mapped_records_without_tag": 0
+}

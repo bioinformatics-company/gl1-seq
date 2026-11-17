@@ -1,0 +1,367 @@
+{
+ "swissprot_entries": 20307,
+ "A": {
+  "chromosome": {
+   "n": 46709983,
+   "id": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+   "source": "bwakit hs38DH chr21 (GRCh38 analysis set)"
+  },
+  "interval": {
+   "start0": 6427258,
+   "end0": 6580181,
+   "length": 152923,
+   "N_before": 0
+  },
+  "certificates": {
+   "ref_to_N_run": {
+    "output_id": "0x00a2196c4b2c518a280639c34df2ab1186bff42a7e99156ce0165358734f77d2",
+    "plain_bytes": 22337,
+    "compact_bytes": 20619,
+    "verify_ms": 2.680969000721234,
+    "new_objects": 8,
+    "outside_images": [
+     [
+      [
+       0,
+       6427258
+      ]
+     ],
+     [
+      [
+       6580181,
+       46709983
+      ]
+     ]
+    ],
+    "outside_identity_proven": true
+   },
+   "literal_N": {
+    "output_id": "0x00a2196c4b2c518a280639c34df2ab1186bff42a7e99156ce0165358734f77d2",
+    "plain_bytes": 171968,
+    "compact_bytes": 55433,
+    "verify_ms": 25.206244999935734,
+    "new_objects": 8,
+    "outside_images": [
+     [
+      [
+       0,
+       6427258
+      ]
+     ],
+     [
+      [
+       6580181,
+       46709983
+      ]
+     ]
+    ],
+    "outside_identity_proven": true
+   }
+  },
+  "proteins": {
+   "U2AF1": {
+    "accession": "Q01081",
+    "residues": 240,
+    "residues_located_true_locus": 240,
+    "residues_located_in_duplicate": 240
+   },
+   "CBS": {
+    "accession": "P35520",
+    "residues": 551,
+    "residues_located_true_locus": 549,
+    "residues_located_in_duplicate": 549
+   },
+   "CRYAA": {
+    "accession": "P02489",
+    "residues": 173,
+    "residues_located_true_locus": 173,
+    "residues_located_in_duplicate": 173
+   },
+   "U2AF1L5": {
+    "accession": "P0DN76",
+    "identical_to": "U2AF1",
+    "same_sequence": true
+   },
+   "CBSL": {
+    "accession": "P0DN79",
+    "identical_to": "CBS",
+    "same_sequence": true
+   }
+  },
+  "A2_unique_150mers": {
+   "before": {
+    "windows": 151554,
+    "unique_fraction": 0.16773559259405887,
+    "U2AF1_coding_windows": 720,
+    "U2AF1_unique_fraction": 0.30694444444444446,
+    "CBS_coding_windows": 1647,
+    "CBS_unique_fraction": 0.08743169398907104,
+    "CRYAA_coding_windows": 519,
+    "CRYAA_unique_fraction": 0.011560693641618497
+   },
+   "after": {
+    "windows": 151554,
+    "unique_fraction": 0.999254391174103,
+    "U2AF1_coding_windows": 720,
+    "U2AF1_unique_fraction": 1.0,
+    "CBS_coding_windows": 1647,
+    "CBS_unique_fraction": 1.0,
+    "CRYAA_coding_windows": 519,
+    "CRYAA_unique_fraction": 1.0
+   }
+  },
+  "A3_mutations": [
+   {
+    "name": "S34F",
+    "residue": 34,
+    "strand": "-",
+    "position0": 43104345,
+    "position_1based": 43104346,
+    "reference_codon_translates_to": "S",
+    "ref_base_plus": "G",
+    "alt_base_plus": "A",
+    "mutant_codon_translates_to": "F"
+   },
+   {
+    "name": "Q157P",
+    "residue": 157,
+    "strand": "-",
+    "position0": 43094666,
+    "position_1based": 43094667,
+    "reference_codon_translates_to": "Q",
+    "ref_base_plus": "T",
+    "alt_base_plus": "G",
+    "mutant_codon_translates_to": "P"
+   },
+   {
+    "name": "Q157R",
+    "residue": 157,
+    "strand": "-",
+    "position0": 43094666,
+    "position_1based": 43094667,
+    "reference_codon_translates_to": "Q",
+    "ref_base_plus": "T",
+    "alt_base_plus": "C",
+    "mutant_codon_translates_to": "R"
+   }
+  ],
+  "A3_reads": {
+   "S34F": {
+    "before": {
+     "reads": 150,
+     "unique_at_true_locus": 0,
+     "tied_best": 150,
+     "unplaced": 0,
+     "best_mismatches_median": 1.0
+    },
+    "after": {
+     "reads": 150,
+     "unique_at_true_locus": 150,
+     "tied_best": 0,
+     "unplaced": 0,
+     "best_mismatches_median": 1.0
+    }
+   },
+   "Q157P": {
+    "before": {
+     "reads": 150,
+     "unique_at_true_locus": 0,
+     "tied_best": 150,
+     "unplaced": 0,
+     "best_mismatches_median": 1.0
+    },
+    "after": {
+     "reads": 150,
+     "unique_at_true_locus": 150,
+     "tied_best": 0,
+     "unplaced": 0,
+     "best_mismatches_median": 1.0
+    }
+   },
+   "Q157R": {
+    "before": {
+     "reads": 150,
+     "unique_at_true_locus": 0,
+     "tied_best": 150,
+     "unplaced": 0,
+     "best_mismatches_median": 1.0
+    },
+    "after": {
+     "reads": 150,
+     "unique_at_true_locus": 150,
+     "tied_best": 0,
+     "unplaced": 0,
+     "best_mismatches_median": 1.0
+    }
+   }
+  },
+  "seconds": 66.05862649000119
+ },
+ "B": {
+  "chr22_ensembl111": {
+   "transcripts": 2329,
+   "chromosome_id": "0xff62f9f60bb7d4afb87dae74ba21e6600bac2d5f9f654b06a50f0e649e329b9b",
+   "certify_s": 10.916586555014874,
+   "third_party_verify_s": 5.677745534998394,
+   "proof_bytes": 23086277,
+   "chain_breaks": 0,
+   "genes_with_transcripts": 447,
+   "genes_with_swissprot": 420,
+   "agree": 389,
+   "classes": {
+    "residue_differences_one_base": 9,
+    "incomplete_cds": 7,
+    "length_differs": 10,
+    "selenocysteine_read_through": 3,
+    "same_length_divergent": 2
+   },
+   "agree_fraction": 0.9261904761904762,
+   "examples": {
+    "residue_differences_one_base": [
+     "AP1B1",
+     "APOL2",
+     "DDX17",
+     "GAS2L1",
+     "GSTT2",
+     "NPTXR",
+     "PRODH",
+     "SPECC1L",
+     "ZNF280B"
+    ],
+    "incomplete_cds": [
+     "ARSA",
+     "EMID1",
+     "KCTD17",
+     "RAB36",
+     "RBFOX2",
+     "SHANK3",
+     "TMEM191C"
+    ],
+    "length_differs": [
+     "C22orf39",
+     "CYP2D7",
+     "FAM246C",
+     "GTSE1",
+     "IL17REL",
+     "MCHR1",
+     "NEFH",
+     "OR11H1",
+     "TMPRSS6",
+     "TTLL8"
+    ],
+    "selenocysteine_read_through": [
+     "SELENOM",
+     "SELENOO",
+     "TXNRD2"
+    ],
+    "same_length_divergent": [
+     "SMC1B",
+     "ZNF280A"
+    ]
+   }
+  },
+  "chr21_gencode_subset": {
+   "transcripts": 84,
+   "chromosome_id": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+   "certify_s": 0.5284100820044841,
+   "third_party_verify_s": 0.2851007210010721,
+   "proof_bytes": 1155515,
+   "chain_breaks": 0,
+   "genes_with_transcripts": 31,
+   "genes_with_swissprot": 29,
+   "agree": 28,
+   "classes": {
+    "length_differs": 1
+   },
+   "agree_fraction": 0.9655172413793104,
+   "examples": {
+    "length_differs": [
+     "LIPI"
+    ]
+   }
+  }
+ },
+ "C": {
+  "transcripts": 2329,
+  "transcripts_proven_unchanged": 2239,
+  "transcripts_with_new_bases": 90,
+  "transcripts_changed_without_letters": 11,
+  "genes": 447,
+  "genes_all_transcripts_unchanged": 416,
+  "genes_with_a_changed_transcript": 31,
+  "genes_with_every_transcript_changed": 17,
+  "cds_bases_without_grch37_origin": 50076,
+  "map_and_classify_s": 4.171352786999705,
+  "changed_genes": [
+   "AIFM3",
+   "AP1B1",
+   "APOBEC3H",
+   "APOL2",
+   "APOL4",
+   "BAIAP2L2",
+   "CABIN1",
+   "CECR2",
+   "CLTCL1",
+   "CSNK1E",
+   "CYP2D6",
+   "CYP2D7",
+   "DDT",
+   "GAS2L1",
+   "GSTT2",
+   "GSTT2B",
+   "GSTT4",
+   "MAPK8IP2",
+   "OR11H1",
+   "POTEH",
+   "PRAME",
+   "RIBC2",
+   "RSPH14",
+   "SCARF2",
+   "SLC25A18",
+   "SMC1B",
+   "SPECC1L",
+   "SPECC1L-ADORA2A",
+   "VPREB1",
+   "ZNF280A",
+   "ZNF280B"
+  ],
+  "changed_genes_vs_swissprot": {
+   "AIFM3": "GRCh38 agrees",
+   "AP1B1": "GRCh37 agrees",
+   "APOBEC3H": "GRCh38 agrees",
+   "APOL2": "GRCh37 agrees",
+   "APOL4": "GRCh38 agrees",
+   "BAIAP2L2": "GRCh38 agrees",
+   "CABIN1": "GRCh38 agrees",
+   "CECR2": "GRCh38 agrees",
+   "CLTCL1": "GRCh38 agrees",
+   "CSNK1E": "GRCh38 agrees",
+   "CYP2D6": "GRCh38 agrees",
+   "CYP2D7": "neither agrees",
+   "DDT": "GRCh38 agrees",
+   "GAS2L1": "neither agrees",
+   "GSTT2": "no collinear GRCh37 CDS",
+   "GSTT2B": "GRCh38 agrees",
+   "GSTT4": "GRCh38 agrees",
+   "MAPK8IP2": "GRCh38 agrees",
+   "OR11H1": "no collinear GRCh37 CDS",
+   "POTEH": "GRCh38 agrees",
+   "PRAME": "GRCh38 agrees",
+   "RIBC2": "GRCh38 agrees",
+   "RSPH14": "GRCh38 agrees",
+   "SCARF2": "GRCh38 agrees",
+   "SLC25A18": "GRCh38 agrees",
+   "SMC1B": "neither agrees",
+   "SPECC1L": "GRCh37 agrees",
+   "VPREB1": "GRCh38 agrees",
+   "ZNF280A": "no collinear GRCh37 CDS",
+   "ZNF280B": "no collinear GRCh37 CDS"
+  },
+  "changed_genes_vs_swissprot_counts": {
+   "GRCh37 agrees": 3,
+   "GRCh38 agrees": 20,
+   "neither agrees": 3,
+   "no collinear GRCh37 CDS": 4
+  }
+ }
+}

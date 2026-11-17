@@ -1,0 +1,53 @@
+{
+ "pairs": 500000,
+ "reps": 3,
+ "reference": "B20 GRCh38 chr21 (R.fa)",
+ "options": [
+  "-ax",
+  "sr",
+  "-t",
+  "2",
+  "--secondary=no"
+ ],
+ "runs": {
+  "stock": [
+   {
+    "wall_s": 52.7815001889976,
+    "cpu_s": 102.68615000000001
+   },
+   {
+    "wall_s": 53.567299242000445,
+    "cpu_s": 103.75467
+   },
+   {
+    "wall_s": 52.96949062299973,
+    "cpu_s": 103.20148400000002
+   }
+  ],
+  "patched": [
+   {
+    "wall_s": 52.46136980799929,
+    "cpu_s": 102.681454
+   },
+   {
+    "wall_s": 53.82242530700023,
+    "cpu_s": 104.77000799999998
+   },
+   {
+    "wall_s": 53.058103647999815,
+    "cpu_s": 102.88313100000003
+   }
+  ]
+ },
+ "identity": {
+  "identical_without_ht": true,
+  "records": 1000020,
+  "mapped_records_without_tag": 0
+ },
+ "stock_wall_median_s": 52.96949062299973,
+ "patched_wall_median_s": 53.058103647999815,
+ "stock_cpu_median_s": 103.20148400000002,
+ "patched_cpu_median_s": 102.88313100000003,
+ "wall_ratio": 1.0016729068744643,
+ "cpu_ratio": 0.9969152284670636
+}

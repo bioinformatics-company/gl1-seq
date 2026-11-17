@@ -1,0 +1,607 @@
+{
+ "sequence": "chr21",
+ "n": 46709983,
+ "leaves": 10709,
+ "depth": 4,
+ "build_s": 6.1206630980004775,
+ "range_proofs": {
+  "1": {
+   "object_bytes": {
+    "mean": 4850.66,
+    "max": 9015
+   },
+   "binary_bytes": {
+    "mean": 4923.66,
+    "max": 9088
+   },
+   "json_bytes": {
+    "mean": 9977.09,
+    "max": 18306
+   },
+   "objects": {
+    "mean": 5.0,
+    "max": 5
+   },
+   "verify_ms": {
+    "mean": 0.2154957499669763,
+    "max": 0.45333499929256504
+   }
+  },
+  "1000": {
+   "object_bytes": {
+    "mean": 5005.73,
+    "max": 8624
+   },
+   "binary_bytes": {
+    "mean": 5079.32,
+    "max": 8699
+   },
+   "json_bytes": {
+    "mean": 10288.75,
+    "max": 17529
+   },
+   "objects": {
+    "mean": 5.295,
+    "max": 7
+   },
+   "verify_ms": {
+    "mean": 0.26518615999975736,
+    "max": 0.8187499997802661
+   }
+  },
+  "10000": {
+   "object_bytes": {
+    "mean": 7344.78,
+    "max": 11148
+   },
+   "binary_bytes": {
+    "mean": 7422.72,
+    "max": 11225
+   },
+   "json_bytes": {
+    "mean": 14977.87,
+    "max": 22582
+   },
+   "objects": {
+    "mean": 7.47,
+    "max": 13
+   },
+   "verify_ms": {
+    "mean": 0.9199060500486667,
+    "max": 2.66558899966185
+   }
+  },
+  "100000": {
+   "object_bytes": {
+    "mean": 31188.5,
+    "max": 34782
+   },
+   "binary_bytes": {
+    "mean": 31316.1,
+    "max": 34913
+   },
+   "json_bytes": {
+    "mean": 62789.38,
+    "max": 69985
+   },
+   "objects": {
+    "mean": 32.3,
+    "max": 72
+   },
+   "verify_ms": {
+    "mean": 6.107498740038864,
+    "max": 37.23971399995207
+   }
+  },
+  "1000000": {
+   "object_bytes": {
+    "mean": 263447.25,
+    "max": 272466
+   },
+   "binary_bytes": {
+    "mean": 264026.05,
+    "max": 273054
+   },
+   "json_bytes": {
+    "mean": 528432.65,
+    "max": 546493
+   },
+   "objects": {
+    "mean": 257.45,
+    "max": 283
+   },
+   "verify_ms": {
+    "mean": 42.767006050007694,
+    "max": 66.1463280002863
+   }
+  }
+ },
+ "certificates": {
+  "snv": {
+   "pieces": {
+    "mean": 3.0,
+    "max": 3
+   },
+   "new_objects": {
+    "mean": 5.166666666666667,
+    "max": 6
+   },
+   "objects_read": {
+    "mean": 11.083333333333334,
+    "max": 12
+   },
+   "object_bytes": {
+    "mean": 8879.833333333334,
+    "max": 16054
+   },
+   "binary_bytes": {
+    "mean": 9008.25,
+    "max": 16182
+   },
+   "compact_bytes": {
+    "mean": 4764.75,
+    "max": 8350
+   },
+   "json_bytes": {
+    "mean": 18324.5,
+    "max": 32672
+   },
+   "cert_objects": {
+    "mean": 10.166666666666666,
+    "max": 11
+   },
+   "symbols_compared": {
+    "mean": 9467.5,
+    "max": 24381
+   },
+   "walk_steps": {
+    "mean": 92.0,
+    "max": 135
+   },
+   "splice_ms": {
+    "mean": 0.8833028333962526,
+    "max": 1.3759060002485057
+   },
+   "certify_ms": {
+    "mean": 0.7254876666138443,
+    "max": 1.1297210003249347
+   },
+   "verify_ms": {
+    "mean": 1.0750856666466764,
+    "max": 1.5125600002647843
+   }
+  },
+  "indel_20bp": {
+   "pieces": {
+    "mean": 2.6666666666666665,
+    "max": 3
+   },
+   "new_objects": {
+    "mean": 5.083333333333333,
+    "max": 6
+   },
+   "objects_read": {
+    "mean": 11.25,
+    "max": 12
+   },
+   "object_bytes": {
+    "mean": 9964.5,
+    "max": 15867
+   },
+   "binary_bytes": {
+    "mean": 10104.833333333334,
+    "max": 16018
+   },
+   "compact_bytes": {
+    "mean": 5335.416666666667,
+    "max": 8318
+   },
+   "json_bytes": {
+    "mean": 20501.666666666668,
+    "max": 32327
+   },
+   "cert_objects": {
+    "mean": 10.333333333333334,
+    "max": 12
+   },
+   "symbols_compared": {
+    "mean": 11530.333333333334,
+    "max": 49818
+   },
+   "walk_steps": {
+    "mean": 99.0,
+    "max": 140
+   },
+   "splice_ms": {
+    "mean": 0.8657081667327778,
+    "max": 1.310900999669684
+   },
+   "certify_ms": {
+    "mean": 0.7519287500296438,
+    "max": 1.2829580000470742
+   },
+   "verify_ms": {
+    "mean": 1.2203408334698906,
+    "max": 2.170899000702775
+   }
+  },
+  "insertion_1kb": {
+   "pieces": {
+    "mean": 3.0,
+    "max": 3
+   },
+   "new_objects": {
+    "mean": 5.5,
+    "max": 7
+   },
+   "objects_read": {
+    "mean": 11.416666666666666,
+    "max": 12
+   },
+   "object_bytes": {
+    "mean": 9241.75,
+    "max": 13068
+   },
+   "binary_bytes": {
+    "mean": 10371.333333333334,
+    "max": 14196
+   },
+   "compact_bytes": {
+    "mean": 5114.833333333333,
+    "max": 6992
+   },
+   "json_bytes": {
+    "mean": 20050.083333333332,
+    "max": 27699
+   },
+   "cert_objects": {
+    "mean": 10.75,
+    "max": 13
+   },
+   "symbols_compared": {
+    "mean": 11477.166666666666,
+    "max": 17806
+   },
+   "walk_steps": {
+    "mean": 90.83333333333333,
+    "max": 141
+   },
+   "splice_ms": {
+    "mean": 0.9407977499146606,
+    "max": 1.1691419995258912
+   },
+   "certify_ms": {
+    "mean": 0.7674466667140223,
+    "max": 0.9684110000307555
+   },
+   "verify_ms": {
+    "mean": 1.3318955834620283,
+    "max": 1.751929999954882
+   }
+  },
+  "ten_scattered_snvs": {
+   "pieces": {
+    "mean": 21.0,
+    "max": 21
+   },
+   "new_objects": {
+    "mean": 32.166666666666664,
+    "max": 35
+   },
+   "objects_read": {
+    "mean": 51.333333333333336,
+    "max": 53
+   },
+   "object_bytes": {
+    "mean": 72484.75,
+    "max": 93516
+   },
+   "binary_bytes": {
+    "mean": 72840.08333333333,
+    "max": 93881
+   },
+   "compact_bytes": {
+    "mean": 38701.833333333336,
+    "max": 49882
+   },
+   "json_bytes": {
+    "mean": 146347.41666666666,
+    "max": 188432
+   },
+   "cert_objects": {
+    "mean": 65.08333333333333,
+    "max": 70
+   },
+   "symbols_compared": {
+    "mean": 108431.0,
+    "max": 178628
+   },
+   "walk_steps": {
+    "mean": 656.1666666666666,
+    "max": 773
+   },
+   "splice_ms": {
+    "mean": 5.783506500241249,
+    "max": 7.689023000239104
+   },
+   "certify_ms": {
+    "mean": 5.20210799997282,
+    "max": 6.5357780003978405
+   },
+   "verify_ms": {
+    "mean": 7.435819250000956,
+    "max": 9.783221000361664
+   }
+  },
+  "slice_50kb": {
+   "pieces": {
+    "mean": 1.0,
+    "max": 1
+   },
+   "new_objects": {
+    "mean": 3.5833333333333335,
+    "max": 5
+   },
+   "objects_read": {
+    "mean": 7.916666666666667,
+    "max": 9
+   },
+   "object_bytes": {
+    "mean": 11365.25,
+    "max": 14974
+   },
+   "binary_bytes": {
+    "mean": 11484.916666666666,
+    "max": 15093
+   },
+   "compact_bytes": {
+    "mean": 9046.166666666666,
+    "max": 11863
+   },
+   "json_bytes": {
+    "mean": 23240.833333333332,
+    "max": 30456
+   },
+   "cert_objects": {
+    "mean": 10.5,
+    "max": 13
+   },
+   "symbols_compared": {
+    "mean": 17013.833333333332,
+    "max": 38244
+   },
+   "walk_steps": {
+    "mean": 21.5,
+    "max": 27
+   },
+   "splice_ms": {
+    "mean": 0.695625750116354,
+    "max": 0.9745870002006995
+   },
+   "certify_ms": {
+    "mean": 0.6707845834625914,
+    "max": 0.900834000276518
+   },
+   "verify_ms": {
+    "mean": 1.1014089166868264,
+    "max": 1.6122780007208348
+   }
+  },
+  "slice_5mb": {
+   "pieces": {
+    "mean": 1.0,
+    "max": 1
+   },
+   "new_objects": {
+    "mean": 6.25,
+    "max": 9
+   },
+   "objects_read": {
+    "mean": 11.416666666666666,
+    "max": 13
+   },
+   "object_bytes": {
+    "mean": 10799.083333333334,
+    "max": 14179
+   },
+   "binary_bytes": {
+    "mean": 10927.0,
+    "max": 14312
+   },
+   "compact_bytes": {
+    "mean": 7305.083333333333,
+    "max": 9937
+   },
+   "json_bytes": {
+    "mean": 22131.333333333332,
+    "max": 28903
+   },
+   "cert_objects": {
+    "mean": 14.666666666666666,
+    "max": 19
+   },
+   "symbols_compared": {
+    "mean": 12870.333333333334,
+    "max": 21040
+   },
+   "walk_steps": {
+    "mean": 65.33333333333333,
+    "max": 90
+   },
+   "splice_ms": {
+    "mean": 0.6945597500968385,
+    "max": 0.9401800007253769
+   },
+   "certify_ms": {
+    "mean": 0.6281784998615573,
+    "max": 0.85020899950905
+   },
+   "verify_ms": {
+    "mean": 1.0313300000082866,
+    "max": 1.3410820001809043
+   }
+  },
+  "concat_chr21_chr22": {
+   "pieces": {
+    "mean": 2.0,
+    "max": 2
+   },
+   "new_objects": {
+    "mean": 9.0,
+    "max": 9
+   },
+   "objects_read": {
+    "mean": 17.0,
+    "max": 17
+   },
+   "object_bytes": {
+    "mean": 27139.0,
+    "max": 27139
+   },
+   "binary_bytes": {
+    "mean": 27315.0,
+    "max": 27315
+   },
+   "compact_bytes": {
+    "mean": 17126.0,
+    "max": 17126
+   },
+   "json_bytes": {
+    "mean": 55023.0,
+    "max": 55023
+   },
+   "cert_objects": {
+    "mean": 18.0,
+    "max": 18
+   },
+   "symbols_compared": {
+    "mean": 21045498.0,
+    "max": 21045498
+   },
+   "walk_steps": {
+    "mean": 2678.0,
+    "max": 2678
+   },
+   "splice_ms": {
+    "mean": 322.9876163331937,
+    "max": 387.05609099997673
+   },
+   "certify_ms": {
+    "mean": 6.156492666680909,
+    "max": 7.462394999492972
+   },
+   "verify_ms": {
+    "mean": 6.017511666868813,
+    "max": 6.236321000869793
+   }
+  },
+  "translocation_1mb": {
+   "pieces": {
+    "mean": 4.0,
+    "max": 4
+   },
+   "new_objects": {
+    "mean": 12.666666666666666,
+    "max": 17
+   },
+   "objects_read": {
+    "mean": 22.0,
+    "max": 26
+   },
+   "object_bytes": {
+    "mean": 27673.666666666668,
+    "max": 40587
+   },
+   "binary_bytes": {
+    "mean": 27850.25,
+    "max": 40776
+   },
+   "compact_bytes": {
+    "mean": 16076.25,
+    "max": 22646
+   },
+   "json_bytes": {
+    "mean": 56061.666666666664,
+    "max": 81920
+   },
+   "cert_objects": {
+    "mean": 25.666666666666668,
+    "max": 32
+   },
+   "symbols_compared": {
+    "mean": 38800.0,
+    "max": 97474
+   },
+   "walk_steps": {
+    "mean": 252.08333333333334,
+    "max": 338
+   },
+   "splice_ms": {
+    "mean": 2.2528524998506327,
+    "max": 3.2944720005616546
+   },
+   "certify_ms": {
+    "mean": 2.0835940831602784,
+    "max": 3.377078000085021
+   },
+   "verify_ms": {
+    "mean": 2.911974249930912,
+    "max": 4.358809000223118
+   }
+  },
+  "inversion_free_duplication_100kb": {
+   "pieces": {
+    "mean": 2.0,
+    "max": 2
+   },
+   "new_objects": {
+    "mean": 5.416666666666667,
+    "max": 6
+   },
+   "objects_read": {
+    "mean": 12.833333333333334,
+    "max": 14
+   },
+   "object_bytes": {
+    "mean": 14753.0,
+    "max": 23807
+   },
+   "binary_bytes": {
+    "mean": 14883.166666666666,
+    "max": 23940
+   },
+   "compact_bytes": {
+    "mean": 9178.25,
+    "max": 15178
+   },
+   "json_bytes": {
+    "mean": 30066.583333333332,
+    "max": 48182
+   },
+   "cert_objects": {
+    "mean": 12.583333333333334,
+    "max": 14
+   },
+   "symbols_compared": {
+    "mean": 16945.0,
+    "max": 51030
+   },
+   "walk_steps": {
+    "mean": 108.75,
+    "max": 161
+   },
+   "splice_ms": {
+    "mean": 1.069969416676031,
+    "max": 1.447507000193582
+   },
+   "certify_ms": {
+    "mean": 0.901184166650637,
+    "max": 1.315060999331763
+   },
+   "verify_ms": {
+    "mean": 1.4213328333880781,
+    "max": 2.182612000069639
+   }
+  }
+ }
+}

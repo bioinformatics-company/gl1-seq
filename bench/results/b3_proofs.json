@@ -1,0 +1,61 @@
+{
+ "sequence": "chr21",
+ "length": 46709983,
+ "depth": 4,
+ "rows": [
+  {
+   "range": 1,
+   "v3 proof bytes (median)": 4851,
+   "v3 objects (median)": 5,
+   "v3 verify ms (median)": 0.16,
+   "v3 bytes per base": 4851.0,
+   "GL1 1 Mb chunk + Merkle path (DNA4)": 500384,
+   "binary Merkle over 1 kb 2-bit chunks": 1274
+  },
+  {
+   "range": 100,
+   "v3 proof bytes (median)": 4397,
+   "v3 objects (median)": 5,
+   "v3 verify ms (median)": 0.16,
+   "v3 bytes per base": 43.97,
+   "GL1 1 Mb chunk + Merkle path (DNA4)": 500384,
+   "binary Merkle over 1 kb 2-bit chunks": 1274
+  },
+  {
+   "range": 1000,
+   "v3 proof bytes (median)": 4455,
+   "v3 objects (median)": 5,
+   "v3 verify ms (median)": 0.21,
+   "v3 bytes per base": 4.455,
+   "GL1 1 Mb chunk + Merkle path (DNA4)": 500384,
+   "binary Merkle over 1 kb 2-bit chunks": 1524
+  },
+  {
+   "range": 10000,
+   "v3 proof bytes (median)": 7146,
+   "v3 objects (median)": 7,
+   "v3 verify ms (median)": 0.7,
+   "v3 bytes per base": 0.715,
+   "GL1 1 Mb chunk + Merkle path (DNA4)": 500384,
+   "binary Merkle over 1 kb 2-bit chunks": 3774
+  },
+  {
+   "range": 100000,
+   "v3 proof bytes (median)": 30701,
+   "v3 objects (median)": 32,
+   "v3 verify ms (median)": 5.56,
+   "v3 bytes per base": 0.307,
+   "GL1 1 Mb chunk + Merkle path (DNA4)": 500384,
+   "binary Merkle over 1 kb 2-bit chunks": 26274
+  },
+  {
+   "range": 1000000,
+   "v3 proof bytes (median)": 266663,
+   "v3 objects (median)": 264,
+   "v3 verify ms (median)": 56.12,
+   "v3 bytes per base": 0.267,
+   "GL1 1 Mb chunk + Merkle path (DNA4)": 1000384,
+   "binary Merkle over 1 kb 2-bit chunks": 251274
+  }
+ ]
+}

@@ -1,0 +1,718 @@
+{
+ "what": "the whole-genome campaign (bench/home/campaign.py) run end to end on a stand-in built from B20's chr21 data: chr21 as the reference, B20's five masks as FixItFelix's duplicated.bed, two CRAMs of B20's simulated pairs (200,000 as TEST1, the next 100,000 as TEST2), HG002's GRCh38 chr21 benchmark as TEST1's truth set, a 40-gene GTF and a synthetic panel (4,000 SNVs, 400 indels, AF 0.6); pysam 0.24's samtools and bcftools; minimap2 2.28 stock and 2.28-r1209-gsq-ht3; 2 CPUs, 8 GB",
+ "release": "3.3a6, run from scratch (reuse-merge in read order, no depth cap, deep columns counted)",
+ "resumed": "the same command run again after the campaign finished skipped every stage but the report",
+ "stages": {
+  "cohort-fetch:TEST2": {
+   "status": "done",
+   "seconds": 0
+  },
+  "check": {
+   "status": "done",
+   "seconds": 0.1
+  },
+  "fastq:TEST1": {
+   "status": "done",
+   "seconds": 4.3
+  },
+  "updates": {
+   "status": "done",
+   "seconds": 81.1
+  },
+  "smoke": {
+   "status": "done",
+   "seconds": 321.7
+  },
+  "run:TEST1": {
+   "status": "done",
+   "seconds": 1170.4
+  },
+  "bio:TEST1": {
+   "status": "done",
+   "seconds": 2.7
+  },
+  "long:b28": {
+   "status": "done",
+   "seconds": 20.7
+  },
+  "long:b30": {
+   "status": "done",
+   "seconds": 7.4
+  },
+  "fastq:TEST2": {
+   "status": "done",
+   "seconds": 3.0
+  },
+  "run:TEST2": {
+   "status": "done",
+   "seconds": 140.3
+  },
+  "bio:TEST2": {
+   "status": "done",
+   "seconds": 1.7
+  },
+  "clean:TEST2": {
+   "status": "done",
+   "seconds": 0.0
+  },
+  "report": {
+   "status": "done",
+   "seconds": 0.1
+  }
+ },
+ "updates": {
+  "fixitfelix": {
+   "certificates": 1,
+   "bytes": 265940,
+   "build_s": 10.755534007000279,
+   "verify_s": 0.11640961499961122,
+   "coordinates_kept": true
+  },
+  "major-snv": {
+   "certificates": 1,
+   "bytes": 4840537,
+   "build_s": 16.73085039199941,
+   "verify_s": 1.9353586990000622,
+   "coordinates_kept": true
+  },
+  "rearrange": {
+   "certificates": 1,
+   "bytes": 27313,
+   "build_s": 11.23202209899955,
+   "verify_s": 0.00752286799979629,
+   "coordinates_kept": false
+  },
+  "major": {
+   "certificates": 1,
+   "bytes": 5121981,
+   "build_s": 17.017084129000068,
+   "verify_s": 1.86400069299998,
+   "coordinates_kept": false
+  },
+  "fixitfelix+major-snv": {
+   "certificates": 1,
+   "bytes": 4840537,
+   "build_s": 17.27076705700074,
+   "verify_s": 1.9483821089997946,
+   "coordinates_kept": true
+  }
+ },
+ "smoke": {
+  "pairs": 20000,
+  "audit_bound": 0.001,
+  "audit_windows": 5,
+  "rows": [
+   {
+    "sample": "TEST1",
+    "update": "fixitfelix",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 20000,
+    "reused": 14297,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 372,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 14.3,
+    "full_s": 13.3,
+    "reuse_peak_tree_mb": 450,
+    "full_peak_tree_mb": 227
+   },
+   {
+    "sample": "TEST1",
+    "update": "major-snv",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 20000,
+    "reused": 6870,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 394,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 31.7,
+    "full_s": 13.0,
+    "reuse_peak_tree_mb": 672,
+    "full_peak_tree_mb": 225
+   },
+   {
+    "sample": "TEST1",
+    "update": "rearrange",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 20000,
+    "reused": 479,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 369,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 25.6,
+    "full_s": 12.8,
+    "reuse_peak_tree_mb": 1187,
+    "full_peak_tree_mb": 235
+   },
+   {
+    "sample": "TEST1",
+    "update": "rearrange",
+    "after": null,
+    "rule": "tie-free",
+    "pairs": 20000,
+    "reused": 14022,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 369,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 23.6,
+    "full_s": 12.8,
+    "reuse_peak_tree_mb": 1186,
+    "full_peak_tree_mb": 235
+   },
+   {
+    "sample": "TEST1",
+    "update": "major",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 20000,
+    "reused": 960,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 401,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 40.3,
+    "full_s": 12.3,
+    "reuse_peak_tree_mb": 1650,
+    "full_peak_tree_mb": 223
+   },
+   {
+    "sample": "TEST1",
+    "update": "major",
+    "after": null,
+    "rule": "tie-free",
+    "pairs": 20000,
+    "reused": 6406,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 401,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 38.8,
+    "full_s": 12.3,
+    "reuse_peak_tree_mb": 1664,
+    "full_peak_tree_mb": 223
+   },
+   {
+    "sample": "TEST1",
+    "update": "fixitfelix+major-snv",
+    "after": "fixitfelix",
+    "rule": "stationary",
+    "pairs": 20000,
+    "reused": 6870,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 40001,
+    "calls_equal_every_field": true,
+    "call_records": 397,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 31.4,
+    "full_s": 14.2,
+    "reuse_peak_tree_mb": 802,
+    "full_peak_tree_mb": 223
+   }
+  ]
+ },
+ "run": {
+  "rows": [
+   {
+    "sample": "TEST1",
+    "update": "fixitfelix",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 200000,
+    "reused": 143313,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400006,
+    "calls_equal_every_field": true,
+    "call_records": 16343,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 49.2,
+    "full_s": 82.1,
+    "reuse_peak_tree_mb": 852,
+    "full_peak_tree_mb": 605
+   },
+   {
+    "sample": "TEST1",
+    "update": "major-snv",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 200000,
+    "reused": 68746,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400006,
+    "calls_equal_every_field": true,
+    "call_records": 17951,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 115.1,
+    "full_s": 80.5,
+    "reuse_peak_tree_mb": 1246,
+    "full_peak_tree_mb": 608
+   },
+   {
+    "sample": "TEST1",
+    "update": "rearrange",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 200000,
+    "reused": 4870,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400010,
+    "calls_equal_every_field": true,
+    "call_records": 16217,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 75.8,
+    "full_s": 88.5,
+    "reuse_peak_tree_mb": 1230,
+    "full_peak_tree_mb": 608
+   },
+   {
+    "sample": "TEST1",
+    "update": "rearrange",
+    "after": null,
+    "rule": "tie-free",
+    "pairs": 200000,
+    "reused": 140687,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400010,
+    "calls_equal_every_field": true,
+    "call_records": 16217,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 70.8,
+    "full_s": 88.5,
+    "reuse_peak_tree_mb": 1273,
+    "full_peak_tree_mb": 608
+   },
+   {
+    "sample": "TEST1",
+    "update": "major",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 200000,
+    "reused": 9783,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400006,
+    "calls_equal_every_field": true,
+    "call_records": 18113,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 114.3,
+    "full_s": 80.0,
+    "reuse_peak_tree_mb": 1864,
+    "full_peak_tree_mb": 608
+   },
+   {
+    "sample": "TEST1",
+    "update": "major",
+    "after": null,
+    "rule": "tie-free",
+    "pairs": 200000,
+    "reused": 63892,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400006,
+    "calls_equal_every_field": true,
+    "call_records": 18113,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 111.9,
+    "full_s": 80.0,
+    "reuse_peak_tree_mb": 1775,
+    "full_peak_tree_mb": 608
+   },
+   {
+    "sample": "TEST1",
+    "update": "fixitfelix+major-snv",
+    "after": "fixitfelix",
+    "rule": "stationary",
+    "pairs": 200000,
+    "reused": 68746,
+    "block_cache": "written",
+    "alignments_equal": true,
+    "alignment_records": 400006,
+    "calls_equal_every_field": true,
+    "call_records": 18108,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 97.2,
+    "full_s": 81.6,
+    "reuse_peak_tree_mb": 1103,
+    "full_peak_tree_mb": 605
+   },
+   {
+    "sample": "TEST2",
+    "update": "fixitfelix",
+    "after": null,
+    "rule": "stationary",
+    "pairs": 100000,
+    "reused": 71838,
+    "block_cache": "read",
+    "alignments_equal": true,
+    "alignment_records": 200006,
+    "calls_equal_every_field": true,
+    "call_records": 6369,
+    "first_differing_call": null,
+    "audit_pairs_differing": 0,
+    "audit_windows_differing": 0,
+    "merge_order": "input",
+    "whole_sequences_called": [],
+    "audit_windows_skipped": 0,
+    "reuse_s": 30.6,
+    "full_s": 51.0,
+    "reuse_peak_tree_mb": 719,
+    "full_peak_tree_mb": 419
+   }
+  ],
+  "block_cache": {
+   "TEST1": "written",
+   "TEST2": "read"
+  }
+ },
+ "identity": {
+  "pairs": 20000,
+  "all_identical": true,
+  "comparisons": [
+   {
+    "identical_without_ht": true,
+    "records": 40001,
+    "mapped_records_without_tag": 0,
+    "reference": "old"
+   },
+   {
+    "identical_without_ht": true,
+    "records": 40001,
+    "mapped_records_without_tag": 0,
+    "reference": "fixitfelix"
+   },
+   {
+    "identical_without_ht": true,
+    "records": 40001,
+    "mapped_records_without_tag": 0,
+    "reference": "rearrange"
+   }
+  ]
+ },
+ "bio": {
+  "TEST1": {
+   "original": {
+    "benchmark": {
+     "truth": 53156,
+     "tp": 11503,
+     "fn": 41653,
+     "fp": 20,
+     "recall": 0.21640078260215215,
+     "precision": 0.9982643408834505,
+     "bases": 31769816
+    },
+    "partner regions": {
+     "truth": 294,
+     "tp": 3,
+     "fn": 291,
+     "fp": 0,
+     "recall": 0.01020408163265306,
+     "precision": 1.0,
+     "bases": 437093
+    },
+    "masked intervals": {
+     "truth": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "bases": 0
+    },
+    "genes": {
+     "GENE38 (chr21:43000001-43060000)": {
+      "truth": 8,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "bases": 8679
+     }
+    }
+   },
+   "corrected": {
+    "benchmark": {
+     "truth": 53156,
+     "tp": 11557,
+     "fn": 41599,
+     "fp": 20,
+     "recall": 0.21741666039581609,
+     "precision": 0.9982724367279951,
+     "bases": 31769816
+    },
+    "partner regions": {
+     "truth": 294,
+     "tp": 57,
+     "fn": 237,
+     "fp": 0,
+     "recall": 0.19387755102040816,
+     "precision": 1.0,
+     "bases": 437093
+    },
+    "masked intervals": {
+     "truth": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "bases": 0
+    },
+    "genes": {
+     "GENE38 (chr21:43000001-43060000)": {
+      "truth": 8,
+      "tp": 1,
+      "fn": 7,
+      "fp": 0,
+      "recall": 0.125,
+      "precision": 1.0,
+      "bases": 8679
+     }
+    }
+   },
+   "corrected (reuse)": {
+    "benchmark": {
+     "truth": 53156,
+     "tp": 11557,
+     "fn": 41599,
+     "fp": 20,
+     "recall": 0.21741666039581609,
+     "precision": 0.9982724367279951,
+     "bases": 31769816
+    },
+    "partner regions": {
+     "truth": 294,
+     "tp": 57,
+     "fn": 237,
+     "fp": 0,
+     "recall": 0.19387755102040816,
+     "precision": 1.0,
+     "bases": 437093
+    },
+    "masked intervals": {
+     "truth": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "bases": 0
+    },
+    "genes": {
+     "GENE38 (chr21:43000001-43060000)": {
+      "truth": 8,
+      "tp": 1,
+      "fn": 7,
+      "fp": 0,
+      "recall": 0.125,
+      "precision": 1.0,
+      "bases": 8679
+     }
+    }
+   }
+  },
+  "TEST2": {
+   "original": {
+    "genome": {
+     "calls": 4180,
+     "bases": 46709983
+    },
+    "partner regions": {
+     "calls": 2,
+     "bases": 769246
+    },
+    "masked intervals": {
+     "calls": 0,
+     "bases": 770949
+    },
+    "genes": {
+     "GENE38 (chr21:43000001-43060000)": {
+      "calls": 0,
+      "bases": 24350
+     }
+    }
+   },
+   "corrected": {
+    "genome": {
+     "calls": 4206,
+     "bases": 46709983,
+     "gained": 26,
+     "lost": 0,
+     "shared": 4180
+    },
+    "partner regions": {
+     "calls": 28,
+     "bases": 769246,
+     "gained": 26,
+     "lost": 0,
+     "shared": 2
+    },
+    "masked intervals": {
+     "calls": 0,
+     "bases": 770949,
+     "gained": 0,
+     "lost": 0,
+     "shared": 0
+    },
+    "genes": {
+     "GENE38 (chr21:43000001-43060000)": {
+      "calls": 2,
+      "bases": 24350,
+      "gained": 2,
+      "lost": 0,
+      "shared": 0
+     }
+    }
+   },
+   "corrected (reuse)": {
+    "genome": {
+     "calls": 4206,
+     "bases": 46709983,
+     "gained": 26,
+     "lost": 0,
+     "shared": 4180
+    },
+    "partner regions": {
+     "calls": 28,
+     "bases": 769246,
+     "gained": 26,
+     "lost": 0,
+     "shared": 2
+    },
+    "masked intervals": {
+     "calls": 0,
+     "bases": 770949,
+     "gained": 0,
+     "lost": 0,
+     "shared": 0
+    },
+    "genes": {
+     "GENE38 (chr21:43000001-43060000)": {
+      "calls": 2,
+      "bases": 24350,
+      "gained": 2,
+      "lost": 0,
+      "shared": 0
+     }
+    }
+   }
+  },
+  "partner_bases": 769246,
+  "mask_bases": 770949
+ },
+ "stale_indel_fields": {
+  "found_by": "merged alignments equal in all seven update-rule runs of the smoke stage; calls different in four (major-snv stationary, major stationary, major tie-free, fixitfelix+major-snv stationary), one record each",
+  "differing_records": {
+   "major-snv stationary": 1,
+   "major stationary": 1,
+   "major tie-free": 1,
+   "fixitfelix+major-snv stationary": 1
+  },
+  "every_difference": "an INDEL record whose INFO/MQSBZ and INFO/BQBZ were present in one file and absent in the other; every other field of every record equal",
+  "example": {
+   "record": "chr21:19577466 CAAAAAAAAAAAAAAA>CAAAAAAAAAAAAAAAA, DP=2, DP4=0,0,1,1",
+   "whole_chromosome_call": "no MQSBZ, BQBZ",
+   "region_call": "MQSBZ=0;BQBZ=0",
+   "reach": "the same full BAM called from a region start 7 kb or less before the site writes the fields, from 10 kb or more (to the chromosome start) does not"
+  },
+  "cause": "bcftools bam2bcf.c bcf_call_combine computes mwu_bq and mwu_mqs (BQBZ, MQSBZ) for SNV candidates only and never resets them for indels; the call structure is reused from site to site (read in bcftools 1.21, 1.22, 1.23 and develop; observed with pysam's 1.24)",
+  "fix": "both arms remove INFO/MQSBZ and INFO/BQBZ from INDEL records after calling (wg_reuse.py strip_stale_indel_fields; semantics call/bcftools-mpileup/2); afterwards, in the stand-in run again from scratch for the release (3.3a5, after the pre-release review), 7 of 7 smoke runs and 8 of 8 run rows equal full recalling in every field"
+ },
+ "deep_columns": {
+  "found": "the mini PC's whole-genome smoke run (3.3a5): calls differing at columns of 61-329 reads with alignments equal (bcftools' depth cap and errmod_cal's 255-base sample read the order of reads that start at one position, and the sample's generator every earlier deep column of the run; B31)",
+  "fix": "call/bcftools-mpileup/3: reuse-merge in the reads' input order, no depth cap in both arms, sequences whose regions hold a column of more than 255 reads called whole; in this stand-in, run again from scratch for 3.3a6, 7 of 7 smoke runs and 8 of 8 run rows equal full recalling in every field"
+ }
+}

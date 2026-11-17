@@ -1,0 +1,6 @@
+# build outputs (make clean removes them)
+*.o
+libgsq.a
+gsq_test
+gsq_id
+xcheck_cases.json

@@ -1,0 +1,95 @@
+{
+ "_note": "wg_reuse.py configuration for a 48-GB, 16-thread machine; paths are examples. A certificate applies to the sequence its file is named after (chr1.gsq) unless certificate_names says otherwise. pipe_full maps and sorts the full arm in one pipe (no SAM file); audit_bound and audit_windows run gsq's audits in every reuse arm. campaign.py writes these configurations itself; this file documents the keys.",
+ "work": "/data/gsq/work",
+ "threads": 14,
+ "sort_threads": 8,
+ "sort_mem": "1500M",
+ "call_jobs": 12,
+ "gsq_jobs": 8,
+ "minimap2": "/opt/minimap2-ht3/minimap2",
+ "samtools": "samtools",
+ "bcftools": "bcftools",
+ "max_memory_gb": 40,
+ "max_symbols": 500000000,
+ "max_steps": 40000000,
+ "block_cache": true,
+ "delete_sam": true,
+ "keep_old_sam": false,
+ "keep_merged_bam": false,
+ "keep_name_sorted": false,
+ "pipe_full": true,
+ "audit_bound": 0.0001,
+ "audit_windows": 20,
+ "old_reference": "/home/USER/gsq/ref/old.fa",
+ "reads": {
+  "NA12878": [
+   "/data/gsq/reads/NA12878_1.fq.gz",
+   "/data/gsq/reads/NA12878_2.fq.gz"
+  ]
+ },
+ "updates": [
+  {
+   "name": "fixitfelix",
+   "new_reference": "/home/USER/gsq/ref/fixitfelix/new.fa",
+   "certificates": [
+    "/home/USER/gsq/ref/fixitfelix/chr1.gsq"
+   ],
+   "moving_rules": [
+    "stationary"
+   ]
+  },
+  {
+   "name": "major",
+   "new_reference": "/home/USER/gsq/ref/major/new.fa",
+   "certificates": [
+    "/home/USER/gsq/ref/major/chr1.gsq"
+   ],
+   "moving_rules": [
+    "stationary",
+    "tie-free"
+   ]
+  }
+ ],
+ "tools": {
+  "leviosam2": "/opt/conda/envs/leviosam2/bin/leviosam2"
+ },
+ "liftover": [
+  {
+   "name": "leviosam2",
+   "steps": [
+    [
+     "{leviosam2}",
+     "index",
+     "-c",
+     "{chain}",
+     "-p",
+     "{out}.index",
+     "-F",
+     "{new_fa}.fai"
+    ],
+    [
+     "{leviosam2}",
+     "lift",
+     "-C",
+     "{out}.index.clft",
+     "-a",
+     "{old_bam}",
+     "-p",
+     "{out}.lifted",
+     "-O",
+     "bam",
+     "-t",
+     "{threads}"
+    ]
+   ],
+   "output": "{out}.lifted.bam"
+  },
+  {
+   "name": "airlift",
+   "enabled": false,
+   "_note": "steps from AirLift's README (github.com/CMU-SAFARI/AirLift); placeholders: {old_fa} {new_fa} {old_bam} {old_sam} {r1} {r2} {minimap2} {threads} {out}, and the tools above",
+   "steps": [],
+   "output": "{out}.bam"
+  }
+ ]
+}
