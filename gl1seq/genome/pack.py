@@ -27,22 +27,30 @@ TRAILER = struct.Struct(">QQQQ8s")     # 40 bytes
 
 
 class PackWriter:
-    """Objects are appended as they come (each id once); `close(header)` writes index and header."""
+    """Objects are appended as they come (each id once); `close(header)` writes index and header.
+    5.11.19: each object also records `group`, the part of a plan it goes with (0 the reference, then
+    one per genome): the lowest group of all that add it, so that a tree's objects are never in a
+    later part than the tree. The file is unchanged."""
 
     def __init__(self, path: str):
         self.path = path
         self.tmp = path + ".tmp"
         self.f = open(self.tmp, "wb")
         self.f.write(MAGIC)
-        self.index: Dict[bytes, Tuple[int, int, int, int]] = {}
+        self.index: Dict[bytes, Tuple[int, int, int, int, int]] = {}
         self.bytes = 0
+        self.group = 0
+        self._reader = None
 
     def add(self, oid: bytes, data: bytes, level: int, family: int) -> bool:
-        if oid in self.index:
+        e = self.index.get(oid)
+        if e is not None:
+            if self.group < e[4]:       # an object of several groups goes with the first of them in a plan
+                self.index[oid] = (e[0], e[1], e[2], e[3], self.group)
             return False
         off = self.f.tell()
         self.f.write(data)
-        self.index[oid] = (off, len(data), level, family)
+        self.index[oid] = (off, len(data), level, family, self.group)
         self.bytes += len(data)
         return True
 
@@ -51,17 +59,28 @@ class PackWriter:
 
     def read(self, oid: bytes) -> bytes:
         """An object already written (the plan re-reads objects while the pack is open)."""
-        off, ln, _, _ = self.index[oid]
-        self.f.flush()
-        with open(self.tmp, "rb") as g:
-            g.seek(off)
-            return g.read(ln)
+        e = self.index[oid]
+        if self._reader is None:
+            self.f.flush()
+            self._reader = open(self.tmp, "rb")
+            self._flushed = self.f.tell()
+        elif e[0] + e[1] > self._flushed:
+            self.f.flush()
+            self._flushed = self.f.tell()
+        return os.pread(self._reader.fileno(), e[1], e[0]) if hasattr(os, "pread") else self._seek_read(e[0], e[1])
+
+    def _seek_read(self, off: int, ln: int) -> bytes:
+        self._reader.seek(off)
+        return self._reader.read(ln)
 
     def close(self, header: dict) -> None:
+        if self._reader is not None:
+            self._reader.close()
+            self._reader = None
         header = dict(header, format=FORMAT, objects=len(self.index), object_bytes=self.bytes)
         index_off = self.f.tell()
         for oid in sorted(self.index):
-            off, ln, lvl, fam = self.index[oid]
+            off, ln, lvl, fam = self.index[oid][:4]
             self.f.write(ENTRY.pack(oid, off, ln, lvl, fam))
         header_off = self.f.tell()
         hb = json.dumps(header, sort_keys=True, separators=(",", ":")).encode()
@@ -98,13 +117,17 @@ class Pack:
         e = self.index.get(oid)
         if e is None:
             return None
-        self.f.seek(e[0])
-        b = self.f.read(e[1])
+        # 5.11.19: a positioned read, so that threads and forked processes may share an open pack
+        b = os.pread(self.f.fileno(), e[1], e[0]) if hasattr(os, "pread") else self._seek_read(e[0], e[1])
         if verify:
             h = K(b) if e[2] > 0 else K(b"\x00" + b)
             if h != oid:
                 raise ValueError("pack object %s does not hash to its id" % oid.hex())
         return b
+
+    def _seek_read(self, off: int, ln: int) -> bytes:
+        self.f.seek(off)
+        return self.f.read(ln)
 
     def __len__(self) -> int:
         return len(self.index)

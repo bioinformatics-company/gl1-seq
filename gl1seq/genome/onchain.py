@@ -142,6 +142,7 @@ class Store:
         self.obj: Dict[bytes, int] = {}
         self.code: Dict[bytes, bytes] = {}          # data contract address -> runtime code (or its K)
         self.keep_code = True                       # False: keep K(code) only (whole genomes)
+        self.keep_events = True                     # 5.11.19: False keeps no Stored events (whole genomes)
         self.object_count = 0
         self.stored_bytes = 0
         self.events: List[Event] = []
@@ -157,39 +158,44 @@ class Store:
 
     def _record(self, oid: bytes, a: bytes, length: int, level: int, fam: int, size: int) -> None:
         self.obj[oid] = int.from_bytes(a, "big") | (length << 160) | (level << 224) | (fam << 232)
-        self.events.append(Event("store", "Stored", (oid, level, fam, length, size)))
+        if self.keep_events:
+            self.events.append(Event("store", "Stored", (oid, level, fam, length, size)))
 
     def _count(self, added: int, nbytes: int) -> None:
         self.object_count += added
         self.stored_bytes += nbytes
 
     def put_leaves(self, leaves: Sequence[bytes]) -> int:
-        staged = []
+        staged, seen = [], set()
         for i, x in enumerate(leaves):
             ln, fam, ok = leaf_frame(x)
             if not ok:
                 raise Revert("BadLeaf", i)
             oid = leaf_id(x)
-            if oid in self.obj or any(s[0] == oid for s in staged):
+            if oid in self.obj or oid in seen:
                 continue
+            seen.add(oid)
             staged.append((oid, x, ln, fam))
         return self._commit(staged, 0)
 
     def put_pages(self, pages: Sequence[bytes]) -> int:
-        staged = []
+        staged, seen = [], set()
         for i, x in enumerate(pages):
             count, ok = page_frame(x)
             if not ok:
                 raise Revert("BadPage", i)
             oid = page_id(x)
-            if oid in self.obj or any(s[0] == oid for s in staged):
+            if oid in self.obj or oid in seen:
                 continue
+            seen.add(oid)
             staged.append((oid, x, count, FAM_REC))
         return self._commit(staged, 0)
 
     def put_nodes(self, nodes: Sequence[bytes]) -> int:
-        """Children may be earlier nodes of the same call (bottom-up), as in the contract."""
-        snapshot = (dict(self.obj), dict(self.code), self.object_count, self.stored_bytes, len(self.events))
+        """Children may be earlier nodes of the same call (bottom-up), as in the contract. 5.11.19: a
+        call that reverts takes back what it wrote (the objects it added), not a copy of the store."""
+        added_ids: List[bytes] = []
+        counters = (self.object_count, self.stored_bytes, len(self.events))
         try:
             added = nb = 0
             for i, x in enumerate(nodes):
@@ -218,13 +224,17 @@ class Store:
                 if total >= 1 << 64:
                     raise Revert("BadNode", i, (1 << 256) - 1)
                 self._record(oid, self._deploy(oid, x), total, level, fam, n)
+                added_ids.append(oid)
                 added += 1
                 nb += n
             self._count(added, nb)
             return added
         except Revert:
-            self.obj, self.code, self.object_count, self.stored_bytes = snapshot[0], snapshot[1], snapshot[2], snapshot[3]
-            del self.events[snapshot[4]:]
+            for oid in added_ids:
+                w = self.obj.pop(oid)
+                self.code.pop((w & ((1 << 160) - 1)).to_bytes(20, "big"), None)
+            self.object_count, self.stored_bytes = counters[0], counters[1]
+            del self.events[counters[2]:]
             raise
 
     def _commit(self, staged, level: int) -> int:

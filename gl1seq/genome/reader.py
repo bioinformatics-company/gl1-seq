@@ -411,6 +411,10 @@ def main(argv=None) -> int:
     a3 = sub.add_parser("verify")
     a3.add_argument("pack")
     a3.add_argument("--genome")
+    a3.add_argument("--jobs", type=int, default=1,
+                    help="processes: a sequence at a time, its haplotypes side by side (5.11.19; whole genomes)")
+    a3.add_argument("--reference", action="store_true",
+                    help="also rebuild every reference sequence and compare it with its id (5.11.19)")
     a = ap.parse_args(argv)
     with Pack(a.pack) as pack:
         return _main(a, Genomes(pack))
@@ -434,6 +438,8 @@ def _main(a, gs: "Genomes") -> int:
         if out is not sys.stdout:
             out.close()
         return 0
+    if getattr(a, "jobs", 1) > 1 or getattr(a, "reference", False):
+        return _verify_by_sequence(gs, [a.genome] if a.genome else list(gs.genomes), max(1, a.jobs), a.reference)
     bad = 0
     refs: Dict[str, bytes] = {}
     for name in ([a.genome] if a.genome else list(gs.genomes)):
@@ -450,6 +456,80 @@ def _main(a, gs: "Genomes") -> int:
             except ReadError as ex:
                 bad += 1
                 print("FAIL %s" % ex)
+    return 1 if bad else 0
+
+
+_JOB: dict = {}
+
+
+def _rebuild(task) -> Tuple[str, str, int, Optional[str]]:
+    """(genome, sequence, haplotype, error or None): one haplotype rebuilt in a forked process from
+    the reference its parent read (_JOB)."""
+    name, ch, hap = task
+    gs, ref = _JOB["gs"], _JOB["ref"]
+    try:
+        gs.haplotype(name, ch, hap, ref=ref)
+        return name, ch, hap, None
+    except (ReadError, DeltaError, ValueError) as ex:
+        return name, ch, hap, str(ex)
+
+
+def _verify_by_sequence(gs: "Genomes", genomes: List[str], jobs: int, reference: bool) -> int:
+    """5.11.19: sequence after sequence (in the assembly's order), the reference read once (and with
+    `reference`, rebuilt to its id), then every listed genome's haplotypes of it, `jobs` at a time in
+    forked processes that share the reference: a whole genome's haplotypes in a fraction of the time
+    and memory of reading them genome after genome."""
+    import multiprocessing as mp
+    import time as _time
+    t0 = _time.time()
+    by_seq: Dict[str, List[Tuple[str, str, int]]] = {}
+    total = 0
+    for name in genomes:
+        for e in gs.manifest(name):
+            by_seq.setdefault(e["name"], []).append((name, e["name"], e["hap"]))
+            total += 1
+    bad = done = 0
+    for ch in gs.members:
+        tasks = by_seq.pop(ch, [])
+        if not tasks and not reference:
+            continue
+        try:
+            ref = gs.reference(ch)
+        except ReadError as ex:
+            bad += 1
+            print("FAIL reference %s: %s" % (ch, ex), flush=True)
+            continue
+        if reference:
+            sid = gs.members[ch][0]
+            got = build_tree(ref, 1).id
+            if got != sid:
+                bad += 1
+                print("FAIL reference %s: rebuilt id %s, the assembly's %s" % (ch, got.hex(), sid.hex()), flush=True)
+            else:
+                print("ok   reference %s (%d bases)" % (ch, len(ref)), flush=True)
+        if tasks:
+            _JOB.update(gs=gs, ref=ref)
+            if jobs > 1 and len(tasks) > 1:
+                with mp.get_context("fork").Pool(min(jobs, len(tasks))) as pool:
+                    results = pool.map(_rebuild, tasks, chunksize=1)
+            else:
+                results = [_rebuild(t) for t in tasks]
+            _JOB.clear()
+            for name, c, hap, err in results:
+                done += 1
+                if err is None:
+                    print("ok   %s %s hap %d" % (name, c, hap), flush=True)
+                else:
+                    bad += 1
+                    print("FAIL %s %s/%d: %s" % (name, c, hap, err), flush=True)
+            print("     %s: %d haplotypes (%d of %d, %.0f s)" % (ch, len(tasks), done, total, _time.time() - t0), flush=True)
+        del ref
+    for ch, tasks in by_seq.items():          # a manifest naming a sequence the assembly lacks
+        for name, c, hap in tasks:
+            bad += 1
+            print("FAIL %s %s/%d: the assembly has no sequence %s" % (name, c, hap, c), flush=True)
+    print("%d haplotypes checked%s: %s" % (total, " and every reference sequence" if reference else "",
+                                           "all ok" if not bad else "%d failed" % bad), flush=True)
     return 1 if bad else 0
 
 

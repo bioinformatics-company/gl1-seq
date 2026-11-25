@@ -1,5 +1,60 @@
 # Changes
 
+## 5.11.19
+
+The whole genome on top of the chr21 pilot: GRCh38 in full and the pilot's 12 genomes over chr1-chr22
+and chrX, to the pilot's GenomeStore and GenomeRegistry with the pilot's key, chr21's objects reused
+(`genome/whole_genome.sh`, step by step in `genome/WHOLE_GENOME.md`), and what writing some 700
+billion gas takes. The engine is 5.11.0's; the campaign scripts are 5.11.18's (v62 runs as it is).
+
+* **`genome/whole_genome.sh`**: fetch (the pilot's inputs linked and checked against its
+  SHA256SUMS; each panel file as the directory lists it, its latest version, its size against the
+  free space), prepare (the 12 samples' columns, chr21 the pilot's own subset; chrEBV left out where
+  the reference file holds it; the pilot's entries read from the chain; metadata from the IGSR
+  pedigree file; the pack and plan; every haplotype and reference sequence rebuilt; each man's chrX
+  checked; chr21 compared with the chain's; the cost), rehearse, push (only after a prepare run that
+  passed every check), check, supersede (the pilot's 13 entries, once the registry holds every new
+  one) and atlas.
+  `genome/whole_genome.py` holds its steps: `pilot`, `inputs`, `compare`, `cost`, `entries`, and
+  `sexcheck`, which checks each man's chrX against his own genotypes (a share of heterozygous ones
+  outside the pseudoautosomal regions as two copies give stops prepare and push; `SEX_OK=1` goes on).
+* **A sequence a genome carries once** (`"haploid": ["chrX"]`, `"par"` in `genomes.json`;
+  `VcfReader(haploid=, par=)`): one haplotype whatever the file writes. The 1000 Genomes panel writes
+  a man's chrX as diploid genotypes, heterozygous ones among them: an allele is taken where every
+  allele of the genotype is that allele, a heterozygous genotype skipped and counted
+  (`heterozygous_haploid`, `heterozygous_par`), and the genome's metadata says so.
+* **prepare**: `--exclude` (chrEBV; checked to be in the reference, recorded in the assembly's
+  metadata), `--plan-by-entry` (the reference's objects, sequences and assembly, then each genome's
+  objects, inserted sequences and entry: an entry is readable as soon as it is written, and a push
+  stopped by the balance leaves whole entries; the same objects, entries and state as the plan by
+  kind), `--max-call-objects` (default 256 as before; the suite 4096, so that a transaction carries
+  up to 380 kB). A genome listed twice is refused. For millions of objects: the mirror keeps no
+  events, takes back a failed call without copying the store, and finds an object already put in a
+  set; the pack is read with `pread` (one handle, safe across the build processes).
+* **verify** `--jobs N` rebuilds the haplotypes N at a time, sequence by sequence (the reference
+  sequence read once), and `--reference` rebuilds every reference sequence to its id.
+* **deploy.py push**: `--inflight-gas G` keeps several signed transactions in flight (consecutive
+  nonces, their gas limits up to G; the suite 400 million, two to four a block of 1 billion); an
+  endpoint whose node has not yet seen the transactions in flight (a balancer's other node) is
+  waited for and the transaction sent again; `--base-fee-wait M` waits up to M minutes for the base
+  fee to come down below `--gas-price-gwei`, with half as much in flight (default 0: stop at once, as
+  before); before sending, the registry's store and the sender's right to add entries are checked
+  and the balance is shown beside the cost; a line every 10 minutes gives the progress and the time
+  left; an account that cannot pay the next fee stops the push once the transactions in flight are
+  mined, with what to do. `deploy.py status --status active|withdrawn|superseded --ids ...` sets
+  entries' status (asks yes; reads each back).
+* Tested: `tests/test_whole_genome.py` (a synthetic assembly with chrX's pseudoautosomal regions,
+  chrY, chrM, a scaffold and chrEBV, four genomes, two of them men, one with diploid chrX genotypes:
+  the one-copy rule and its counts, the whole pack rebuilt in parallel, the plan by entry against
+  the plan by kind, the pilot then the whole genome pushed to the same contracts on a node that mines
+  blocks, refuses transactions ahead of the nonce it has seen and raises its base fee for a while,
+  chr21 not sent again, the pilot's entries superseded; and an account that runs out of funds in the
+  middle of the genomes, then goes on); `tests/test_whole_genome_script.py` (both scripts, stage by
+  stage, as they are run: mock downloads behind curl and bcftools stand-ins, a local chain that mines
+  blocks; the pilot, then the whole genome to its contracts: chr21's subset and objects reused, the
+  men's chrX carried once, the pilot's 13 entries superseded). `tests/genome_rpc.py` mines blocks
+  from a mempool, with balances.
+
 ## 5.11.18
 
 The campaign's comparison of the lift-over arms' calls, and the pilot's check, from what campaign

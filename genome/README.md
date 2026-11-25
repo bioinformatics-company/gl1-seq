@@ -16,6 +16,8 @@ goes on chain (a biobank keeps it, and the chain may hold commitments to it).
 | `deploy.py` | Deploy the contracts, push a plan (resumable), verify the chain against the pack |
 | `mirror.py` (`gl1seq.genome.mirror`) | A verified local copy of the chain's genome data, as a pack: everything the registry's entries reach, every object checked, updated incrementally |
 | `compare.py` (`gl1seq.genome.compare`) | A gene across genomes: every variant with HGVS, consequence terms, impact and frequencies; the distinct proteins with their carriers, aligned; TSV, VCF, FASTA, Clustal, JSON |
+| `pilot_chr21.sh` | The chr21 pilot, from the downloads to the chain read back |
+| `whole_genome.sh`, `whole_genome.py` | The whole genome on top of the pilot, to the pilot's contracts with its key (`WHOLE_GENOME.md`) |
 | `ui/` | The genome browser: one HTML file (`ui/dist/gl1seq-genome.html`) that reads a pack or the chain |
 | `serve.py` | A local static server that answers range requests (packs of a gigabyte open at once) |
 
@@ -42,7 +44,8 @@ python3 -I genome/deploy.py verify --rpc URL --out OUT --store 0xSTORE --registr
 
 A whole one-chromosome pilot, from the downloads to the chain read back, is `genome/pilot_chr21.sh`
 (GRCh38 chr21, GENCODE 50 genes, UniProt proteins and four 1000 Genomes trios; run it without
-arguments for its stages).
+arguments for its stages). The whole genome on top of it, to the same contracts with the same key,
+chr21's objects reused, is `genome/whole_genome.sh`: `genome/WHOLE_GENOME.md` takes it step by step.
 
 `genomes.json` lists the genomes and where their genotypes are:
 
@@ -300,6 +303,12 @@ chr21 example below, all 84 complex edits of the 1000 Genomes samples, whose sit
 are two adjacent SNVs.
 Insertions longer than 4,000 bases are stored as sequences of their own and named by id.
 
+A sequence a genome carries once (`"haploid": ["chrX"]` in its `genomes.json` entry, 5.11.19: a
+man's chrX) gives one haplotype whatever the file writes: an allele is taken where every allele of
+the genotype is that allele (`1`, `1|1`), a heterozygous genotype is skipped and counted
+(`heterozygous_haploid`, or `heterozygous_par` inside the pseudoautosomal regions that
+`genomes.json`'s `"par"` lists, 0-based and half-open, where the second allele is the Y's copy).
+
 ## The browser (`ui/`)
 
 One HTML file, no server needed (a pack opens from disk with the file chooser), no third-party code:
@@ -390,6 +399,9 @@ python3 -m unittest tests.test_genome_prepare                    # ids, haplotyp
 python3 -m unittest tests.test_genome_genes                      # annotations, proteins, gene layers, consequences
 python3 -m unittest tests.test_genome_cohort                     # HGVS, terms, impact, cohorts, alignment, exports
 python3 -m unittest tests.test_genome_compare                    # region reads, compare, the agent tools, the mirror
+python3 -m unittest tests.test_whole_genome                      # the whole genome on a pilot: one copy of a man's chrX,
+                                                                 # the plan by entry, chr21 reused, a mining node, funds
+python3 -m unittest tests.test_whole_genome_script               # pilot_chr21.sh, then whole_genome.sh, stage by stage
 GSQ_SOLC=/path/to/solc-0.8.28 python3 -m unittest tests.test_genome_evm tests.test_genome_deploy
 python3 genome/ui/check.py                                       # the browser, on a pack and on a chain
 ```

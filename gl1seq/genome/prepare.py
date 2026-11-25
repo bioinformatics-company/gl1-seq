@@ -18,6 +18,15 @@ reference sequence the VCF covers, the DELTA record tree of their normalized can
 chain state can check it. A genome's manifest is a LIST record tree of one record per sequence and
 haplotype. Insertions longer than 4,000 codes are stored as sequences of their own and named by id.
 
+5.11.19 (whole genomes): `--exclude` leaves sequences out by name; a genome's `haploid` lists the
+sequences it carries once (a male's chrX: one haplotype, gl1seq.genome.vcf), and genomes.json's `par`
+gives their pseudoautosomal regions (0-based, half-open), counted apart; `--plan-by-entry` orders the
+plan entry by entry (the reference with its layers, its sequences registered and the assembly added,
+then each genome's objects and the genome added), so that a long push makes each entry readable as
+soon as it is written; `--max-call-objects` lets a call carry more than 256 objects (the delta pages
+of a whole genome are small, about 250 bytes). The objects, entries and final state are the same in
+either order.
+
 Outputs in OUT: `genome.gsqpack` (every object and the registry's entries, for the genome browser),
 `plan.jsonl` (the transactions, in order, with the objects they carry and their gas estimates;
 --calldata adds each call's calldata), `state.json` (the contracts' state after the plan, from the
@@ -144,12 +153,19 @@ class Sequences:
     profiles: List[int] = field(default_factory=list)
     tops: List[bytes] = field(default_factory=list)
     ids: Dict[bytes, Tuple[int, int, bytes]] = field(default_factory=dict)
+    groups: List[int] = field(default_factory=list)       # 5.11.19: the plan part that registers each
+    _at: Dict[bytes, int] = field(default_factory=dict)
 
-    def add(self, profile: int, n: int, top: bytes, sid: bytes) -> None:
+    def add(self, profile: int, n: int, top: bytes, sid: bytes, group: int = 0) -> None:
         if sid not in self.ids:
             self.ids[sid] = (profile, n, top)
+            self._at[sid] = len(self.tops)
             self.profiles.append(profile)
             self.tops.append(top)
+            self.groups.append(group)
+        else:
+            k = self._at[sid]
+            self.groups[k] = min(self.groups[k], group)
 
 
 # ----------------------------------------------------------------------------- haplotype results
@@ -190,7 +206,9 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
             jobs: int = 1, deployer: bytes = DEFAULT_DEPLOYER, max_tx_bytes: int = 900_000,
             max_tx_gas: int = 900_000_000, with_calldata: bool = False, log=print,
             annotation: Optional[str] = None, hgnc: Optional[str] = None, uniprot: Optional[str] = None,
-            annotation_meta: Optional[dict] = None) -> dict:
+            annotation_meta: Optional[dict] = None, exclude: Optional[Sequence[str]] = None,
+            par: Optional[Dict[str, Sequence[Tuple[int, int]]]] = None, plan_by_entry: bool = False,
+            max_call_objects: int = 256) -> dict:
     t0 = time.time()
     os.makedirs(out, exist_ok=True)
     work = os.path.join(out, "work")
@@ -202,11 +220,16 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
     parts: Dict[str, dict] = {"reference sequences": {}, "soft-mask layers": {}, "overview layers": {}, "assembly and layer lists": {},
                               "gene layers": {}, "gene index": {}, "proteins": {}, "inserted sequences (by reference)": {}}
     want = set(chromosomes) if chromosomes else None
+    drop = set(exclude or ())
+    left_out: List[str] = []
 
     # --- the reference -------------------------------------------------------------------------
     asm_records, layer_records, code_paths, lengths = [], [], {}, {}
+    pack.group = 0
     for nm, desc, raw in read_fasta_full(reference):
-        if want is not None and nm not in want:
+        if (want is not None and nm not in want) or nm in drop:
+            if nm in drop:
+                left_out.append(nm)
             continue
         codes, runs = normalize_letters(raw, "dna")
         del raw
@@ -244,6 +267,9 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
     layers = build_rtree(KIND_LIST, layer_records) if layer_records else None
     if layers is not None:
         add_tree(pack, layers, OC.FAM_REC, parts["assembly and layer lists"])
+    missing = sorted(drop - set(left_out))
+    if missing:
+        raise SystemExit("--exclude names %s, which %s does not hold" % (", ".join(missing), reference))
     ameta = dict(assembly_meta or {})
     ameta.setdefault("fasta", os.path.basename(reference))
     ameta.setdefault("sequences", len(asm_records))
@@ -256,8 +282,12 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
         return _codes(p) if p else None
 
     gentries: Dict[str, dict] = {}
+    gidx = {}                                    # 5.11.19: each genome's part of the plan (1, 2, ...)
     for g in genomes:
+        if g["name"] in gentries:
+            raise SystemExit("genome %s is listed twice" % g["name"])
         gentries[g["name"]] = {"g": g, "records": [], "stats": None, "entries": []}
+        gidx[g["name"]] = len(gidx) + 1
     by_file: Dict[Tuple[str, ...], List[dict]] = {}
     for g in genomes:
         by_file.setdefault(tuple(g["vcf"]), []).append(g)
@@ -269,16 +299,18 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
         for files, gs in by_file.items():
             samples = [g.get("sample", g["name"]) for g in gs]
             for path in files:
-                rd = VcfReader(path, samples, all_filters=any(g.get("all_filters") for g in gs))
+                rd = VcfReader(path, samples, all_filters=any(g.get("all_filters") for g in gs),
+                               haploid={smp: g.get("haploid") or () for g, smp in zip(gs, samples)}, par=par)
                 for chrom, per_sample in rd.chromosomes(codes_of):
                     tasks, pending = [], []
                     for g, smp in zip(gs, samples):
                         ce = per_sample[smp]
+                        pack.group = gidx[g["name"]]
                         for hap, edits in sorted(ce.haplotypes.items()):
-                            def by_ref(ins: bytes) -> bytes:
+                            def by_ref(ins: bytes, _grp=pack.group) -> bytes:
                                 tt = build_tree(ins, PROFILE_DNA)
                                 add_tree(pack, tt, OC.FAM_NUC, parts["inserted sequences (by reference)"])
-                                seqs.add(PROFILE_DNA, tt.n, tt.top, tt.id)
+                                seqs.add(PROFILE_DNA, tt.n, tt.top, tt.id, _grp)
                                 return tt.id
                             d = build_delta(edits, "nuc", by_ref=by_ref)
                             add_tree(pack, d, OC.FAM_REC, parts.setdefault("genome " + g["name"], {}))
@@ -308,11 +340,16 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
         g = ge["g"]
         recs = ge["records"]
         man = build_rtree(KIND_LIST, recs)
+        pack.group = gidx[gname]
         add_tree(pack, man, OC.FAM_REC, parts.setdefault("genome " + gname, {}))
         meta = dict(g.get("meta") or {})
         meta.setdefault("sample", g.get("sample", gname))
         meta["vcf"] = [os.path.basename(p) for p in g["vcf"]]
         meta["haplotypes"] = "GT order (bcftools consensus -H 1 / -H 2); unphased heterozygous genotypes counted"
+        if g.get("haploid"):
+            meta["haplotypes"] += ("; one haplotype of %s, carried once: an allele taken where every allele of the genotype is "
+                                   "that allele, heterozygous genotypes skipped and counted (in the pseudoautosomal regions "
+                                   "apart)" % ", ".join(g["haploid"]))
         meta["normalization"] = "gl1-seq SPEC 8.2: trimmed, indels left-aligned, never into the previous edit"
         meta["vcf_stats"] = ge.get("vcf_stats", {})
         meta["results"] = bool(results)
@@ -323,14 +360,19 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
     # --- the chain: plan, run on the mirror, state -------------------------------------------
     local = OC.LocalChain(deployer)
     local.store.keep_code = False
+    local.store.keep_events = False
     plan_path = os.path.join(out, "plan.jsonl")
     summary: Dict[str, dict] = {}
     ncalls, gas_total = 0, 0
     order = sorted(pack.index.items(), key=lambda kv: kv[1][0])            # insertion order
-    groups = [("putLeaves", [o for o, e in order if e[2] == 0 and e[3] != OC.FAM_REC]),
-              ("putPages", [o for o, e in order if e[2] == 0 and e[3] == OC.FAM_REC])]
-    for lvl in sorted({e[2] for _, e in order if e[2] > 0}):
-        groups.append(("putNodes", [o for o, e in order if e[2] == lvl]))
+
+    def object_groups(objs) -> List[Tuple[str, List[bytes]]]:
+        """Leaves, pages, then nodes level by level (children before their parents)."""
+        out_ = [("putLeaves", [o for o, e in objs if e[2] == 0 and e[3] != OC.FAM_REC]),
+                ("putPages", [o for o, e in objs if e[2] == 0 and e[3] == OC.FAM_REC])]
+        for lvl in sorted({e[2] for _, e in objs if e[2] > 0}):
+            out_.append(("putNodes", [o for o, e in objs if e[2] == lvl]))
+        return out_
     with open(plan_path, "w") as pf:
         def emit(c: OC.Call, ids: Optional[List[bytes]] = None) -> None:
             nonlocal ncalls, gas_total
@@ -356,27 +398,59 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
             ncalls += 1
             gas_total += c.gas
 
-        for fn, ids in groups:
-            batch_ids: List[bytes] = []
-            batch: List[bytes] = []
-            for oid in ids:
-                batch_ids.append(oid)
-                batch.append(pack.read(oid))
-                if len(batch) >= 4096:
-                    for c, cids in _calls_with_ids(fn, batch, batch_ids, max_tx_bytes, max_tx_gas, ncalls == 0):
-                        emit(c, cids)
-                    batch, batch_ids = [], []
-            for c, cids in _calls_with_ids(fn, batch, batch_ids, max_tx_bytes, max_tx_gas, ncalls == 0):
-                emit(c, cids)
-        for c in OC.plan_sequences(seqs.profiles, seqs.tops):
-            emit(c)
-        ca = OC.call_assembly(asm.top, layers.top if layers else bytes(32), name, ameta_s)
-        emit(ca)
-        aid = local.registry.assemblies[-1].id
-        assert aid == asm.id, "the registry computes another assembly id"
-        for gname, man, meta_s in manifests:
-            emit(OC.call_genome(aid, man.top, gname, meta_s))
-            assert local.registry.genomes[-1].id == man.id
+        def emit_objects(objs) -> None:
+            for fn, ids in object_groups(objs):
+                batch_ids: List[bytes] = []
+                batch: List[bytes] = []
+                for oid in ids:
+                    batch_ids.append(oid)
+                    batch.append(pack.read(oid))
+                    if len(batch) >= max(4096, max_call_objects):
+                        for c, cids in _calls_with_ids(fn, batch, batch_ids, max_tx_bytes, max_tx_gas, ncalls == 0, max_call_objects):
+                            emit(c, cids)
+                        batch, batch_ids = [], []
+                for c, cids in _calls_with_ids(fn, batch, batch_ids, max_tx_bytes, max_tx_gas, ncalls == 0, max_call_objects):
+                    emit(c, cids)
+
+        def emit_sequences(group: Optional[int]) -> None:
+            ps = [p for p, g in zip(seqs.profiles, seqs.groups) if group is None or g == group]
+            ts = [t for t, g in zip(seqs.tops, seqs.groups) if group is None or g == group]
+            for c in OC.plan_sequences(ps, ts):
+                emit(c)
+
+        def emit_assembly() -> bytes:
+            emit(OC.call_assembly(asm.top, layers.top if layers else bytes(32), name, ameta_s))
+            a_id = local.registry.assemblies[-1].id
+            assert a_id == asm.id, "the registry computes another assembly id"
+            return a_id
+
+        if not plan_by_entry:
+            emit_objects(order)
+            emit_sequences(None)
+            aid = emit_assembly()
+            for gname, man, meta_s in manifests:
+                emit(OC.call_genome(aid, man.top, gname, meta_s))
+                assert local.registry.genomes[-1].id == man.id
+        else:
+            # 5.11.19: entry by entry: the reference (its objects, its sequences, the assembly), then each
+            # genome (its objects, the sequences its deltas insert by reference, the genome)
+            by_group: Dict[int, list] = {}
+            for o, e in order:
+                by_group.setdefault(e[4], []).append((o, e))
+            del order
+            emit_objects(by_group.pop(0, []))
+            emit_sequences(0)
+            aid = emit_assembly()
+            log("plan: the reference, %d calls (%.0f s)" % (ncalls, time.time() - t0))
+            for gname, man, meta_s in manifests:
+                k = gidx[gname]
+                emit_objects(by_group.pop(k, []))
+                emit_sequences(k)
+                emit(OC.call_genome(aid, man.top, gname, meta_s))
+                assert local.registry.genomes[-1].id == man.id
+                log("plan: genome %s, %d calls so far (%.0f s)" % (gname, ncalls, time.time() - t0))
+            if by_group:
+                raise AssertionError("objects of no entry in the plan: groups %s" % sorted(by_group))
 
     st = local.store
     state = {"deployer": "0x" + deployer.hex(), "store": "0x" + st.address.hex(), "registry": "0x" + local.registry.address.hex(),
@@ -387,7 +461,8 @@ def prepare(reference: str, out: str, name: str, genomes: Sequence[dict] = (), c
     with open(os.path.join(out, "state.json"), "w") as f:
         json.dump(state, f, indent=1)
     plan_summary = {"calls": ncalls, "gas": gas_total, "by_function": summary,
-                    "max_tx_bytes": max_tx_bytes, "max_tx_gas": max_tx_gas}
+                    "max_tx_bytes": max_tx_bytes, "max_tx_gas": max_tx_gas, "max_call_objects": max_call_objects,
+                    "order": "by entry" if plan_by_entry else "by kind"}
     header = {
         "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tool": "gl1seq %s" % __version__,
         "assemblies": state["assemblies"], "genomes": state["genomes"],
@@ -489,9 +564,10 @@ def _gene_layers(pack, annotation: str, hgnc: Optional[str], uniprot: Optional[s
     return rep
 
 
-def _calls_with_ids(fn: str, items: List[bytes], ids: List[bytes], max_bytes: int, max_gas: int, first: bool):
+def _calls_with_ids(fn: str, items: List[bytes], ids: List[bytes], max_bytes: int, max_gas: int, first: bool,
+                    max_items: int = 256):
     """The calls of `_object_calls`, each with the ids of the objects it carries."""
-    calls = OC._object_calls(fn, items, max_bytes, max_gas, 256, first=first)
+    calls = OC._object_calls(fn, items, max_bytes, max_gas, max_items, first=first)
     i = 0
     for c in calls:
         yield c, ids[i:i + c.objects]
@@ -511,6 +587,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--genomes", help="JSON: {\"genomes\": [{\"name\", \"sample\", \"vcf\": [...], \"meta\": {...}}]}")
     ap.add_argument("--chromosomes", help="comma-separated names to keep (default: every sequence)")
+    ap.add_argument("--exclude", help="comma-separated names to leave out (5.11.19)")
+    ap.add_argument("--plan-by-entry", action="store_true",
+                    help="order the plan entry by entry: the reference and its assembly, then each genome (5.11.19)")
+    ap.add_argument("--max-call-objects", type=int, default=256, help="objects a call carries at most (default 256)")
     ap.add_argument("--assembly-meta", help="JSON object stored with the assembly (source, licence, checksums)")
     ap.add_argument("--no-mask", action="store_true", help="no soft-mask layers")
     ap.add_argument("--no-overview", action="store_true", help="no overview layers")
@@ -527,10 +607,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--genes-meta", help="JSON object stored with the gene index (annotation release, licence)")
     a = ap.parse_args(argv)
     genomes = []
+    par = None
     if a.genomes:
         with open(a.genomes) as f:
             cfg = json.load(f)
         base = os.path.dirname(os.path.abspath(a.genomes))
+        par = cfg.get("par") or None
         for g in cfg.get("genomes", []):
             g = dict(g)
             g["vcf"] = [p if os.path.isabs(p) else os.path.join(base, p) for p in g["vcf"]]
@@ -547,7 +629,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             mask=not a.no_mask, overview=not a.no_overview, results=not a.no_results, jobs=a.jobs,
             deployer=bytes.fromhex(a.deployer[2:] if a.deployer.startswith("0x") else a.deployer),
             max_tx_bytes=a.max_tx_bytes, max_tx_gas=a.max_tx_gas, with_calldata=a.calldata,
-            annotation=a.genes, hgnc=a.gene_names, uniprot=a.proteins, annotation_meta=gmeta)
+            annotation=a.genes, hgnc=a.gene_names, uniprot=a.proteins, annotation_meta=gmeta,
+            exclude=a.exclude.split(",") if a.exclude else None, par=par, plan_by_entry=a.plan_by_entry,
+            max_call_objects=a.max_call_objects)
     return 0
 
 

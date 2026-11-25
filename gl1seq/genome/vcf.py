@@ -4,7 +4,15 @@ Each requested sample's genotype gives one allele per haplotype (`0|1`: haplotyp
 reference, haplotype 2 takes the first ALT). As `bcftools consensus -H 1` / `-H 2` do, an unphased
 genotype (`0/1`) is taken in the order written, and counted (`unphased`), so that a consumer knows
 how much of the phase is the caller's and how much is the file's order. A haploid genotype (`1`, as
-on a male X) gives one haplotype. Skipped and counted, never guessed: records whose FILTER is not
+on a male X) gives one haplotype.
+
+5.11.19: a sequence a sample carries once (`haploid`: a male's chrX) gives one haplotype whatever the
+file writes: a genotype's allele is taken when every allele of it is that one allele (`1`, `1|1`), and
+a heterozygous genotype there is skipped and counted, never guessed: in a pseudoautosomal region
+(`par`) the second copy is the Y's, so which allele the X carries is not known
+(`heterozygous_par`); elsewhere a male has one X, so the genotype contradicts it
+(`heterozygous_haploid`). The 1000 Genomes 30x panel writes males' chrX as diploid genotypes in
+places, heterozygous ones among them. Skipped and counted, never guessed: records whose FILTER is not
 PASS (unless all filters are allowed), symbolic or spanning-deletion alleles (`<DEL>`, `*`),
 missing alleles (`.`), a REF that differs from the reference, contigs the reference does not have,
 and an allele that overlaps an earlier one on the same haplotype (`overlap`, as bcftools consensus
@@ -24,6 +32,7 @@ from ..alphabet import normalize as normalize_letters
 from ..delta import Edit, canonicalize, normalize as normalize_edits
 
 SKIP_REASONS = ("filter", "symbolic", "missing", "ref_mismatch", "unknown_contig", "overlap", "malformed")
+HAPLOID_REASONS = ("heterozygous_haploid", "heterozygous_par")    # 5.11.19: only where a sample is haploid
 
 
 def open_text(path: str):
@@ -42,10 +51,14 @@ class SampleStats:
     unphased: int = 0                # heterozygous genotypes without phase, taken in GT order
     haploid: int = 0
     skipped: Dict[str, int] = field(default_factory=lambda: {k: 0 for k in SKIP_REASONS})
+    haploid_sequences: List[str] = field(default_factory=list)   # 5.11.19: read as one copy
 
     def to_json(self) -> dict:
-        return {"records": self.records, "alleles": self.alleles, "unphased_heterozygous": self.unphased,
-                "haploid_genotypes": self.haploid, "skipped": dict(self.skipped)}
+        out = {"records": self.records, "alleles": self.alleles, "unphased_heterozygous": self.unphased,
+               "haploid_genotypes": self.haploid, "skipped": dict(self.skipped)}
+        if self.haploid_sequences:
+            out["haploid_sequences"] = list(self.haploid_sequences)
+        return out
 
 
 @dataclass
@@ -58,12 +71,19 @@ class ChromEdits:
 class VcfReader:
     """Streams a VCF once and yields, contig after contig, every requested sample's edits."""
 
-    def __init__(self, path: str, samples: Sequence[str], all_filters: bool = False):
+    def __init__(self, path: str, samples: Sequence[str], all_filters: bool = False,
+                 haploid: Optional[Dict[str, Sequence[str]]] = None,
+                 par: Optional[Dict[str, Sequence[Tuple[int, int]]]] = None):
+        """`haploid`: {sample: contigs the sample carries once} (a male's chrX); `par`: {contig:
+        [(start, end), ...]} its pseudoautosomal regions, 0-based and half-open (5.11.19)."""
         self.path, self.samples, self.all_filters = path, list(samples), all_filters
+        self.haploid = {s: frozenset((haploid or {}).get(s) or ()) for s in self.samples}
+        self.par = {c: [(int(a), int(b)) for a, b in v] for c, v in (par or {}).items()}
         self.header: List[str] = []
         self.columns: List[str] = []
         self.stats = {s: SampleStats() for s in self.samples}
         self.contigs_seen: List[str] = []
+        self._one: Dict[str, bool] = {}           # samples haploid on the current contig
 
     def chromosomes(self, codes_of: Callable[[str], Optional[bytes]]) -> Iterator[Tuple[str, Dict[str, ChromEdits]]]:
         """For each contig in file order: {sample: ChromEdits}. `codes_of(chrom)` gives the
@@ -104,6 +124,12 @@ class VcfReader:
                     cur, ref = chrom, codes_of(chrom)
                     raw = {s: {1: [], 2: []} for s in self.samples}
                     ploidy = {s: 0 for s in self.samples}
+                    self._one = {s: chrom in self.haploid[s] for s in self.samples}
+                    for s in self.samples:
+                        if self._one[s] and ref is not None and chrom not in self.stats[s].haploid_sequences:
+                            self.stats[s].haploid_sequences.append(chrom)
+                            for k in HAPLOID_REASONS:
+                                self.stats[s].skipped.setdefault(k, 0)
                 self._record(t, ref, cols, raw, ploidy)
         if cur is not None and ref is not None:
             yield cur, self._finish(cur, ref, raw, ploidy)
@@ -121,6 +147,12 @@ class VcfReader:
             phased = "|" in gt
             alleles = gt.replace("|", "/").split("/")
             st = self.stats[s]
+            if self._one.get(s):
+                ploidy[s] = 1
+                alleles = self._one_copy(t, alleles, st)
+                if alleles is None:
+                    continue
+                phased = True
             if len(alleles) == 1:
                 ploidy[s] = max(ploidy[s], 1)
                 st.haploid += any(a not in ("0", ".") for a in alleles)
@@ -171,6 +203,25 @@ class VcfReader:
                 st.alleles += 1
                 used = True
             st.records += used
+
+    def _one_copy(self, t: List[str], alleles: List[str], st: SampleStats) -> Optional[List[str]]:
+        """A genotype on a sequence the sample carries once: its one allele (as a haploid genotype), or
+        None when it is skipped (counted). `1`, `1|1` and `1/1` give `1`; `0` and `0|0` give `0`; a
+        genotype with a missing allele is missing (as everywhere); a heterozygous one is skipped."""
+        called = [a for a in alleles if a != "."]
+        if len(called) != len(alleles):
+            st.skipped["missing"] += 1
+            return None
+        if len(set(called)) > 1:
+            try:
+                pos0 = int(t[1]) - 1
+            except ValueError:
+                st.skipped["malformed"] += 1
+                return None
+            inside = any(a <= pos0 < b for a, b in self.par.get(t[0], ()))
+            st.skipped["heterozygous_par" if inside else "heterozygous_haploid"] += 1
+            return None
+        return [called[0]]
 
     def _finish(self, chrom: str, ref: bytes, raw, ploidy) -> Dict[str, ChromEdits]:
         out = {}

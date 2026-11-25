@@ -16,7 +16,7 @@ from .leafcodec import decode_leaf, encode_leaf, leaf_hash
 from .proof import path_proof, prove, verify
 from .tree import SeqTree, build, check_tree, edit, seq_id
 
-__version__ = "5.11.18"
+__version__ = "5.11.19"
 
 __all__ = [
     "DNA", "RNA", "PROTEIN", "TEXT", "get_profile", "normalize", "render",

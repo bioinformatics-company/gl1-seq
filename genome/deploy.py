@@ -5,6 +5,7 @@
     python3 -I genome/deploy.py push   --rpc URL --from 0xADDR [--key-file FILE] [--gas-price-gwei 50] --out OUT --store 0x.. --registry 0x..
                                        [--max-tx-bytes 384000]
     python3 -I genome/deploy.py verify --rpc URL --out OUT --store 0x.. --registry 0x.. [--codes N] [--jobs 8]
+    python3 -I genome/deploy.py status --rpc URL --from 0xADDR [--key-file FILE] --registry 0x.. --status superseded --ids 0x..,0x..
 
 `deploy` sends GenomeStore and GenomeRegistry(store) as compiled in
 contracts/build/GenomeContracts.json (contracts/compile.py; tests check it is what solc makes of
@@ -23,6 +24,17 @@ same bytes (which the chain takes once at most). A push first waits until the ac
 transaction, and two pushes of one folder do not run at once. `verify` reads the data contracts'
 code --jobs at a time.
 
+5.11.19 (whole genomes): `push --inflight-gas G` keeps transactions in flight, signed with
+consecutive nonces, while their gas limits add up to at most G (one block takes several), so a long
+push takes a fraction of the time; it waits for every receipt before a registry call and stops, once
+those in flight are mined, at the first that reverts. With one transaction at a time (the default),
+nothing changes. With --base-fee-wait M, when the base fee rises above --gas-price-gwei a push waits
+up to M minutes for it to come down, and halves its transactions in flight, instead of stopping. Before sending, a push
+checks that the registry uses the store and that the sender may add entries, and shows the balance
+beside the cost; it reports its progress every ten minutes, with the time to go. `status` sets
+entries' status (active, withdrawn, superseded), for instance to mark entries a newer one replaces;
+readers hide what is not active, and the data stays.
+
 Transactions are signed by the node for an account it manages (eth_sendTransaction), or locally with
 --key-file (a file that holds the hex private key; needs the optional `eth-account` package). Keys
 are never read from the command line. Transactions go at the node's eth_gasPrice, or at exactly
@@ -34,6 +46,7 @@ state cannot be erased.
 from __future__ import annotations
 
 import argparse
+import collections
 import http.client
 import json
 import os
@@ -93,6 +106,17 @@ class TooLarge(Exception):
 
 class EndpointDown(Exception):
     """The endpoint failed every time it was asked, for minutes."""
+
+
+class NonceAhead(Exception):
+    """5.11.19: the endpoint's node expects a lower nonce than the transaction's: it has not yet seen the
+    account's transactions in flight (a balancer's other node). Nothing was taken."""
+
+
+NONCE_GOT = re.compile(r"got (\d+), expected (\d+)", re.I)
+# 5.11.19: the account cannot pay the next transaction's fee (gas limit times price)
+NO_FUNDS = re.compile(r"insufficient funds|insufficient balance|balance < tx cost", re.I)
+STATUS = {"active": 0, "withdrawn": 1, "superseded": 2}
 
 
 def say(text: str) -> None:
@@ -233,10 +257,19 @@ def entry_differences(want: dict, got: dict, assembly: bool) -> list:
 
 # ----------------------------------------------------------------------------- sending
 class Sender:
+    base_poll = 15.0                              # seconds between looks at the base fee while waiting (5.11.19)
+
     def __init__(self, rpc: Rpc, sender: str, key_file: str = None, price_gwei: float = None,
-                 max_tx_bytes: int = DEFAULT_TX_BYTES):
+                 max_tx_bytes: int = DEFAULT_TX_BYTES, inflight_gas: int = 0):
         self.rpc, self.sender = rpc, sender.lower()
         self.max_tx_bytes = max(1, int(max_tx_bytes))
+        # 5.11.19: transactions in flight (signed locally, consecutive nonces) while their gas limits add up
+        # to at most this; 0: one at a time, each waited for
+        self.inflight_gas = max(0, int(inflight_gas or 0))
+        self.inflight = collections.deque()       # {"h", "nonce", "gas", "price", "info"} in nonce order
+        self.on_receipt = None                    # callback(receipt, info) as each is mined
+        self.base_wait = 0                        # seconds a push waits for the base fee to come down (--base-fee-wait)
+        self.reverted = None
         self.next_nonce = 0             # 5.11.14: the next nonce is never below this (an endpoint behind a balancer may lag)
         self.chain_id = int(rpc("eth_chainId"), 16)
         blk = rpc("eth_getBlockByNumber", "latest", False) or {}
@@ -261,14 +294,32 @@ class Sender:
         return int(blk["baseFeePerGas"], 16) if blk.get("baseFeePerGas") else 0
 
     def price(self) -> int:
-        """The gas price the next transaction is sent at (wei)."""
+        """The gas price the next transaction is sent at (wei). 5.11.19: with --base-fee-wait, while the
+        base fee is above --gas-price-gwei, wait for it to come down, with fewer transactions in flight."""
         if self.fixed_price is None:
             return int(self.rpc("eth_gasPrice"), 16)
         base = self.base_fee()
-        if base > self.fixed_price:
+        if base <= self.fixed_price:
+            return self.fixed_price
+        if not self.base_wait:
             raise SystemExit("the base fee is %.4g gwei, above --gas-price-gwei %.4g: nothing more sent. Run the same "
                              "command again later (it goes on where it stopped) or with a higher price."
                              % (base / 1e9, self.fixed_price / 1e9))
+        self.settle(0)
+        if self.inflight_gas:
+            self.inflight_gas //= 2
+        say("     the base fee is %.4g gwei, above --gas-price-gwei %.4g: waiting for it to come down%s"
+            % (base / 1e9, self.fixed_price / 1e9, " (transactions in flight now up to %.0f million gas)" % (self.inflight_gas / 1e6)
+               if self.acct is not None else ""))
+        end = time.time() + self.base_wait
+        while base > self.fixed_price:
+            if time.time() > end:
+                raise SystemExit("the base fee is %.4g gwei, above --gas-price-gwei %.4g, for %d minutes: nothing more sent. Run "
+                                 "the same command again later (it goes on where it stopped) or with a higher price."
+                                 % (base / 1e9, self.fixed_price / 1e9, self.base_wait // 60))
+            time.sleep(self.base_poll)
+            base = self.base_fee()
+        say("     the base fee is %.4g gwei again: going on" % (base / 1e9))
         return self.fixed_price
 
     def block_time(self, span: int = 500):
@@ -300,7 +351,22 @@ class Sender:
             time.sleep(5 * POLL)
 
     def send(self, to, data: bytes, gas: int) -> dict:
-        gas = min(int(gas * 1.2) + 50_000, self.block_gas)
+        """One transaction, after every one in flight, and its receipt."""
+        self.settle(0)
+        h = self.submit(to, data, gas, None)
+        return self.settle(0, want=h)
+
+    def gas_limit(self, gas: int) -> int:
+        return min(int(gas * 1.2) + 50_000, self.block_gas)
+
+    def submit(self, to, data: bytes, gas: int, info) -> str:
+        """Sign and send a transaction; with --inflight-gas, without waiting for its receipt (5.11.19).
+        TooLarge: refused for its size, gas or fee, nothing taken."""
+        gas = self.gas_limit(gas)
+        if self.acct is None or not self.inflight_gas:
+            self.settle(0)
+        else:
+            self.settle(max(0, self.inflight_gas - gas))
         price = self.price()
         if self.acct is None:
             tx = {"from": self.sender, "data": "0x" + data.hex(), "gas": hex(gas), "gasPrice": hex(price)}
@@ -309,28 +375,82 @@ class Sender:
             try:
                 h = self.rpc("eth_sendTransaction", tx)
             except Exception as e:
+                if isinstance(e, RuntimeError) and NO_FUNDS.search(str(e)):
+                    self.out_of_funds(gas, price, e)
                 size_refusal(closed(e))
                 if transient(e):
                     raise SystemExit(STOPPED % brief(e)) from e
                 raise
-            return self._receipt(h, price)
-        nonce = max(int(self.rpc("eth_getTransactionCount", self.sender, "pending"), 16), self.next_nonce)
-        tx = {"data": data, "gas": gas, "gasPrice": price, "nonce": nonce, "chainId": self.chain_id}
-        if to:
-            tx["to"] = bytes.fromhex(to[2:])      # eth-account takes bytes, or only checksummed text
-        signed = self.acct.sign_transaction(tx)
-        raw = bytes(getattr(signed, "raw_transaction", None) or signed.rawTransaction)
-        h = "0x" + bytes(signed.hash).hex()
-        if self._send_raw("0x" + raw.hex(), h) == "nonce used":
-            # an earlier try was taken and mined (its receipt comes now), or another transaction took the nonce
-            r = self._receipt(h, price, 120, "nonce %d of %s was taken by another transaction: is something else sending "
-                              "from this account? Nothing more sent" % (nonce, self.sender))
-        else:
-            r = self._receipt(h, price)
-        self.next_nonce = nonce + 1
-        return r
+            self.inflight.append({"h": h, "nonce": None, "gas": gas, "price": price, "info": info, "why": None})
+            return h
+        for attempt in (0, 1):
+            if self.inflight:
+                nonce = self.next_nonce
+            else:
+                nonce = max(int(self.rpc("eth_getTransactionCount", self.sender, "pending"), 16), self.next_nonce)
+            tx = {"data": data, "gas": gas, "gasPrice": price, "nonce": nonce, "chainId": self.chain_id}
+            if to:
+                tx["to"] = bytes.fromhex(to[2:])      # eth-account takes bytes, or only checksummed text
+            signed = self.acct.sign_transaction(tx)
+            raw = bytes(getattr(signed, "raw_transaction", None) or signed.rawTransaction)
+            h = "0x" + bytes(signed.hash).hex()
+            try:
+                got = self._send_raw("0x" + raw.hex(), h, ahead_ok=bool(self.inflight) and attempt == 0)
+            except NonceAhead as e:
+                say("     the endpoint's node has not yet seen this account's transactions in flight (%s): waiting for "
+                    "them, then the same transaction again" % e)
+                self.settle(0)
+                continue
+            except RuntimeError as e:
+                if NO_FUNDS.search(str(e)):
+                    self.out_of_funds(gas, price, e)
+                raise
+            why = None
+            if got == "nonce used":
+                # an earlier try was taken and mined (its receipt comes now), or another transaction took the nonce
+                why = ("nonce %d of %s was taken by another transaction: is something else sending from this account? "
+                       "Nothing more sent" % (nonce, self.sender))
+            self.next_nonce = nonce + 1
+            self.inflight.append({"h": h, "nonce": nonce, "gas": gas, "price": price, "info": info, "why": why})
+            return h
+        raise SystemExit("the endpoint refused nonce %d of %s twice: nothing more sent; run the same command again"
+                         % (self.next_nonce, self.sender))
 
-    def _send_raw(self, raw: str, h: str) -> str:
+    def out_of_funds(self, gas: int, price: int, e: BaseException) -> None:
+        """The endpoint refused a transaction: the account cannot pay its fee. Every transaction in flight
+        is waited for (and logged), then the push stops (5.11.19)."""
+        self.settle(0)
+        try:
+            bal = "%.4f L1" % (int(self.rpc("eth_getBalance", self.sender, "latest"), 16) / 1e18)
+        except Exception:
+            bal = "not known"
+        raise SystemExit("the balance of %s (%s) does not cover the next transaction (its gas limit at %.4g gwei: %.4f L1; "
+                         "the endpoint said: %s). Nothing more sent; what was written stays on chain. Fund the account and "
+                         "run the same command again: it goes on where it stopped." % (self.sender, bal, price / 1e9,
+                                                                                        gas * price / 1e18, brief(e))) from e
+
+    def settle(self, limit: int, want: str = None):
+        """Wait for the oldest transactions in flight until their gas limits add up to `limit` at most
+        (0: every one); each receipt goes to on_receipt. Returns the receipt of `want` when it is among
+        them. A transaction that reverted stops the push once every one in flight is mined."""
+        got = None
+        while self.inflight and (sum(x["gas"] for x in self.inflight) > limit or self.reverted):
+            x = self.inflight[0]
+            r = self._receipt(x["h"], x["price"], 120 if x["why"] else 1200, x["why"], keep_reverted=True)
+            self.inflight.popleft()
+            if int(r["status"], 16) != 1:
+                self.reverted = self.reverted or x["h"]
+            elif self.on_receipt is not None and x["info"] is not None:
+                self.on_receipt(r, x["info"])
+            if want is not None and x["h"] == want:
+                got = r
+        if self.reverted and not self.inflight:
+            h, self.reverted = self.reverted, None
+            raise SystemExit("transaction %s reverted; every transaction sent before it is mined. Nothing more sent: run "
+                             "the same command again (it goes on where it stopped)" % h)
+        return got
+
+    def _send_raw(self, raw: str, h: str, ahead_ok: bool = False) -> str:
         """eth_sendRawTransaction; when the endpoint fails for a moment, the same bytes again (5.11.14).
         The chain takes a signed transaction once at most, so a try that it took without answering is not
         sent twice: a later try is told that the transaction is known, or that its nonce is used."""
@@ -346,6 +466,9 @@ class Sender:
                 if isinstance(e, RuntimeError) and NONCE_USED.search(str(e)):
                     if failed is not None:
                         return "nonce used"
+                    m = NONCE_GOT.search(str(e))
+                    if ahead_ok and (m is None or int(m.group(1)) > int(m.group(2))):
+                        raise NonceAhead(brief(e)) from e
                     raise SystemExit("the chain refused the transaction's nonce (%s): is something else sending from %s? "
                                      "Nothing more sent; run the same command again" % (brief(e), self.sender)) from e
                 if failed is None:
@@ -359,7 +482,7 @@ class Sender:
                     "at most)" % (h, brief(e), pause))
                 time.sleep(pause)
 
-    def _receipt(self, h: str, price: int, limit: float = 1200, why: str = None) -> dict:
+    def _receipt(self, h: str, price: int, limit: float = 1200, why: str = None, keep_reverted: bool = False) -> dict:
         end = time.time() + limit
         while True:
             r = self.rpc("eth_getTransactionReceipt", h)
@@ -369,7 +492,7 @@ class Sender:
                 self.gas_used += used
                 self.spent_wei += used * paid
                 r["_paid_wei"] = used * paid
-                if int(r["status"], 16) != 1:
+                if int(r["status"], 16) != 1 and not keep_reverted:
                     raise SystemExit("transaction %s reverted" % h)
                 return r
             if time.time() > end:
@@ -427,26 +550,51 @@ def cmd_push(a) -> int:
         return _push(a)
 
 
+def preflight(rpc: Rpc, s: "Sender", store: str, registry: str) -> dict:
+    """5.11.19: the registry uses this store, and the sender may add entries (a curator, or the owner,
+    who can make itself one). The balance, for the cost shown beside it."""
+    got = dec_address(rpc.call(registry, OC.selector("store()")))
+    if got.lower() != store.lower():
+        raise SystemExit("the registry %s uses the store %s, not %s: nothing sent" % (registry, got, store))
+    owner = dec_address(rpc.call(registry, OC.selector("owner()"))).lower()
+    curator = bool(dec_uint(rpc.call(registry, OC.calldata("isCurator(address)", bytes.fromhex(s.sender[2:])))))
+    if not curator:
+        raise SystemExit("%s is not a curator of the registry %s (its owner is %s), so it cannot add entries: nothing sent%s"
+                         % (s.sender, registry, owner, "; as the owner it can make itself one (setCurator)" if owner == s.sender else ""))
+    return {"owner": owner, "curator": curator, "balance": int(rpc("eth_getBalance", s.sender, "latest"), 16)}
+
+
 def _push(a) -> int:
     rpc = PatientRpc(a.rpc)
-    s = Sender(rpc, a.sender, a.key_file, a.gas_price_gwei, a.max_tx_bytes)
+    s = Sender(rpc, a.sender, a.key_file, a.gas_price_gwei, a.max_tx_bytes, a.inflight_gas)
+    s.base_wait = max(0, a.base_fee_wait) * 60
+    if s.inflight_gas and s.acct is None:
+        say("--inflight-gas needs --key-file (local signing): one transaction at a time")
+        s.inflight_gas = 0
     p = s.price()
+    pre = preflight(rpc, s, a.store, a.registry)
     pack = Pack(os.path.join(a.out, "genome.gsqpack"))
     with open(os.path.join(a.out, "plan.jsonl")) as f:
         plan = [json.loads(x) for x in f]
     gas = sum(x["gas"] for x in plan)
     ntx, bt = plan_transactions(plan, pack, s.max_tx_bytes), s.block_time()
+    per_block = max(1, s.inflight_gas // max(1, s.gas_limit(gas // max(1, ntx)))) if s.inflight_gas else 1
     confirm("Send %d calls (%d objects, %.1f MB, about %.2f billion gas) from %s to GenomeStore %s and GenomeRegistry %s on chain %d,\n"
             "in about %d transactions of at most %s bytes of call data each (smaller if the endpoint refuses one)%s.\n"
-            "At %.4g gwei that is about %.1f L1 if nothing is on chain yet (what is there already is left out).\n"
+            "At %.4g gwei that is about %.1f L1 if nothing is on chain yet (what is there already is left out); the account holds %.1f L1%s.\n"
             "Only public, open-consent genomes may be written: chain state cannot be erased." % (
                 len(plan), len(pack), pack.header["object_bytes"] / 1e6, gas / 1e9, a.sender, a.store, a.registry, s.chain_id,
-                ntx, format(s.max_tx_bytes, ","), "; one a block, about %.0f minutes at %.1f s a block" % (ntx * bt / 60, bt) if bt else "",
-                p / 1e9, gas * p / 1e18), a.yes)
+                ntx, format(s.max_tx_bytes, ","),
+                ("; %s a block, about %.0f minutes at %.1f s a block" % ("one" if per_block == 1 else "up to %d" % per_block,
+                                                                           ntx * bt / per_block / 60, bt)) if bt else "",
+                p / 1e9, gas * p / 1e18, pre["balance"] / 1e18,
+                "" if pre["balance"] >= gas * p else " (less than the plan: the push stops when it runs out, and goes on where "
+                                                      "it stopped when the account is funded)"), a.yes)
     with open(os.path.join(a.out, "push.log"), "a") as log:
         try:
             s.wait_pending()
             _push_calls(a, rpc, s, pack, plan, log)
+            s.settle(0)
         finally:
             pack.close()
             print("sent this run: %d gas, %.4f L1 in fees" % (s.gas_used, s.spent_wei / 1e18), flush=True)
@@ -454,11 +602,49 @@ def _push(a) -> int:
     return 0
 
 
+class Progress:
+    """5.11.19: a line every ten minutes: where the push is, what it sent, the time to go."""
+
+    def __init__(self, plan: list, s: "Sender", every: float = 600):
+        self.s, self.every, self.t0 = s, every, time.time()
+        self.last = self.t0
+        self.left = [0] * (len(plan) + 1)          # plan gas from each call to the end
+        for i in range(len(plan) - 1, -1, -1):
+            self.left[i] = self.left[i + 1] + plan[i]["gas"]
+        self.n, self.objects, self.txs = len(plan), 0, 0
+
+    def tick(self, k: int) -> None:
+        now = time.time()
+        if now - self.last < self.every:
+            return
+        self.last = now
+        hours = (now - self.t0) / 3600
+        rate = self.s.gas_used / hours if hours > 0 else 0
+        say("  -- call %d of %d; this run: %d transactions, %d objects, %.2f billion gas, %.2f L1, %.1f hours%s"
+            % (k + 1, self.n, self.txs, self.objects, self.s.gas_used / 1e9, self.s.spent_wei / 1e18, hours,
+               "; at this rate about %.1f hours to go (less where the chain holds objects already)" % (self.left[k] / rate) if rate else ""))
+
+
 def _push_calls(a, rpc, s, pack, plan, log) -> None:
     t0 = time.time()
+    prog = Progress(plan, s)
+
+    def mined(r, info):
+        k, part, fn, m, nbytes = info
+        prog.txs += 1
+        prog.objects += m
+        log.write(json.dumps({"call": k, "part": part, "fn": fn, "objects": m, "bytes": nbytes,
+                              "tx": r["transactionHash"], "gas_used": int(r["gasUsed"], 16), "paid_wei": r["_paid_wei"]}) + "\n")
+        log.flush()
+        print("%4d/%d %-18s %s gas %s (%d objects, %.0f kB; %.0f s)" % (
+            k + 1, len(plan), fn, r["transactionHash"], int(r["gasUsed"], 16), m, nbytes / 1000, time.time() - t0), flush=True)
+    s.on_receipt = mined
     for k, line in enumerate(plan):
+        prog.tick(k)
         fn = line["fn"]
         to = a.store if line["to"] == "store" else a.registry
+        if "ids" not in line:
+            s.settle(0)                          # a registry call reads what the store holds: every object first
         if "ids" in line:
             ids = [bytes.fromhex(i[2:]) for i in line["ids"]]
             items = [pack.get(i) for i in ids]                       # each checked against its id
@@ -529,7 +715,8 @@ def plan_transactions(plan: list, pack: Pack, max_bytes: int) -> int:
 def _send_objects(s: Sender, to: str, fn: str, todo: list, k: int, n: int, log, t0: float) -> None:
     """One plan call's objects that the chain lacks, in transactions of at most s.max_tx_bytes of call
     data. A transaction refused for its size, gas or fee is split: the limit becomes three quarters of
-    its call data for it and every later one (5.11.14)."""
+    its call data for it and every later one (5.11.14). 5.11.19: each is sent without waiting for its
+    receipt while --inflight-gas allows (s.on_receipt logs it when it is mined)."""
     i, part = 0, 0
     while i < len(todo):
         m = chunk_counts([len(x) for x in todo[i:]], s.max_tx_bytes)[0]
@@ -537,7 +724,7 @@ def _send_objects(s: Sender, to: str, fn: str, todo: list, k: int, n: int, log, 
         data = OC.calldata(OC.SIG[fn], chunk)
         g = OC.GAS_CALL_BASE + OC.calldata_gas(data) + sum(OC.object_gas(fn, x) for x in chunk)
         try:
-            r = s.send(to, data, g)
+            s.submit(to, data, g, (k, part + 1, fn, m, len(data)))
         except TooLarge as e:
             if m == 1:
                 raise SystemExit("call %d: one object (%s bytes of call data) refused: %s. Nothing more sent; use an endpoint "
@@ -548,11 +735,6 @@ def _send_objects(s: Sender, to: str, fn: str, todo: list, k: int, n: int, log, 
             continue
         i += m
         part += 1
-        log.write(json.dumps({"call": k, "part": part, "fn": fn, "objects": m, "bytes": len(data),
-                              "tx": r["transactionHash"], "gas_used": int(r["gasUsed"], 16), "paid_wei": r["_paid_wei"]}) + "\n")
-        log.flush()
-        print("%4d/%d %-18s %s gas %s (%d objects, %.0f kB; %.0f s)" % (
-            k + 1, n, fn, r["transactionHash"], int(r["gasUsed"], 16), m, len(data) / 1000, time.time() - t0), flush=True)
 
 
 def _existing_entry(a, rpc, s, k, n, fn, conv, eid, got, log) -> None:
@@ -589,6 +771,42 @@ def _existing_entry(a, rpc, s, k, n, fn, conv, eid, got, log) -> None:
 
 def _rtree_id(rpc: Rpc, store: str, kind: int, top: bytes) -> bytes:
     return rpc.call(store, OC.calldata("rtreeId(uint8,bytes32)", kind, top))[:32]
+
+
+def cmd_status(a) -> int:
+    """5.11.19: set entries' status (the curator who added each, or the owner)."""
+    rpc = PatientRpc(a.rpc)
+    s = Sender(rpc, a.sender, a.key_file, a.gas_price_gwei)
+    status = STATUS[a.status]
+    ids = [bytes.fromhex(x.strip()[2:]) for x in a.ids.split(",") if x.strip()]
+    rows = []
+    for eid in ids:
+        e, kind = entry_of(rpc, a.registry, False, eid), "genome"
+        if e is None:
+            e, kind = entry_of(rpc, a.registry, True, eid), "assembly"
+        if e is None:
+            raise SystemExit("0x%s is no entry of the registry %s: nothing sent" % (eid.hex(), a.registry))
+        rows.append((eid, kind, e))
+    todo = [r for r in rows if r[2]["status"] != status]
+    names = {v: k for k, v in STATUS.items()}
+    for eid, kind, e in rows:
+        print("%-8s %-28s 0x%s  %s%s" % (kind, e["name"][:28], eid.hex(), names.get(e["status"], e["status"]),
+                                         "" if e["status"] == status else " -> " + a.status))
+    if not todo:
+        print("every entry is %s already: nothing sent" % a.status)
+        return 0
+    p = s.price()
+    confirm("Set %d entr%s to %s in the registry %s from %s, at %.4g gwei (about %.4f L1). Readers hide entries that are not "
+            "active; the data stays, and the status can be set again." % (
+                len(todo), "y" if len(todo) == 1 else "ies", a.status, a.registry, a.sender, p / 1e9,
+                len(todo) * (OC.GAS_TX + OC.GAS_SET_STATUS + 2000) * p / 1e18), a.yes)
+    for eid, kind, e in todo:
+        c = OC.call_set_status(eid, status)
+        r = s.send(a.registry, c.calldata, c.gas)
+        got = entry_of(rpc, a.registry, kind == "assembly", eid)
+        print("%-8s %-28s %s gas %d: now %s" % (kind, e["name"][:28], r["transactionHash"], int(r["gasUsed"], 16),
+                                               names.get(got["status"], got["status"])))
+    return 0
 
 
 def cmd_verify(a) -> int:
@@ -675,7 +893,7 @@ def _check_codes(url: str, pack: Pack, read: list, jobs: int) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("deploy", "push", "verify"):
+    for name in ("deploy", "push", "verify", "status"):
         p = sub.add_parser(name)
         p.add_argument("--rpc", required=True)
         if name != "verify":
@@ -689,7 +907,18 @@ def main(argv=None) -> int:
             p.add_argument("--max-tx-bytes", type=int, default=DEFAULT_TX_BYTES,
                            help="call data per transaction at most (default %d; lowered by itself whenever the endpoint "
                                 "or the node refuses a transaction for its size, gas or fee)" % DEFAULT_TX_BYTES)
-        if name != "deploy":
+            p.add_argument("--inflight-gas", type=float, default=0,
+                           help="keep transactions in flight while their gas limits add up to at most this (with --key-file; "
+                                "default 0: one at a time). Keep it under half the block gas limit, or blocks fill up and the "
+                                "base fee rises (5.11.19)")
+            p.add_argument("--base-fee-wait", type=float, default=0,
+                           help="minutes to wait for the base fee to come down below --gas-price-gwei before stopping "
+                                "(default 0: stop at once; 5.11.19)")
+        if name == "status":
+            p.add_argument("--registry", required=True)
+            p.add_argument("--status", required=True, choices=sorted(STATUS))
+            p.add_argument("--ids", required=True, help="comma-separated entry ids (assemblies or genomes)")
+        if name not in ("deploy", "status"):
             p.add_argument("--out", required=True, help="the folder gl1seq.genome.prepare wrote")
             p.add_argument("--store", required=True)
             p.add_argument("--registry", required=True)
@@ -698,7 +927,7 @@ def main(argv=None) -> int:
             p.add_argument("--jobs", type=int, default=8, help="codes read at a time (default 8)")
     a = ap.parse_args(argv)
     try:
-        return {"deploy": cmd_deploy, "push": cmd_push, "verify": cmd_verify}[a.cmd](a)
+        return {"deploy": cmd_deploy, "push": cmd_push, "verify": cmd_verify, "status": cmd_status}[a.cmd](a)
     except EndpointDown as e:
         raise SystemExit("the endpoint has not answered for minutes (%s); %s" % (
             e, "run the check again later" if a.cmd == "verify" else
