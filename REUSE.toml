@@ -1,0 +1,24 @@
+# The licence of every file of gl1-seq (REUSE 3.3: https://reuse.software). The texts are in LICENSES/.
+version = 1
+
+# The code and everything else: Apache-2.0, unless a file states its own licence (the deployed
+# Solidity contracts keep their MIT SPDX lines, byte for byte as deployed).
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Bioinformatics LLC and Decentralized Science Labs LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The specification.
+[[annotations]]
+path = ["SPEC.md", "THEORY.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Bioinformatics LLC and Decentralized Science Labs LLC"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The conformance vectors and the data the ports test against.
+[[annotations]]
+path = ["tests/vectors/**", "ports/js/fixtures/*.json", "ports/js/fixtures/*.fa"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Bioinformatics LLC and Decentralized Science Labs LLC"
+SPDX-License-Identifier = "CC0-1.0"

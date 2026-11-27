@@ -687,4 +687,29 @@ certificates, certified receipts on chain, coordinate maps and verifiable histor
 3.0 id, object and proof is unchanged; since 3.1 a TRANSLATE `to_stop` byte other than 0 or 1 is
 refused, so a derivation has one receipt id), reference implementation alpha. The contracts are unaudited. Individual genomes are personal data:
 put ids and receipts on a public chain, keep personal sequences where consent and law allow (SPEC
-§14). Released into the public domain (Unlicense).
+§14). Open source under the Apache License 2.0 since 5.11.20; releases up to 5.11.19 are in the
+public domain (Unlicense). See *Licence, patents and the name* below.
+
+## Licence, patents and the name
+
+gl1-seq is meant to become a common standard, so it is licensed the way the field's standards are:
+
+| What | Licence |
+|---|---|
+| The code: the Python package, the Go, C++ and JavaScript ports, the engine, the Vyper contracts, the UI, the genome and pilot tools, the benchmarks | Apache License 2.0 (`LICENSE`, `NOTICE`) |
+| The specification: `SPEC.md`, `THEORY.md` | CC BY 4.0 |
+| The conformance vectors: `tests/vectors/`, the data in `ports/js/fixtures/` | CC0 1.0 |
+| The Solidity contracts deployed on GenesisL1: `genome/contracts/`, `pilot/contracts/` | MIT, as deployed (their source must match the bytecode on chain) |
+
+`REUSE.toml` states the licence of every file, and `LICENSES/` holds the texts. Implementations of the
+specification are covered by a royalty-free patent pledge (`PATENTS.md`). "gl1-seq compatible" is
+for implementations that pass the conformance vectors (`TRADEMARKS.md`).
+
+## Citing
+
+`CITATION.cff` says how to cite gl1-seq; GitHub's "Cite this repository" reads it.
+
+## Contributing
+
+Contributions come under the same licences, each commit signed off under the Developer Certificate
+of Origin (`CONTRIBUTING.md`).

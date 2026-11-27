@@ -1,5 +1,31 @@
 # Changes
 
+## 5.11.20
+
+Licensed as a standard: the code under the Apache License 2.0, the specification under CC BY 4.0,
+the conformance vectors under CC0, a royalty-free patent pledge, a policy for the name, contributions
+signed off under the DCO, and a citation file. No code changes: every id, object, proof and result is
+as in 5.11.19, and the whole-genome steps run as 5.11.19 wrote them.
+
+* **Apache License 2.0** (`LICENSE`, `NOTICE`) for the code: the Python package, the Go, C++ and
+  JavaScript ports, the engine, the Vyper contracts, the UI, the genome and pilot tools and the
+  benchmarks. Releases up to 5.11.19 were released into the public domain (Unlicense) and stay so.
+* **The specification** (`SPEC.md`, `THEORY.md`) under CC BY 4.0, and the conformance vectors
+  (`tests/vectors/`, the data in `ports/js/fixtures/`) under CC0 1.0, so that any implementation, under
+  any licence, can carry them.
+* The Solidity contracts deployed on GenesisL1 (`genome/contracts/`, `pilot/contracts/`) keep their MIT
+  SPDX lines, byte for byte, so that their source still matches the bytecode on chain.
+* **`REUSE.toml`** and **`LICENSES/`** state the licence of every file, in the form REUSE tools read
+  (https://reuse.software).
+* **`PATENTS.md`**: a royalty-free, worldwide pledge not to assert patents against implementations of
+  the specification, suspended for anyone who sues over one.
+* **`TRADEMARKS.md`**: "gl1-seq compatible" for implementations that reproduce the conformance
+  vectors of the version they name; a fork that changes how ids are computed takes another name.
+* **`CONTRIBUTING.md`**: contributions under the same licences, each commit signed off under the
+  Developer Certificate of Origin 1.1.
+* **`CITATION.cff`**: how to cite gl1-seq.
+* `pyproject.toml` and `engine/Cargo.toml` name Apache-2.0 (the engine's said MIT).
+
 ## 5.11.19
 
 The whole genome on top of the chr21 pilot: GRCh38 in full and the pilot's 12 genomes over chr1-chr22

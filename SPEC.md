@@ -1,5 +1,7 @@
 # gl1-seq v3 specification (GSQ)
 
+*© 2026 Bioinformatics LLC and Decentralized Science Labs LLC. This specification is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, `LICENSES/CC-BY-4.0.txt`): anyone may copy, adapt and implement it, with credit. Implementations are covered by the patent pledge in `PATENTS.md`; the name gl1-seq by `TRADEMARKS.md`.*
+
 Status: draft standard, version 3.3 (3.2 plus certified reuse of results, §15: record forms, five reuse semantics, declared aligner and caller semantics, applying a certificate and chain files bound to their certificate; sequence-collection digests now follow GA4GH seqcol 1.0.0, §11. 3.2 added the compact binary form of splice certificates, §6.1, and sequence-collection digests; 3.1 added binary encodings, splice certificates, certified receipts, coordinate maps and verifiable histories to 3.0; every 3.0 id, object and proof is unchanged). The key words MUST, MUST NOT, SHOULD and MAY are to be
 read as in RFC 2119. Sections marked *informative* are guidance; everything else is normative.
 

@@ -1,0 +1,24 @@
+gl1-seq
+Copyright 2026 Bioinformatics LLC and Decentralized Science Labs LLC
+
+Licensed under the Apache License, Version 2.0 (LICENSE), from release 5.11.20.
+Releases up to and including 5.11.19 were released into the public domain
+under the Unlicense, and copies of them stay in the public domain.
+
+Parts under other terms (REUSE.toml lists every path; LICENSES/ holds each text):
+
+  SPEC.md, THEORY.md
+      The specification: Creative Commons Attribution 4.0 International
+      (CC BY 4.0).
+
+  tests/vectors/, and the data files of ports/js/fixtures/
+      The conformance vectors: CC0 1.0 Universal, so that any implementation,
+      under any licence, can carry them.
+
+  genome/contracts/*.sol, pilot/contracts/*.sol
+      MIT, as their SPDX lines say. These contracts are deployed on GenesisL1;
+      their source stays byte for byte as deployed, so that it matches the
+      bytecode on chain.
+
+Patents: PATENTS.md, a royalty-free pledge for implementations of the
+specification. The name gl1-seq: TRADEMARKS.md.

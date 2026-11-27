@@ -3,7 +3,7 @@ name = "gl1seq"
 version = "5.8.0"
 edition = "2021"
 description = "gl1-seq 5 engine: certified reuse of read alignments and variant calls across reference updates"
-license = "MIT"
+license = "Apache-2.0"
 publish = false
 
 # No dependencies: the engine uses the Rust standard library only.

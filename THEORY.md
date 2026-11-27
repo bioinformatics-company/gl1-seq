@@ -1,5 +1,7 @@
 # gl1-seq v3.3: theory
 
+*© 2026 Bioinformatics LLC and Decentralized Science Labs LLC. This note, part of the specification, is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, `LICENSES/CC-BY-4.0.txt`): anyone may copy, adapt and implement it, with credit. Implementations are covered by the patent pledge in `PATENTS.md`; the name gl1-seq by `TRADEMARKS.md`.*
+
 This note states what the design guarantees, under which assumptions, and how each claim is
 supported. Notation follows SPEC.md: `F(P, x)` is the canonical tree of code string `x` (length
 `n`) under profile `P` (SPEC §4-§5), `K` is Keccak-256, `θ = τ / 2^64` the anchor probability
