@@ -1,0 +1,1415 @@
+{
+ "coverage": 15.0,
+ "tools": {
+  "minimap2": "2.28-r1209",
+  "pysam": "0.24.1"
+ },
+ "change": {
+  "pieces": 11,
+  "splice_s": 0.10074905500005116,
+  "certify_s": 0.032895975000428734,
+  "certificate_compact_bytes": 265940,
+  "decode_s": 0.04098047600018617,
+  "verify_s": 0.07694210199952067
+ },
+ "ids": {
+  "original": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+  "corrected": "0xbe355ea71e80f2ad97341af1b8c807c0fa9778c6f8472761778084805f707e88"
+ },
+ "arms": {
+  "ordinary_equals_certified": true,
+  "certified_output_id_rebuilt": true,
+  "transfer_bytes": {
+   "bed": 110,
+   "certificate_compact": 265940,
+   "fasta_uncompressed": 47293865,
+   "fasta_gzip6": 11378796,
+   "twobit": 11677496
+  },
+  "ordinary_apply_s": 0.05951698100034264,
+  "certified_verify_and_build_s": 0.16215810399990005,
+  "certified_rebuild_id_check_s": 4.680852142999356,
+  "refget_digests": {
+   "original": "SQ.GXCqkr6wwzuwvHIzIV9oSL8FQWHf01gu",
+   "corrected": "SQ.n-hWpTp0ErM69BNLnnjTA9zdN0325gMb",
+   "both_s": 3.3326348749997123
+  },
+  "certified_alignments_identical": true,
+  "certified_calls_identical": true
+ },
+ "implementations": {
+  "go": {
+   "verify_exit": 0,
+   "verify_out": "{\"valid\":true,\"kind\":\"splice\",\"output\":\"0xbe355ea71e80f2ad97341af1b8c807c0fa9778c6f8472761778084805f707e88\",\"n\":46709983,\"inputs\":[\"0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c\"],\"pieces\":11,\"nodes\":30,\"leaves\":26,\"bytes\":90583,\"symbols_compared\":1339637,\"matched_subtrees\":195,\"expanded_output\":81,\"expanded_input\":30,\"steps\":415}",
+   "verify_s": 0.023286833999009104,
+   "output_id_in_verify": true,
+   "fasta_id_matches": true,
+   "id_s": 0.5349069010007952
+  },
+  "cpp": {
+   "verify_exit": 0,
+   "verify_out": "{\"valid\": true, \"kind\": \"splice\", \"output\": \"0xbe355ea71e80f2ad97341af1b8c807c0fa9778c6f8472761778084805f707e88\", \"n\": 46709983, \"inputs\": [\"0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c\"], \"pieces\": 11, \"nodes\": 30, \"leaves\": 26, \"bytes\": 90583, \"symbols_compared\": 1339637, \"matched_subtrees\": 195, \"expanded_output\": 81, \"expanded_input\": 30, \"steps\": 415}",
+   "verify_s": 0.01771501300027012,
+   "output_id_in_verify": true,
+   "fasta_id_matches": true,
+   "id_s": 0.6805663150007604
+  }
+ },
+ "haplotypes": {
+  "truth_records": 55498,
+  "from_cmrg": 844,
+  "from_giab_v4.2": 54654,
+  "applied": [
+   38097,
+   41237
+  ]
+ },
+ "wgsim_s": 13.258361285999854,
+ "read_pairs": 1965868,
+ "map_s": {
+  "original": 419.41229448800004,
+  "ordinary": 416.82184158999917,
+  "certified": 298.96883241700016
+ },
+ "mapq": {
+  "original": {
+   "partner of copy 1 (5.01-5.17 Mb)": {
+    "reads": 10762,
+    "mapq_ge20": 4387
+   },
+   "partner of copy 2 (5.97-6.16 Mb)": {
+    "reads": 11174,
+    "mapq_ge20": 1930
+   },
+   "partner of copy 3 (6.43-6.58 Mb)": {
+    "reads": 9332,
+    "mapq_ge20": 2726
+   },
+   "partner of copy 4 (6.79-6.93 Mb)": {
+    "reads": 10329,
+    "mapq_ge20": 4304
+   },
+   "partner of copy 5 (7.74-7.87 Mb)": {
+    "reads": 6986,
+    "mapq_ge20": 1243
+   },
+   "gene KCNE2": {
+    "reads": 454,
+    "mapq_ge20": 454
+   },
+   "gene SMIM11": {
+    "reads": 600,
+    "mapq_ge20": 125
+   },
+   "gene C21orf140": {
+    "reads": 221,
+    "mapq_ge20": 0
+   },
+   "gene KCNE1": {
+    "reads": 123,
+    "mapq_ge20": 38
+   },
+   "gene CBS": {
+    "reads": 1131,
+    "mapq_ge20": 128
+   },
+   "gene U2AF1": {
+    "reads": 1139,
+    "mapq_ge20": 320
+   },
+   "gene CRYAA": {
+    "reads": 403,
+    "mapq_ge20": 153
+   },
+   "gene SIK1": {
+    "reads": 835,
+    "mapq_ge20": 149
+   },
+   "gene HSF2BP": {
+    "reads": 11133,
+    "mapq_ge20": 8980
+   },
+   "gene TRAPPC10": {
+    "reads": 9044,
+    "mapq_ge20": 8620
+   },
+   "gene PWP2": {
+    "reads": 2049,
+    "mapq_ge20": 811
+   },
+   "gene C21orf33": {
+    "reads": 1070,
+    "mapq_ge20": 518
+   },
+   "gene ICOSLG": {
+    "reads": 1479,
+    "mapq_ge20": 498
+   },
+   "gene DNMT3L": {
+    "reads": 1422,
+    "mapq_ge20": 1004
+   }
+  },
+  "ordinary": {
+   "partner of copy 1 (5.01-5.17 Mb)": {
+    "reads": 15888,
+    "mapq_ge20": 15876
+   },
+   "partner of copy 2 (5.97-6.16 Mb)": {
+    "reads": 19682,
+    "mapq_ge20": 19658
+   },
+   "partner of copy 3 (6.43-6.58 Mb)": {
+    "reads": 15196,
+    "mapq_ge20": 15196
+   },
+   "partner of copy 4 (6.79-6.93 Mb)": {
+    "reads": 14731,
+    "mapq_ge20": 14721
+   },
+   "partner of copy 5 (7.74-7.87 Mb)": {
+    "reads": 12914,
+    "mapq_ge20": 12914
+   },
+   "gene KCNE2": {
+    "reads": 454,
+    "mapq_ge20": 454
+   },
+   "gene SMIM11": {
+    "reads": 1021,
+    "mapq_ge20": 1021
+   },
+   "gene C21orf140": {
+    "reads": 480,
+    "mapq_ge20": 480
+   },
+   "gene KCNE1": {
+    "reads": 397,
+    "mapq_ge20": 397
+   },
+   "gene CBS": {
+    "reads": 2339,
+    "mapq_ge20": 2339
+   },
+   "gene U2AF1": {
+    "reads": 1756,
+    "mapq_ge20": 1756
+   },
+   "gene CRYAA": {
+    "reads": 718,
+    "mapq_ge20": 718
+   },
+   "gene SIK1": {
+    "reads": 1325,
+    "mapq_ge20": 1325
+   },
+   "gene HSF2BP": {
+    "reads": 13356,
+    "mapq_ge20": 13314
+   },
+   "gene TRAPPC10": {
+    "reads": 9590,
+    "mapq_ge20": 9590
+   },
+   "gene PWP2": {
+    "reads": 2942,
+    "mapq_ge20": 2942
+   },
+   "gene C21orf33": {
+    "reads": 1468,
+    "mapq_ge20": 1468
+   },
+   "gene ICOSLG": {
+    "reads": 2327,
+    "mapq_ge20": 2327
+   },
+   "gene DNMT3L": {
+    "reads": 1857,
+    "mapq_ge20": 1857
+   }
+  }
+ },
+ "sort_s": {
+  "certified": 34.39179796499957,
+  "original": 37.77085915200041,
+  "ordinary": 36.367313111999465,
+  "merged": 35.32299285899899
+ },
+ "reuse_alignments": {
+  "kmer_index_s": 11.323217892000685,
+  "block_set_s": 1.7492140630001813,
+  "classify_s": 34.140497074999075,
+  "remap_subset_s": 57.401985460001015,
+  "touched": 737946,
+  "zone_symbols": 791154,
+  "candidates": 738425,
+  "set": 738422,
+  "boundaries": 10,
+  "pairs": 1965868,
+  "pairs_reused": 1411639,
+  "pairs_remapped": 554229,
+  "fraction_reused": 0.7180741535036941,
+  "pairs_whose_alignment_changed": 62055,
+  "reused_pairs_differing_from_full_remap": 0,
+  "remapped_pairs_differing_from_full_remap": 0,
+  "remapped_but_unchanged": 492174
+ },
+ "fault_injection": {
+  "wrong_change_list": {
+   "description": "reuse decided from the U2AF1-only certificate while mapping to the five-mask reference",
+   "certified_check_refuses": true,
+   "pairs_it_would_reuse": 1545511,
+   "of_which_alignment_differs": 24315
+  },
+  "corrupted_recipient_reference": {
+   "position": 41802225,
+   "certified_arm_refuses": true,
+   "certified_check_s": 6.529489714999727,
+   "ordinary_result_bases_differing_from_intended": 1,
+   "ordinary_detects_with_published_output_digest": true
+  },
+  "off_by_one_masking": {
+   "bases_differing": 3,
+   "id_differs_from_certified_output": true,
+   "digest_differs_from_published_output_digest": true
+  }
+ },
+ "call_s": {
+  "original": 215.51031321399932,
+  "ordinary": 212.93470723099927,
+  "certified": 212.1979665359995,
+  "original_q20": 209.08564242800094,
+  "ordinary_q20": 207.6184449379998
+ },
+ "reuse_calls": {
+  "regions": 1735,
+  "region_bases": 6932993,
+  "computed_bases_with_guard": 12822777,
+  "fraction_of_sequence_recalled": 0.14842636530182424,
+  "recall_regions_s": 66.05700816799981,
+  "full_recall_s": 212.93470723099927,
+  "records_kept": 45379,
+  "records_recomputed": 9195,
+  "merged_equals_full": true,
+  "lines_differing": 0,
+  "merged_equals_full_with_z_scores": true,
+  "lines_differing_with_z_scores": 0
+ },
+ "truth": {
+  "original": {
+   "calls": 53335,
+   "calls_in_false_copies": 7,
+   "giab": {
+    "truth": 53156,
+    "tp": 50599,
+    "fn": 2557,
+    "fp": 185,
+    "recall": 0.9518963052148394,
+    "precision": 0.996357120352867,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 64,
+      "tp": 9,
+      "fp": 0
+     },
+     "partner of copy 2 (5.97-6.16 Mb)": {
+      "truth": 86,
+      "tp": 4,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 32,
+      "tp": 6,
+      "fp": 0
+     },
+     "partner of copy 4 (6.79-6.93 Mb)": {
+      "truth": 34,
+      "tp": 9,
+      "fp": 0
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 82,
+      "tp": 6,
+      "fp": 0
+     },
+     "gene KCNE2": {
+      "truth": 1,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene SMIM11": {
+      "truth": 1,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene C21orf140": {
+      "truth": 3,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 2,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 5,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene SIK1": {
+      "truth": 2,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene HSF2BP": {
+      "truth": 144,
+      "tp": 101,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 71,
+      "tp": 67,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 2,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene ICOSLG": {
+      "truth": 8,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 27,
+      "tp": 18,
+      "fp": 0
+     }
+    }
+   },
+   "cmrg": {
+    "truth": 865,
+    "tp": 606,
+    "fn": 259,
+    "fp": 13,
+    "recall": 0.7005780346820809,
+    "precision": 0.9789983844911146,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 12,
+      "tp": 0,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 61,
+      "tp": 5,
+      "fp": 0
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 97,
+      "tp": 7,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 12,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 49,
+      "tp": 3,
+      "fp": 0
+     },
+     "gene CRYAA": {
+      "truth": 9,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 82,
+      "tp": 75,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 4,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 34,
+      "tp": 21,
+      "fp": 0
+     }
+    }
+   }
+  },
+  "ordinary": {
+   "calls": 53702,
+   "calls_in_false_copies": 0,
+   "giab": {
+    "truth": 53156,
+    "tp": 50857,
+    "fn": 2299,
+    "fp": 185,
+    "recall": 0.9567499435623448,
+    "precision": 0.9963755338740645,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 64,
+      "tp": 64,
+      "fp": 0
+     },
+     "partner of copy 2 (5.97-6.16 Mb)": {
+      "truth": 86,
+      "tp": 79,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 32,
+      "tp": 30,
+      "fp": 0
+     },
+     "partner of copy 4 (6.79-6.93 Mb)": {
+      "truth": 34,
+      "tp": 34,
+      "fp": 0
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 82,
+      "tp": 79,
+      "fp": 0
+     },
+     "gene KCNE2": {
+      "truth": 1,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene SMIM11": {
+      "truth": 1,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene C21orf140": {
+      "truth": 3,
+      "tp": 3,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 2,
+      "tp": 2,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 5,
+      "tp": 5,
+      "fp": 0
+     },
+     "gene SIK1": {
+      "truth": 2,
+      "tp": 2,
+      "fp": 0
+     },
+     "gene HSF2BP": {
+      "truth": 144,
+      "tp": 138,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 71,
+      "tp": 68,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 2,
+      "tp": 2,
+      "fp": 0
+     },
+     "gene ICOSLG": {
+      "truth": 8,
+      "tp": 8,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 27,
+      "tp": 27,
+      "fp": 0
+     }
+    }
+   },
+   "cmrg": {
+    "truth": 865,
+    "tp": 766,
+    "fn": 99,
+    "fp": 16,
+    "recall": 0.8855491329479769,
+    "precision": 0.979539641943734,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 12,
+      "tp": 12,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 61,
+      "tp": 60,
+      "fp": 3
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 97,
+      "tp": 94,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 12,
+      "tp": 11,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 49,
+      "tp": 48,
+      "fp": 3
+     },
+     "gene CRYAA": {
+      "truth": 9,
+      "tp": 9,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 82,
+      "tp": 78,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 4,
+      "tp": 4,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 34,
+      "tp": 32,
+      "fp": 0
+     }
+    }
+   }
+  },
+  "original_q20": {
+   "calls": 53334,
+   "calls_in_false_copies": 3,
+   "giab": {
+    "truth": 53156,
+    "tp": 50600,
+    "fn": 2556,
+    "fp": 185,
+    "recall": 0.9519151177665739,
+    "precision": 0.9963571920842769,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 64,
+      "tp": 9,
+      "fp": 0
+     },
+     "partner of copy 2 (5.97-6.16 Mb)": {
+      "truth": 86,
+      "tp": 5,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 32,
+      "tp": 6,
+      "fp": 0
+     },
+     "partner of copy 4 (6.79-6.93 Mb)": {
+      "truth": 34,
+      "tp": 8,
+      "fp": 0
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 82,
+      "tp": 6,
+      "fp": 0
+     },
+     "gene KCNE2": {
+      "truth": 1,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene SMIM11": {
+      "truth": 1,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene C21orf140": {
+      "truth": 3,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 2,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 5,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene SIK1": {
+      "truth": 2,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene HSF2BP": {
+      "truth": 144,
+      "tp": 102,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 71,
+      "tp": 67,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 2,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene ICOSLG": {
+      "truth": 8,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 27,
+      "tp": 18,
+      "fp": 0
+     }
+    }
+   },
+   "cmrg": {
+    "truth": 865,
+    "tp": 606,
+    "fn": 259,
+    "fp": 15,
+    "recall": 0.7005780346820809,
+    "precision": 0.9758454106280193,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 12,
+      "tp": 0,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 61,
+      "tp": 5,
+      "fp": 0
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 97,
+      "tp": 7,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 12,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 49,
+      "tp": 3,
+      "fp": 0
+     },
+     "gene CRYAA": {
+      "truth": 9,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 82,
+      "tp": 75,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 4,
+      "tp": 0,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 34,
+      "tp": 21,
+      "fp": 0
+     }
+    }
+   }
+  },
+  "ordinary_q20": {
+   "calls": 53706,
+   "calls_in_false_copies": 0,
+   "giab": {
+    "truth": 53156,
+    "tp": 50858,
+    "fn": 2298,
+    "fp": 185,
+    "recall": 0.9567687561140793,
+    "precision": 0.9963756048821582,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 64,
+      "tp": 64,
+      "fp": 0
+     },
+     "partner of copy 2 (5.97-6.16 Mb)": {
+      "truth": 86,
+      "tp": 79,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 32,
+      "tp": 30,
+      "fp": 0
+     },
+     "partner of copy 4 (6.79-6.93 Mb)": {
+      "truth": 34,
+      "tp": 34,
+      "fp": 0
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 82,
+      "tp": 79,
+      "fp": 0
+     },
+     "gene KCNE2": {
+      "truth": 1,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene SMIM11": {
+      "truth": 1,
+      "tp": 1,
+      "fp": 0
+     },
+     "gene C21orf140": {
+      "truth": 3,
+      "tp": 3,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 2,
+      "tp": 2,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 5,
+      "tp": 5,
+      "fp": 0
+     },
+     "gene SIK1": {
+      "truth": 2,
+      "tp": 2,
+      "fp": 0
+     },
+     "gene HSF2BP": {
+      "truth": 144,
+      "tp": 138,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 71,
+      "tp": 68,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 2,
+      "tp": 2,
+      "fp": 0
+     },
+     "gene ICOSLG": {
+      "truth": 8,
+      "tp": 8,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 27,
+      "tp": 27,
+      "fp": 0
+     }
+    }
+   },
+   "cmrg": {
+    "truth": 865,
+    "tp": 766,
+    "fn": 99,
+    "fp": 18,
+    "recall": 0.8855491329479769,
+    "precision": 0.9770408163265306,
+    "regions": {
+     "partner of copy 1 (5.01-5.17 Mb)": {
+      "truth": 12,
+      "tp": 12,
+      "fp": 0
+     },
+     "partner of copy 3 (6.43-6.58 Mb)": {
+      "truth": 61,
+      "tp": 60,
+      "fp": 3
+     },
+     "partner of copy 5 (7.74-7.87 Mb)": {
+      "truth": 97,
+      "tp": 94,
+      "fp": 0
+     },
+     "gene KCNE1": {
+      "truth": 12,
+      "tp": 11,
+      "fp": 0
+     },
+     "gene CBS": {
+      "truth": 49,
+      "tp": 48,
+      "fp": 3
+     },
+     "gene CRYAA": {
+      "truth": 9,
+      "tp": 9,
+      "fp": 0
+     },
+     "gene TRAPPC10": {
+      "truth": 82,
+      "tp": 78,
+      "fp": 0
+     },
+     "gene PWP2": {
+      "truth": 4,
+      "tp": 4,
+      "fp": 0
+     },
+     "gene DNMT3L": {
+      "truth": 34,
+      "tp": 32,
+      "fp": 0
+     }
+    }
+   }
+  }
+ },
+ "timing_clean": {
+  "map_full_s": 223.23856996199902,
+  "kmer_index_s": 14.310321515999021,
+  "block_set_s": 1.9420782449997205,
+  "read_fastq_s": 3.8470719040014956,
+  "classify_s": 33.564656590000595,
+  "threads": 2,
+  "subset_fastq_s": 3.5555169609997392,
+  "remap_subset_s": 54.12646474599933,
+  "pairs_reused": 1411639,
+  "certified_path_s": 93.18871654199938,
+  "call_full_s": 211.84149698200054,
+  "call_regions_s": 65.16410832700058,
+  "history_probe": {
+   "sites": 300,
+   "records_differ": 1,
+   "differ_only_in_z_scores": 0,
+   "probe_s": 93.23454015399875,
+   "examples": []
+  },
+  "after_remap": {
+   "map_old_s": 223.11420149699916,
+   "reads_to_remap_s": 59.339029327999015,
+   "pairs_reused": 1411639,
+   "remap_s": 58.26567904999865,
+   "merge_s": 10.66120037300061,
+   "merge": {
+    "old_records_kept": 2823297,
+    "new_records": 1108514,
+    "remapped_reads": 554229
+   },
+   "regions_s": 7.173495238999749,
+   "regions": 1735,
+   "region_bases": 6932993,
+   "changed_pairs": 62055,
+   "compute_equals_b20": true
+  },
+  "region_start_probe": {
+   "regions": 1271,
+   "records_restricted_run": 18168,
+   "records_whole_run_in_regions": 18168,
+   "records_differing": 5,
+   "differing_only_in_z_scores": 0,
+   "distances_from_region_start": [
+    83,
+    10,
+    56,
+    31,
+    137
+   ]
+  },
+  "kmer_cache": {
+   "first_use": {
+    "wall_s": 63.12136483100039,
+    "pairs": 1965868,
+    "pairs_reused": 1411639,
+    "cache": "written"
+   },
+   "cached": {
+    "wall_s": 54.100479065999934,
+    "pairs": 1965868,
+    "pairs_reused": 1411639,
+    "cache": "read"
+   },
+   "cache_bytes": 392646844,
+   "steps": {
+    "decode_and_verify_certificate_s": 0.15262151100068877,
+    "read_reference_s": 0.43721468900002947,
+    "identify_reference_and_build_new_s": 5.3271196300001975,
+    "count_kmers_s": 12.25303050599996,
+    "save_counts_s": 0.23136123799940833,
+    "load_counts_s": 0.2636288579997199,
+    "decide_and_write_s": 45.87041588000011,
+    "pairs_reused": 1411639
+   },
+   "decisions_equal_benchmark": true
+  },
+  "no_exemption": {
+   "wall_s": 61.9523369799972,
+   "pairs": 1965868,
+   "pairs_reused": 1411258,
+   "pairs_remapped": 554610,
+   "semantics": "align/minimap2-sr/2",
+   "record_bytes": 1461,
+   "steps": {
+    "decode_and_verify_certificate_s": 0.11407730399878346,
+    "read_reference_s": 0.41560012599802576,
+    "identify_reference_and_build_new_s": 5.4599920569999085,
+    "decide_and_write_s": 54.18880062500102,
+    "pairs_reused": 1411258,
+    "pairs_remapped": 554610
+   }
+  },
+  "end_to_end": {
+   "reps": 3,
+   "index_new_s": 1.7964973140005895,
+   "index_new_rss_mb": 329.3203125,
+   "full": [
+    {
+     "map_s": 223.16675798299912,
+     "map_rss_mb": 733.328125,
+     "sort_index_s": 37.40044073900208,
+     "sort_index_rss_mb": 880.0625,
+     "call_s": 208.8575936189991,
+     "call_rss_mb": 97.58203125,
+     "total_s": 469.4247923410003,
+     "peak_rss_mb": 880.0625
+    },
+    {
+     "map_s": 219.3969504980014,
+     "map_rss_mb": 731.59765625,
+     "sort_index_s": 35.09695027699854,
+     "sort_index_rss_mb": 880.32421875,
+     "call_s": 208.8807071170013,
+     "call_rss_mb": 97.4296875,
+     "total_s": 463.3746078920012,
+     "peak_rss_mb": 880.32421875
+    },
+    {
+     "map_s": 239.4383827189995,
+     "map_rss_mb": 736.09375,
+     "sort_index_s": 37.8086505579995,
+     "sort_index_rss_mb": 880.22265625,
+     "call_s": 244.53018979899934,
+     "call_rss_mb": 97.61328125,
+     "total_s": 521.7772230759983,
+     "peak_rss_mb": 880.22265625
+    }
+   ],
+   "certified": [
+    {
+     "reuse_reads_s": 61.31352071799847,
+     "reuse_reads_rss_mb": 875.34375,
+     "remap_s": 53.95074090599883,
+     "remap_rss_mb": 675.96875,
+     "reuse_merge_s": 34.22068796500025,
+     "reuse_merge_rss_mb": 311.41796875,
+     "sort_index_s": 33.8279764910003,
+     "sort_index_rss_mb": 879.77734375,
+     "reuse_regions_s": 28.956428754998342,
+     "reuse_regions_rss_mb": 159.41796875,
+     "call_regions_s": 65.79024885499894,
+     "call_regions_rss_mb": 97.23828125,
+     "reuse_calls_s": 0.5550035330015817,
+     "reuse_calls_rss_mb": 57.2421875,
+     "total_s": 278.6146072229967,
+     "peak_rss_mb": 879.77734375,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "reference_ids": "from the manifest (file SHA-256)"
+    },
+    {
+     "reuse_reads_s": 57.55937910600187,
+     "reuse_reads_rss_mb": 894.97265625,
+     "remap_s": 53.47125533199869,
+     "remap_rss_mb": 676.47265625,
+     "reuse_merge_s": 32.448896320998756,
+     "reuse_merge_rss_mb": 340.82421875,
+     "sort_index_s": 32.45188756999778,
+     "sort_index_rss_mb": 880.1875,
+     "reuse_regions_s": 26.207550881001225,
+     "reuse_regions_rss_mb": 159.15625,
+     "call_regions_s": 66.69300309000027,
+     "call_regions_rss_mb": 97.4609375,
+     "reuse_calls_s": 0.8199160119984299,
+     "reuse_calls_rss_mb": 57.21875,
+     "total_s": 269.651888311997,
+     "peak_rss_mb": 894.97265625,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "reference_ids": "from the manifest (file SHA-256)"
+    },
+    {
+     "reuse_reads_s": 63.72558278100041,
+     "reuse_reads_rss_mb": 881.85546875,
+     "remap_s": 58.09079523900073,
+     "remap_rss_mb": 676.4375,
+     "reuse_merge_s": 34.46075121899776,
+     "reuse_merge_rss_mb": 354.7109375,
+     "sort_index_s": 35.27028789900214,
+     "sort_index_rss_mb": 880.05859375,
+     "reuse_regions_s": 30.321693648998917,
+     "reuse_regions_rss_mb": 159.05078125,
+     "call_regions_s": 73.8889050450016,
+     "call_regions_rss_mb": 97.21484375,
+     "reuse_calls_s": 0.5513317929980985,
+     "reuse_calls_rss_mb": 57.2578125,
+     "total_s": 296.30934762499965,
+     "peak_rss_mb": 881.85546875,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "reference_ids": "from the manifest (file SHA-256)"
+    }
+   ],
+   "manifest": true,
+   "jobs": 2,
+   "sample_named": true,
+   "alignments_equal": true,
+   "alignment_records": 3931811,
+   "calls_equal_every_field": true,
+   "call_records": 54574,
+   "storage_bytes": {
+    "full": {
+     "bam": 160505187,
+     "vcf": 9289988
+    },
+    "certified": {
+     "bam": 160505384,
+     "vcf": 9290079,
+     "certificate": 265940,
+     "reuse_record": 2128,
+     "regions_record_and_beds": 100160,
+     "manifest": 1210
+    },
+    "intermediate": {
+     "full_sam": 1823363297,
+     "remap_fastq": 385784350,
+     "remap_sam": 514682502,
+     "merged_sam": 1823306137
+    }
+   },
+   "full_median_s": 469.4247923410003,
+   "full_range_s": [
+    463.3746078920012,
+    521.7772230759983
+   ],
+   "full_peak_rss_mb": 880.32421875,
+   "certified_median_s": 278.6146072229967,
+   "certified_range_s": [
+    269.651888311997,
+    296.30934762499965
+   ],
+   "certified_peak_rss_mb": 894.97265625,
+   "speedup_median": 1.6848534863977305
+  },
+  "audit_cost": {
+   "reps": 2,
+   "audit_bound": 0.0001,
+   "audit_windows": 20,
+   "plain": [
+    {
+     "reuse_reads_s": 56.676084359000015,
+     "reuse_reads_rss_mb": 878.80078125,
+     "remap_s": 56.91943884700049,
+     "remap_rss_mb": 676.68359375,
+     "reuse_merge_s": 53.61067750700022,
+     "reuse_merge_rss_mb": 277.19140625,
+     "sort_index_s": 33.1401895300005,
+     "sort_index_rss_mb": 880.26953125,
+     "reuse_regions_s": 50.87555744799829,
+     "reuse_regions_rss_mb": 181.01953125,
+     "call_regions_s": 67.83434165900144,
+     "call_regions_rss_mb": 97.4453125,
+     "reuse_calls_s": 0.6048744550007541,
+     "reuse_calls_rss_mb": 58.1484375,
+     "total_s": 319.6611638050017,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "alignments_equal": true,
+     "calls_equal_every_field": true
+    },
+    {
+     "reuse_reads_s": 60.873055796999324,
+     "reuse_reads_rss_mb": 864.51171875,
+     "remap_s": 56.03832967699964,
+     "remap_rss_mb": 676.09765625,
+     "reuse_merge_s": 55.70721428100114,
+     "reuse_merge_rss_mb": 290.51171875,
+     "sort_index_s": 32.935458124000434,
+     "sort_index_rss_mb": 880.29296875,
+     "reuse_regions_s": 47.31301628499932,
+     "reuse_regions_rss_mb": 181.0546875,
+     "call_regions_s": 64.8473359769996,
+     "call_regions_rss_mb": 97.34765625,
+     "reuse_calls_s": 0.6842898890008655,
+     "reuse_calls_rss_mb": 58.2890625,
+     "total_s": 318.3987000300003,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735
+    }
+   ],
+   "audited": [
+    {
+     "reuse_reads_s": 63.952832118000515,
+     "reuse_reads_rss_mb": 953.4765625,
+     "remap_s": 64.48760936600047,
+     "remap_rss_mb": 676.5625,
+     "reuse_merge_s": 54.532082357000036,
+     "reuse_merge_rss_mb": 350.63671875,
+     "sort_index_s": 32.26137984699926,
+     "sort_index_rss_mb": 880.2421875,
+     "reuse_regions_s": 51.25953841500086,
+     "reuse_regions_rss_mb": 186.25390625,
+     "call_regions_s": 69.24533794799936,
+     "call_regions_rss_mb": 97.4609375,
+     "reuse_calls_s": 0.9259297700009483,
+     "reuse_calls_rss_mb": 58.44140625,
+     "total_s": 336.66470982100145,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "alignment_audit": {
+      "sampled": 29956,
+      "differing": 0,
+      "rate_upper": 9.999941531979584e-05,
+      "target_met": true,
+      "exhaustive": false,
+      "needed": 29956
+     },
+     "call_audit": {
+      "windows": 20,
+      "differing_windows": 0,
+      "window_bases": 10000,
+      "records_compared": 152,
+      "declaration_held": true
+     },
+     "alignments_equal": true,
+     "calls_equal_every_field": true
+    },
+    {
+     "reuse_reads_s": 63.54065742799867,
+     "reuse_reads_rss_mb": 963.375,
+     "remap_s": 58.871393256000374,
+     "remap_rss_mb": 676.0390625,
+     "reuse_merge_s": 54.84555378299956,
+     "reuse_merge_rss_mb": 347.83984375,
+     "sort_index_s": 32.54066188800061,
+     "sort_index_rss_mb": 880.41015625,
+     "reuse_regions_s": 49.774259578000056,
+     "reuse_regions_rss_mb": 183.76953125,
+     "call_regions_s": 68.89672965200043,
+     "call_regions_rss_mb": 97.4921875,
+     "reuse_calls_s": 0.8055996279999817,
+     "reuse_calls_rss_mb": 58.48828125,
+     "total_s": 329.2748552129997,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "alignment_audit": {
+      "sampled": 29956,
+      "differing": 0,
+      "rate_upper": 9.999941531979584e-05,
+      "target_met": true,
+      "exhaustive": false,
+      "needed": 29956
+     },
+     "call_audit": {
+      "windows": 20,
+      "differing_windows": 0,
+      "window_bases": 10000,
+      "records_compared": 177,
+      "declaration_held": true
+     }
+    }
+   ],
+   "full": {
+    "map_s": 234.8111442979989,
+    "map_rss_mb": 740.03515625,
+    "sort_index_s": 38.38748931599912,
+    "sort_index_rss_mb": 880.29296875,
+    "call_s": 216.3685561000002,
+    "call_rss_mb": 97.51953125,
+    "total_s": 489.56718971399823
+   },
+   "plain_median_s": 319.029931917501,
+   "audited_median_s": 332.96978251700057,
+   "audit_overhead": 0.043694491346675024,
+   "speedup_plain": 1.5345493972038868,
+   "speedup_audited": 1.4703051610666868
+  },
+  "end_to_end_3_3a3": {
+   "reps": 3,
+   "index_new_s": 1.8641647529948386,
+   "index_new_rss_mb": 329.2578125,
+   "full": [
+    {
+     "map_s": 213.78802295999776,
+     "map_rss_mb": 734.78125,
+     "sort_index_s": 35.01897728100448,
+     "sort_index_rss_mb": 880.04296875,
+     "call_s": 207.34183711800142,
+     "call_rss_mb": 97.59765625,
+     "total_s": 456.14883735900366,
+     "peak_rss_mb": 880.04296875
+    },
+    {
+     "map_s": 212.94681374500215,
+     "map_rss_mb": 736.42578125,
+     "sort_index_s": 33.97168203199544,
+     "sort_index_rss_mb": 880.24609375,
+     "call_s": 203.76808204699773,
+     "call_rss_mb": 97.44140625,
+     "total_s": 450.6865778239953,
+     "peak_rss_mb": 880.24609375
+    },
+    {
+     "map_s": 207.59779974000412,
+     "map_rss_mb": 731.69140625,
+     "sort_index_s": 32.62807700299891,
+     "sort_index_rss_mb": 880.2109375,
+     "call_s": 202.12992077200033,
+     "call_rss_mb": 97.5234375,
+     "total_s": 442.35579751500336,
+     "peak_rss_mb": 880.2109375
+    }
+   ],
+   "certified": [
+    {
+     "reuse_reads_s": 50.82441978799761,
+     "reuse_reads_rss_mb": 922.05859375,
+     "remap_s": 51.78029937700194,
+     "remap_rss_mb": 676.6875,
+     "reuse_merge_s": 36.695273862998874,
+     "reuse_merge_rss_mb": 102.2109375,
+     "sort_index_s": 34.5322667129949,
+     "sort_index_rss_mb": 880.1484375,
+     "reuse_regions_s": 26.30984732900106,
+     "reuse_regions_rss_mb": 236.3046875,
+     "call_regions_s": 63.57414807299938,
+     "call_regions_rss_mb": 97.3046875,
+     "reuse_calls_s": 0.5631867979973322,
+     "reuse_calls_rss_mb": 57.9140625,
+     "total_s": 264.2794419409911,
+     "peak_rss_mb": 922.05859375,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "reference_ids": "from the manifest (file SHA-256)"
+    },
+    {
+     "reuse_reads_s": 54.933832843002165,
+     "reuse_reads_rss_mb": 860.95703125,
+     "remap_s": 51.39219227000285,
+     "remap_rss_mb": 676.125,
+     "reuse_merge_s": 32.15860325600079,
+     "reuse_merge_rss_mb": 102.42578125,
+     "sort_index_s": 36.268163594002544,
+     "sort_index_rss_mb": 880.34375,
+     "reuse_regions_s": 28.032149021004443,
+     "reuse_regions_rss_mb": 236.16015625,
+     "call_regions_s": 64.39105287099665,
+     "call_regions_rss_mb": 97.5546875,
+     "reuse_calls_s": 0.5913296330036246,
+     "reuse_calls_rss_mb": 57.73046875,
+     "total_s": 267.76732348801306,
+     "peak_rss_mb": 880.34375,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "reference_ids": "from the manifest (file SHA-256)"
+    },
+    {
+     "reuse_reads_s": 54.251061236005626,
+     "reuse_reads_rss_mb": 898.4296875,
+     "remap_s": 51.974776812996424,
+     "remap_rss_mb": 676.265625,
+     "reuse_merge_s": 31.164722814995912,
+     "reuse_merge_rss_mb": 102.39453125,
+     "sort_index_s": 31.82582579600421,
+     "sort_index_rss_mb": 880.21875,
+     "reuse_regions_s": 25.969168966003053,
+     "reuse_regions_rss_mb": 236.30078125,
+     "call_regions_s": 63.27044664300047,
+     "call_regions_rss_mb": 97.421875,
+     "reuse_calls_s": 0.5186252470011823,
+     "reuse_calls_rss_mb": 57.73046875,
+     "total_s": 258.9746275160069,
+     "peak_rss_mb": 898.4296875,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "regions": 1735,
+     "reference_ids": "from the manifest (file SHA-256)"
+    }
+   ],
+   "manifest": true,
+   "alignments_equal": true,
+   "alignment_records": 3931811,
+   "calls_equal_every_field": true,
+   "call_records": 54574,
+   "storage_bytes": {
+    "full": {
+     "bam": 160505187,
+     "vcf": 9289974
+    },
+    "certified": {
+     "bam": 160505294,
+     "vcf": 9290070,
+     "certificate": 265940,
+     "reuse_record": 1696,
+     "regions_record_and_beds": 100160,
+     "manifest": 1224
+    },
+    "intermediate": {
+     "full_sam": 1823363297,
+     "remap_fastq": 385784350,
+     "remap_sam": 514682502,
+     "merged_sam": 1823305591
+    }
+   },
+   "full_median_s": 450.6865778239953,
+   "full_range_s": [
+    442.35579751500336,
+    456.14883735900366
+   ],
+   "full_peak_rss_mb": 880.24609375,
+   "certified_median_s": 264.2794419409911,
+   "certified_range_s": [
+    258.9746275160069,
+    267.76732348801306
+   ],
+   "certified_peak_rss_mb": 922.05859375,
+   "speedup_median": 1.705341037932968
+  }
+ }
+}

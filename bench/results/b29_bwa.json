@@ -1,0 +1,430 @@
+{
+ "pairs": 100000,
+ "subset_fraction": 0.1,
+ "insert": "400,50",
+ "threads": "2",
+ "versions": {
+  "stock": "0.7.19-r1273",
+  "name-keyed": "0.7.19-r1273-gsq-nk1"
+ },
+ "index_s": {},
+ "subset_pairs": 9985,
+ "A_subset_alone_vs_together": {
+  "stock, insert estimated": {
+   "subset_pairs_differing": 483,
+   "examples": [
+    {
+     "name": "hap1_5753553_5753973_0:0:0_0:0:0_da77",
+     "full": [
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t99\tchr21\t5874137\t0\t150M\t=\t5874408\t421\tTTTAGTATGAAACTGCTTCCATCAGTAGAATATTCAATGTTTGGGTCCCTGAGGGACTGATCTGTCAAATCTCTCTGGCTTGAGAACACTTCATCTACCACGTCCACACCACAATGAAACGGTCCTCCTGGCACTGACTCGATGAGAGTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+8151623,150M,0;chr21,-7570775,150M,0;chr21,+8334668,150M,0;chr21,+5753553,150M,0;\n",
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t147\tchr21\t5874408\t0\t150M\t=\t5874137\t-421\tTTGCCTGGATAAATATGCCACCAGGCGATGCCATGACCTTATGGCTTGAGTCAGAACCCCTATGGCCTCCCTTTCACTTGTGGACATACAAGAAGAAAAGCTTGATTAGTTAGATCTGGCAGTCCTAAAGCTGGGGCCTGAGTCAAGGCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+7570504,150M,0;chr21,-8334939,150M,0;chr21,-5753824,150M,0;chr21,-8151894,150M,0;\n"
+     ],
+     "other": [
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t99\tchr21\t5753553\t0\t150M\t=\t5753824\t421\tTTTAGTATGAAACTGCTTCCATCAGTAGAATATTCAATGTTTGGGTCCCTGAGGGACTGATCTGTCAAATCTCTCTGGCTTGAGAACACTTCATCTACCACGTCCACACCACAATGAAACGGTCCTCCTGGCACTGACTCGATGAGAGTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+8151623,150M,0;chr21,+8334668,150M,0;chr21,-7570775,150M,0;chr21,+5874137,150M,0;\n",
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t147\tchr21\t5753824\t0\t150M\t=\t5753553\t-421\tTTGCCTGGATAAATATGCCACCAGGCGATGCCATGACCTTATGGCTTGAGTCAGAACCCCTATGGCCTCCCTTTCACTTGTGGACATACAAGAAGAAAAGCTTGATTAGTTAGATCTGGCAGTCCTAAAGCTGGGGCCTGAGTCAAGGCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-8334939,150M,0;chr21,-8151894,150M,0;chr21,-5874408,150M,0;chr21,+7570504,150M,0;\n"
+     ]
+    },
+    {
+     "name": "hap1_44146659_44147095_0:0:0_0:0:0_17ced",
+     "full": [
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t83\tchr21\t5113593\t0\t150M\t=\t5113306\t-437\tCAGTAATACAAAGAGGGGGGCTGGTCGTCCCAGGAGGGAGGGATGGAAGGTGTCAGGACCAGATGTGGGGAGTAGGCATGAACCCGGTCTAGGCACAGGAGAGGAAGGGGGTGGCTTGGACATATTTGGAGGCAAAACCCATAGCTGGCG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+44148230,150M,0;\n",
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t163\tchr21\t5113306\t0\t150M\t=\t5113593\t437\tGTCCGTGAGCCTTGGGCCTCGCAGCACGCACTGGCCTGCTCATGCCCAGAGCCCACCACCTCAGAGCCCGGGCCTGGCCGGGGAAGGTGGAGGGCACCCATGAGGCCCCCATCCTCTCTCCTGACACTCCCAGTGCAGTGGGGAGACAGA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-44148517,150M,0;\n"
+     ],
+     "other": [
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t99\tchr21\t44148230\t0\t150M\t=\t44148517\t437\tCGCCAGCTATGGGTTTTGCCTCCAAATATGTCCAAGCCACCCCCTTCCTCTCCTGTGCCTAGACCGGGTTCATGCCTACTCCCCACATCTGGTCCTGACACCTTCCATCCCTCCCTCCTGGGACGACCAGCCCCCCTCTTTGTATTACTG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5113593,150M,0;\n",
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t147\tchr21\t44148517\t0\t150M\t=\t44148230\t-437\tTCTGTCTCCCCACTGCACTGGGAGTGTCAGGAGAGAGGATGGGGGCCTCATGGGTGCCCTCCACCTTCCCCGGCCAGGCCCGGGCTCTGAGGTGGTGGGCTCTGGGCATGAGCAGGCCAGTGCGTGCTGCGAGGCCCAAGGCTCACGGAC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5113306,150M,0;\n"
+     ]
+    }
+   ],
+   "map_all_s": 23.801965190000374,
+   "map_subset_s": 2.462199098000383
+  },
+  "stock, insert fixed (-I)": {
+   "subset_pairs_differing": 483,
+   "examples": [
+    {
+     "name": "hap1_5753553_5753973_0:0:0_0:0:0_da77",
+     "full": [
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t99\tchr21\t5874137\t0\t150M\t=\t5874408\t421\tTTTAGTATGAAACTGCTTCCATCAGTAGAATATTCAATGTTTGGGTCCCTGAGGGACTGATCTGTCAAATCTCTCTGGCTTGAGAACACTTCATCTACCACGTCCACACCACAATGAAACGGTCCTCCTGGCACTGACTCGATGAGAGTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+8151623,150M,0;chr21,-7570775,150M,0;chr21,+8334668,150M,0;chr21,+5753553,150M,0;\n",
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t147\tchr21\t5874408\t0\t150M\t=\t5874137\t-421\tTTGCCTGGATAAATATGCCACCAGGCGATGCCATGACCTTATGGCTTGAGTCAGAACCCCTATGGCCTCCCTTTCACTTGTGGACATACAAGAAGAAAAGCTTGATTAGTTAGATCTGGCAGTCCTAAAGCTGGGGCCTGAGTCAAGGCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+7570504,150M,0;chr21,-8334939,150M,0;chr21,-5753824,150M,0;chr21,-8151894,150M,0;\n"
+     ],
+     "other": [
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t99\tchr21\t5753553\t0\t150M\t=\t5753824\t421\tTTTAGTATGAAACTGCTTCCATCAGTAGAATATTCAATGTTTGGGTCCCTGAGGGACTGATCTGTCAAATCTCTCTGGCTTGAGAACACTTCATCTACCACGTCCACACCACAATGAAACGGTCCTCCTGGCACTGACTCGATGAGAGTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+8151623,150M,0;chr21,+8334668,150M,0;chr21,-7570775,150M,0;chr21,+5874137,150M,0;\n",
+      "hap1_5753553_5753973_0:0:0_0:0:0_da77\t147\tchr21\t5753824\t0\t150M\t=\t5753553\t-421\tTTGCCTGGATAAATATGCCACCAGGCGATGCCATGACCTTATGGCTTGAGTCAGAACCCCTATGGCCTCCCTTTCACTTGTGGACATACAAGAAGAAAAGCTTGATTAGTTAGATCTGGCAGTCCTAAAGCTGGGGCCTGAGTCAAGGCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-8334939,150M,0;chr21,-8151894,150M,0;chr21,-5874408,150M,0;chr21,+7570504,150M,0;\n"
+     ]
+    },
+    {
+     "name": "hap1_44146659_44147095_0:0:0_0:0:0_17ced",
+     "full": [
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t83\tchr21\t5113593\t0\t150M\t=\t5113306\t-437\tCAGTAATACAAAGAGGGGGGCTGGTCGTCCCAGGAGGGAGGGATGGAAGGTGTCAGGACCAGATGTGGGGAGTAGGCATGAACCCGGTCTAGGCACAGGAGAGGAAGGGGGTGGCTTGGACATATTTGGAGGCAAAACCCATAGCTGGCG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+44148230,150M,0;\n",
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t163\tchr21\t5113306\t0\t150M\t=\t5113593\t437\tGTCCGTGAGCCTTGGGCCTCGCAGCACGCACTGGCCTGCTCATGCCCAGAGCCCACCACCTCAGAGCCCGGGCCTGGCCGGGGAAGGTGGAGGGCACCCATGAGGCCCCCATCCTCTCTCCTGACACTCCCAGTGCAGTGGGGAGACAGA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-44148517,150M,0;\n"
+     ],
+     "other": [
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t99\tchr21\t44148230\t0\t150M\t=\t44148517\t437\tCGCCAGCTATGGGTTTTGCCTCCAAATATGTCCAAGCCACCCCCTTCCTCTCCTGTGCCTAGACCGGGTTCATGCCTACTCCCCACATCTGGTCCTGACACCTTCCATCCCTCCCTCCTGGGACGACCAGCCCCCCTCTTTGTATTACTG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5113593,150M,0;\n",
+      "hap1_44146659_44147095_0:0:0_0:0:0_17ced\t147\tchr21\t44148517\t0\t150M\t=\t44148230\t-437\tTCTGTCTCCCCACTGCACTGGGAGTGTCAGGAGAGAGGATGGGGGCCTCATGGGTGCCCTCCACCTTCCCCGGCCAGGCCCGGGCTCTGAGGTGGTGGGCTCTGGGCATGAGCAGGCCAGTGCGTGCTGCGAGGCCCAAGGCTCACGGAC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5113306,150M,0;\n"
+     ]
+    }
+   ],
+   "map_all_s": 22.98215218399946,
+   "map_subset_s": 2.170014933000857
+  },
+  "name-keyed, insert estimated": {
+   "subset_pairs_differing": 0,
+   "examples": [],
+   "map_all_s": 22.140637585999684,
+   "map_subset_s": 2.4454761440001676
+  },
+  "name-keyed, insert fixed (-I)": {
+   "subset_pairs_differing": 0,
+   "examples": [],
+   "map_all_s": 22.992005697000423,
+   "map_subset_s": 2.3389398969993636
+  }
+ },
+ "B_reuse": {
+  "k": 19,
+  "window": 2000,
+  "coordinate_preserving": true,
+  "ambiguous_bases_whose_bwa_replacement_changed": 1208385,
+  "extra_blocked_kmers": 675777,
+  "rules": {
+   "k-mer rule on the certified sequences": {
+    "pairs_reused": 67856,
+    "pairs_remapped": 32144,
+    "arms": {
+     "stock, insert estimated": {
+      "reused_pairs_differing": 12,
+      "remapped_pairs_differing": 1307,
+      "merged_equals_full": false,
+      "examples_reused": [
+       {
+        "name": "hap1_7594480_7594839_0:0:0_1:0:0_4901",
+        "full": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5729638\t0\t150M\t=\t5729848\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-7594690,150M,1;chr21,+8127708,150M,1;chr21,+5850222,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5729848\t0\t150M\t=\t5729638\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5850432,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310969,6S144M,0;\n"
+        ],
+        "other": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5729638\t0\t150M\t=\t5729848\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-7594690,150M,1;chr21,+8127708,150M,1;chr21,+5850222,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5729848\t0\t150M\t=\t5729638\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5850432,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310971,8S142M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_8444218_8444610_2:0:0_1:0:0_7701",
+        "full": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8444461\t0\t150M\t=\t8444218\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8400226,150M,1;chr21,-8217191,150M,1;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8444218\t0\t150M\t=\t8444461\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8399983,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ],
+        "other": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8444461\t0\t150M\t=\t8444218\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8400226,150M,1;chr21,-8217191,150M,2;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8444218\t0\t150M\t=\t8444461\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8399983,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ]
+       }
+      ],
+      "examples_remapped": [
+       {
+        "name": "hap1_5782803_5783242_0:0:0_0:0:0_ff10",
+        "full": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t8181163\t0\t150M\t=\t8180873\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5903677,150M,0;chr21,-5783093,150M,0;chr21,-8364208,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t8180873\t0\t150M\t=\t8181163\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5903387,150M,0;chr21,+8363918,150M,0;chr21,+5782803,150M,0;\n"
+        ],
+        "other": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t5903677\t0\t150M\t=\t5903387\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5783093,150M,0;chr21,-8364208,150M,0;chr21,-8181163,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t5903387\t0\t150M\t=\t5903677\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+8180873,150M,0;chr21,+8363918,150M,0;chr21,+5782803,150M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_7015398_7015806_1:0:0_0:0:0_7dd6",
+        "full": [
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t83\tchr21\t5520434\t0\t150M\t=\t5520175\t-409\tTTTGCCTTTTTGGGAGGTCTCAGTCTTCCTGTTGTAAAATAAAGAGTTGGCTACAAAACTGTATGAGCACATGCTCAGTGAAGACAGGGTGTCATGCTCAATACCACAGAGAATATTGGGATGGGGAAAGTTTGGGCAGACTTAGGTGTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-6688587,150M,0;chr21,-7015657,150M,0;chr21,-7397435,150M,0;chr21,+6300390,150M,0;\n",
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t163\tchr21\t5520175\t0\t150M\t=\t5520434\t409\tCCACTTTAGATCTCCAATTTAGAAGCCTTTGTGTGTGTGTGTGTGTGTGTGATGTGTTTGTGTGTGCATGCCTGCACGCCTATGTGACAACATTGAAGAGTAGAAAGCCCAGGTAGAAAGTAGAGCACAGGGTTTTCCAGGACTCATGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:28G121\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+7015398,150M,1;chr21,+7397176,150M,1;chr21,+6688328,150M,1;chr21,-6300649,150M,1;\n"
+        ],
+        "other": [
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t83\tchr21\t7397435\t0\t150M\t=\t7397176\t-409\tTTTGCCTTTTTGGGAGGTCTCAGTCTTCCTGTTGTAAAATAAAGAGTTGGCTACAAAACTGTATGAGCACATGCTCAGTGAAGACAGGGTGTCATGCTCAATACCACAGAGAATATTGGGATGGGGAAAGTTTGGGCAGACTTAGGTGTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+6300390,150M,0;chr21,-7015657,150M,0;chr21,-6688587,150M,0;chr21,-5520434,150M,0;\n",
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t163\tchr21\t7397176\t0\t150M\t=\t7397435\t409\tCCACTTTAGATCTCCAATTTAGAAGCCTTTGTGTGTGTGTGTGTGTGTGTGATGTGTTTGTGTGTGCATGCCTGCACGCCTATGTGACAACATTGAAGAGTAGAAAGCCCAGGTAGAAAGTAGAGCACAGGGTTTTCCAGGACTCATGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:28G121\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+5520175,150M,1;chr21,-6300649,150M,1;chr21,+6688328,150M,1;chr21,+7015398,150M,1;\n"
+        ]
+       }
+      ]
+     },
+     "stock, insert fixed (-I)": {
+      "reused_pairs_differing": 11,
+      "remapped_pairs_differing": 1305,
+      "merged_equals_full": false,
+      "examples_reused": [
+       {
+        "name": "hap1_7594480_7594839_0:0:0_1:0:0_4901",
+        "full": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5729638\t0\t150M\t=\t5729848\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-7594690,150M,1;chr21,+8127708,150M,1;chr21,+5850222,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5729848\t0\t150M\t=\t5729638\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5850432,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310969,6S144M,0;\n"
+        ],
+        "other": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5729638\t0\t150M\t=\t5729848\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-7594690,150M,1;chr21,+8127708,150M,1;chr21,+5850222,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5729848\t0\t150M\t=\t5729638\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5850432,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310971,8S142M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_8444218_8444610_2:0:0_1:0:0_7701",
+        "full": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8444461\t0\t150M\t=\t8444218\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8400226,150M,1;chr21,-8217191,150M,1;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8444218\t0\t150M\t=\t8444461\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8399983,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ],
+        "other": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8444461\t0\t150M\t=\t8444218\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8400226,150M,1;chr21,-8217191,150M,2;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8444218\t0\t150M\t=\t8444461\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8399983,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ]
+       }
+      ],
+      "examples_remapped": [
+       {
+        "name": "hap1_5782803_5783242_0:0:0_0:0:0_ff10",
+        "full": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t8181163\t0\t150M\t=\t8180873\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5903677,150M,0;chr21,-5783093,150M,0;chr21,-8364208,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t8180873\t0\t150M\t=\t8181163\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5903387,150M,0;chr21,+8363918,150M,0;chr21,+5782803,150M,0;\n"
+        ],
+        "other": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t5903677\t0\t150M\t=\t5903387\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5783093,150M,0;chr21,-8364208,150M,0;chr21,-8181163,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t5903387\t0\t150M\t=\t5903677\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+8180873,150M,0;chr21,+8363918,150M,0;chr21,+5782803,150M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_7015398_7015806_1:0:0_0:0:0_7dd6",
+        "full": [
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t83\tchr21\t5520434\t0\t150M\t=\t5520175\t-409\tTTTGCCTTTTTGGGAGGTCTCAGTCTTCCTGTTGTAAAATAAAGAGTTGGCTACAAAACTGTATGAGCACATGCTCAGTGAAGACAGGGTGTCATGCTCAATACCACAGAGAATATTGGGATGGGGAAAGTTTGGGCAGACTTAGGTGTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-6688587,150M,0;chr21,-7015657,150M,0;chr21,-7397435,150M,0;chr21,+6300390,150M,0;\n",
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t163\tchr21\t5520175\t0\t150M\t=\t5520434\t409\tCCACTTTAGATCTCCAATTTAGAAGCCTTTGTGTGTGTGTGTGTGTGTGTGATGTGTTTGTGTGTGCATGCCTGCACGCCTATGTGACAACATTGAAGAGTAGAAAGCCCAGGTAGAAAGTAGAGCACAGGGTTTTCCAGGACTCATGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:28G121\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+7015398,150M,1;chr21,+7397176,150M,1;chr21,+6688328,150M,1;chr21,-6300649,150M,1;\n"
+        ],
+        "other": [
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t83\tchr21\t7397435\t0\t150M\t=\t7397176\t-409\tTTTGCCTTTTTGGGAGGTCTCAGTCTTCCTGTTGTAAAATAAAGAGTTGGCTACAAAACTGTATGAGCACATGCTCAGTGAAGACAGGGTGTCATGCTCAATACCACAGAGAATATTGGGATGGGGAAAGTTTGGGCAGACTTAGGTGTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+6300390,150M,0;chr21,-7015657,150M,0;chr21,-6688587,150M,0;chr21,-5520434,150M,0;\n",
+         "hap1_7015398_7015806_1:0:0_0:0:0_7dd6\t163\tchr21\t7397176\t0\t150M\t=\t7397435\t409\tCCACTTTAGATCTCCAATTTAGAAGCCTTTGTGTGTGTGTGTGTGTGTGTGATGTGTTTGTGTGTGCATGCCTGCACGCCTATGTGACAACATTGAAGAGTAGAAAGCCCAGGTAGAAAGTAGAGCACAGGGTTTTCCAGGACTCATGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:28G121\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+5520175,150M,1;chr21,-6300649,150M,1;chr21,+6688328,150M,1;chr21,+7015398,150M,1;\n"
+        ]
+       }
+      ]
+     },
+     "name-keyed, insert estimated": {
+      "reused_pairs_differing": 13,
+      "remapped_pairs_differing": 3,
+      "merged_equals_full": false,
+      "examples_reused": [
+       {
+        "name": "hap1_7594480_7594839_0:0:0_1:0:0_4901",
+        "full": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5850222\t0\t150M\t=\t5850432\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+5729638,150M,1;chr21,+8127708,150M,1;chr21,-7594690,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5850432\t0\t150M\t=\t5850222\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5729848,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310969,6S144M,0;\n"
+        ],
+        "other": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5850222\t0\t150M\t=\t5850432\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+5729638,150M,1;chr21,+8127708,150M,1;chr21,-7594690,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5850432\t0\t150M\t=\t5850222\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5729848,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310971,8S142M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_8444218_8444610_2:0:0_1:0:0_7701",
+        "full": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8400226\t0\t150M\t=\t8399983\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8444461,150M,1;chr21,-8217191,150M,1;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8399983\t0\t150M\t=\t8400226\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8444218,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ],
+        "other": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8400226\t0\t150M\t=\t8399983\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8444461,150M,1;chr21,-8217191,150M,2;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8399983\t0\t150M\t=\t8400226\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8444218,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ]
+       }
+      ],
+      "examples_remapped": [
+       {
+        "name": "hap1_43391213_43391642_0:0:0_1:0:0_4418",
+        "full": [
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t99\tchr21\t43392715\t34\t150M\t=\t43392995\t430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGATGGTGTGTAGACAGCACGGCCCAGGCCGGTGTCGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:34\tAS:i:150\tXS:i:135\tXA:Z:chr21,+43393275,150M,3;\n",
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t147\tchr21\t43392995\t34\t150M\t=\t43392715\t-430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTCTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACCGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:125G24\tMC:Z:150M\tMQ:i:34\tAS:i:145\tXS:i:140\n"
+        ],
+        "other": [
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t99\tchr21\t43392715\t32\t150M\t=\t43392995\t430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGATGGTGTGTAGACAGCACGGCCCAGGCCGGTGTCGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:28\tAS:i:150\tXS:i:135\tXA:Z:chr21,+43393275,150M,3;\n",
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t147\tchr21\t43392995\t28\t150M\t=\t43392715\t-430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTCTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACCGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:125G24\tMC:Z:150M\tMQ:i:32\tAS:i:145\tXS:i:140\n"
+        ]
+       },
+       {
+        "name": "hap1_8416913_8417222_0:0:0_0:0:0_4711",
+        "full": [
+         "hap1_8416913_8417222_0:0:0_0:0:0_4711\t99\tchr21\t8416913\t45\t150M\t=\t8417073\t310\tCTCTCTCTCCTGTCTGTCTGTTTCTCTCTCTGCCTCTCTCTCTCTCTGTCTGTCTCTTTCTCTGTCTGTCTGTCTCTCTCTTTCTTTTTCTCTGTCTCTCTGTCTCTCTCTGTGTCTGTCTCTCTTTCTGTGCCTATCTTCTGTCTTACT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:40\tAS:i:150\tXS:i:142\tXA:Z:chr21,+8234511,7M1I142M,1;\n",
+         "hap1_8416913_8417222_0:0:0_0:0:0_4711\t147\tchr21\t8417073\t40\t150M\t=\t8416913\t-310\tGGCTGTCTGCCTGTCTCTCTCTCTCTGCCTGTCTCCGTCCCTCCCTCCCTGTCTGTCTGTTTCTCTCTCTGTCTCTGTCTCTCTGTCCATCTCTGTCTGTCTCTTTCTCTTTCTCTCTCTCTGTCTCTGTCTCTCTCTCTCTCTGCCTGT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:45\tAS:i:150\tXS:i:150\tXA:Z:chr21,-8461628,150M,0;chr21,-8234670,150M,0;\n"
+        ],
+        "other": [
+         "hap1_8416913_8417222_0:0:0_0:0:0_4711\t99\tchr21\t8416913\t51\t150M\t=\t8417073\t310\tCTCTCTCTCCTGTCTGTCTGTTTCTCTCTCTGCCTCTCTCTCTCTCTGTCTGTCTCTTTCTCTGTCTGTCTGTCTCTCTCTTTCTTTTTCTCTGTCTCTCTGTCTCTCTCTGTGTCTGTCTCTCTTTCTGTGCCTATCTTCTGTCTTACT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:40\tAS:i:150\tXS:i:142\tXA:Z:chr21,+8234511,7M1I142M,1;\n",
+         "hap1_8416913_8417222_0:0:0_0:0:0_4711\t147\tchr21\t8417073\t40\t150M\t=\t8416913\t-310\tGGCTGTCTGCCTGTCTCTCTCTCTCTGCCTGTCTCCGTCCCTCCCTCCCTGTCTGTCTGTTTCTCTCTCTGTCTCTGTCTCTCTGTCCATCTCTGTCTGTCTCTTTCTCTTTCTCTCTCTCTGTCTCTGTCTCTCTCTCTCTCTGCCTGT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:51\tAS:i:150\tXS:i:150\tXA:Z:chr21,-8461628,150M,0;chr21,-8234670,150M,0;\n"
+        ]
+       }
+      ]
+     },
+     "name-keyed, insert fixed (-I)": {
+      "reused_pairs_differing": 11,
+      "remapped_pairs_differing": 0,
+      "merged_equals_full": false,
+      "examples_reused": [
+       {
+        "name": "hap1_7594480_7594839_0:0:0_1:0:0_4901",
+        "full": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5850222\t0\t150M\t=\t5850432\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+5729638,150M,1;chr21,+8127708,150M,1;chr21,-7594690,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5850432\t0\t150M\t=\t5850222\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5729848,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310969,6S144M,0;\n"
+        ],
+        "other": [
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t99\tchr21\t5850222\t0\t150M\t=\t5850432\t360\tGAAGCGTCACTCTCCAGAGTCTCCAAGATCCAGAGAATTTCCATGAGGTAGAGTAGTTTATGGACAATTAGCAAAGTTGGTCCTGACTGCTGTCTCAGCCTCTTAATAGATGTGCAGCTATAGACAATTTACTGGACTTAGAACAGTTAT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:66T83\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,+5729638,150M,1;chr21,+8127708,150M,1;chr21,-7594690,150M,1;\n",
+         "hap1_7594480_7594839_0:0:0_1:0:0_4901\t147\tchr21\t5850432\t0\t150M\t=\t5850222\t-360\tTTCCTCTCTGATCTGGGCCCTCTGCAATGTACACTTGAGGCTGCTTCCATGGAGGGAAAGATTTTCTTTTCCCAAATCTTGGATCTGGCTGGCCTTATTTGCTCTGCCTCATTCATACTTTTTGTTCTAATAAAATAATTAAGATGTTTA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5729848,150M,0;chr21,-8127918,150M,0;chr21,+7594480,150M,0;chr21,-8310971,8S142M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_8444218_8444610_2:0:0_1:0:0_7701",
+        "full": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8400226\t0\t150M\t=\t8399983\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8444461,150M,1;chr21,-8217191,150M,1;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8399983\t0\t150M\t=\t8400226\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8444218,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ],
+        "other": [
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t83\tchr21\t8400226\t0\t150M\t=\t8399983\t-393\tGGCGGGCGCCGGCGCGCCCCCCCCCCCACCCCACGTCTCGTCGCGCGCGCGTCCGCTGGGGGCGGGGAGCGGTCGGGCGGCGGCGGTCGGCGGGCGGCGGGGCGGGGCGGTTCGTCCCCCCGCCCTACCCCCCCGCCCCCGTCCGCCCCC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:135G14\tMC:Z:150M\tMQ:i:0\tAS:i:145\tXS:i:145\tXA:Z:chr21,-8444461,150M,1;chr21,-8217191,150M,2;\n",
+         "hap1_8444218_8444610_2:0:0_1:0:0_7701\t163\tchr21\t8399983\t0\t150M\t=\t8400226\t393\tCTCCCCGTCCTCCCCCCTCCCCGGGGGAGCGCCGCGTGGGGGCGGCGGCGGGGGGAGAATGGTCGGGGCGGCAGGGGCCGGCGGCGGCCCGCCGCGGGGGCCCGGCGGCGGGGGCACGGTCCCCCGCGAGGGGGGCCCGGGCACCCGGGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:59G39C50\tMC:Z:150M\tMQ:i:0\tAS:i:140\tXS:i:140\tXA:Z:chr21,+8444218,150M,2;chr21,+8216949,87M1I62M,3;\n"
+        ]
+       }
+      ],
+      "examples_remapped": []
+     }
+    }
+   },
+   "with bwa's reference model": {
+    "pairs_reused": 59962,
+    "pairs_remapped": 40038,
+    "arms": {
+     "stock, insert estimated": {
+      "reused_pairs_differing": 1,
+      "remapped_pairs_differing": 2552,
+      "merged_equals_full": false,
+      "examples_reused": [
+       {
+        "name": "hap1_42586497_42586883_2:0:0_0:0:0_11bf2",
+        "full": [
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t99\tchr21\t42587940\t25\t150M\t=\t42588177\t387\tCCGAGCGTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCATGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:6C75G67\tMC:Z:150M\tMQ:i:25\tAS:i:140\tXS:i:135\n",
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t147\tchr21\t42588177\t25\t150M\t=\t42587940\t-387\tCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTATATCCACGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:25\tAS:i:150\tXS:i:145\tXA:Z:chr21,-42587973,150M,1;chr21,-42587922,150M,2;chr21,-42588534,150M,3;\n"
+        ],
+        "other": [
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t99\tchr21\t42587940\t25\t150M\t=\t42588177\t387\tCCGAGCGTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCATGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:6C75G67\tMC:Z:150M\tMQ:i:25\tAS:i:140\tXS:i:135\n",
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t147\tchr21\t42588177\t25\t150M\t=\t42587940\t-387\tCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTATATCCACGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:25\tAS:i:150\tXS:i:145\tXA:Z:chr21,-42587973,150M,1;chr21,-42587922,150M,2;chr21,-42588687,141M9S,1;\n"
+        ]
+       }
+      ],
+      "examples_remapped": [
+       {
+        "name": "hap1_5782803_5783242_0:0:0_0:0:0_ff10",
+        "full": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t8181163\t0\t150M\t=\t8180873\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5903677,150M,0;chr21,-5783093,150M,0;chr21,-8364208,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t8180873\t0\t150M\t=\t8181163\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5903387,150M,0;chr21,+8363918,150M,0;chr21,+5782803,150M,0;\n"
+        ],
+        "other": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t8364208\t0\t150M\t=\t8363918\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-8181163,150M,0;chr21,-5903677,150M,0;chr21,-5783093,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t8363918\t0\t150M\t=\t8364208\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5782803,150M,0;chr21,+5903387,150M,0;chr21,+8180873,150M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_12116288_12116701_0:0:0_0:0:0_ab0b",
+        "full": [
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t99\tchr21\t12116283\t48\t150M\t=\t12116547\t414\tGACGTTTCGGACGGTTTGAGGACCATGGTGATAAAGGGAATATCTTCCCCTACAAGCTAGAAAGAAGCATTCTGTGAAACTTGTTTGTGATGTGTGTACTCAACTAACAGAGTTGAACCTTTCTTTTCACAGAGCAGCTTTGAAACACTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,+12071242,150M,1;chr21,+11936490,150M,5;\n",
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t147\tchr21\t12116547\t48\t150M\t=\t12116283\t-414\tGTGCATTCAAGTCACACAGTTGAATATTCCCTTTCACAGAGTAGGTTTGAAACACTCTTTTTGTAGTATCTGGAAGTGGACATTTGGAGCGCCTTGACACCTACGGTGAAAAGGGAAATATCTTCCCATAAAAACTAGAGAGAAGCAATC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,-11936754,150M,1;chr21,-11365934,150M,3;chr21,-12190238,8S8M1D134M,2;chr21,-12090588,150M,4;chr21,-12071514,8S137M5S,2;\n"
+        ],
+        "other": [
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t99\tchr21\t12116283\t48\t150M\t=\t12116547\t414\tGACGTTTCGGACGGTTTGAGGACCATGGTGATAAAGGGAATATCTTCCCCTACAAGCTAGAAAGAAGCATTCTGTGAAACTTGTTTGTGATGTGTGTACTCAACTAACAGAGTTGAACCTTTCTTTTCACAGAGCAGCTTTGAAACACTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,+12071242,150M,1;chr21,+11936490,150M,5;\n",
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t147\tchr21\t12116547\t48\t150M\t=\t12116283\t-414\tGTGCATTCAAGTCACACAGTTGAATATTCCCTTTCACAGAGTAGGTTTGAAACACTCTTTTTGTAGTATCTGGAAGTGGACATTTGGAGCGCCTTGACACCTACGGTGAAAAGGGAAATATCTTCCCATAAAAACTAGAGAGAAGCAATC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,-11936754,150M,1;chr21,-11365934,150M,3;chr21,-12090588,150M,4;chr21,-12190238,8S8M1D134M,2;chr21,-12071514,8S137M5S,2;\n"
+        ]
+       }
+      ]
+     },
+     "stock, insert fixed (-I)": {
+      "reused_pairs_differing": 0,
+      "remapped_pairs_differing": 2537,
+      "merged_equals_full": false,
+      "examples_reused": [],
+      "examples_remapped": [
+       {
+        "name": "hap1_5782803_5783242_0:0:0_0:0:0_ff10",
+        "full": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t8181163\t0\t150M\t=\t8180873\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-5903677,150M,0;chr21,-5783093,150M,0;chr21,-8364208,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t8180873\t0\t150M\t=\t8181163\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5903387,150M,0;chr21,+8363918,150M,0;chr21,+5782803,150M,0;\n"
+        ],
+        "other": [
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t83\tchr21\t8364208\t0\t150M\t=\t8363918\t-440\tCGTTTTCCAGGGCTCCCTCATTTGCCCTCCTGTTTCATAGTATTTCTTTTTTCTGTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTCTTTCTTTCTTTCTTCTTTCTTTTTCTTTCTTTCTTCTTTCTTTCTTTCCTTCTTTTTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,-8181163,150M,0;chr21,-5903677,150M,0;chr21,-5783093,150M,0;\n",
+         "hap1_5782803_5783242_0:0:0_0:0:0_ff10\t163\tchr21\t8363918\t0\t150M\t=\t8364208\t440\tATTGAACTGTGTGACCCCTAAATTTGAAAGGCTTAAAGAAGTGAGTTGACCTTGCTGTCTATCAATTACCACTGTACTCTCAGAACTTTGGAAATTGCTCTGTGTCCTCCGAAGGTCTTTCAGAGCAGAAAGTGGCCTAGGGGTGTGCGG\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:0\tAS:i:150\tXS:i:150\tXA:Z:chr21,+5782803,150M,0;chr21,+5903387,150M,0;chr21,+8180873,150M,0;\n"
+        ]
+       },
+       {
+        "name": "hap1_12116288_12116701_0:0:0_0:0:0_ab0b",
+        "full": [
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t99\tchr21\t12116283\t48\t150M\t=\t12116547\t414\tGACGTTTCGGACGGTTTGAGGACCATGGTGATAAAGGGAATATCTTCCCCTACAAGCTAGAAAGAAGCATTCTGTGAAACTTGTTTGTGATGTGTGTACTCAACTAACAGAGTTGAACCTTTCTTTTCACAGAGCAGCTTTGAAACACTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,+12071242,150M,1;chr21,+11936490,150M,5;\n",
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t147\tchr21\t12116547\t48\t150M\t=\t12116283\t-414\tGTGCATTCAAGTCACACAGTTGAATATTCCCTTTCACAGAGTAGGTTTGAAACACTCTTTTTGTAGTATCTGGAAGTGGACATTTGGAGCGCCTTGACACCTACGGTGAAAAGGGAAATATCTTCCCATAAAAACTAGAGAGAAGCAATC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,-11936754,150M,1;chr21,-11365934,150M,3;chr21,-12190238,8S8M1D134M,2;chr21,-12090588,150M,4;chr21,-12071514,8S137M5S,2;\n"
+        ],
+        "other": [
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t99\tchr21\t12116283\t48\t150M\t=\t12116547\t414\tGACGTTTCGGACGGTTTGAGGACCATGGTGATAAAGGGAATATCTTCCCCTACAAGCTAGAAAGAAGCATTCTGTGAAACTTGTTTGTGATGTGTGTACTCAACTAACAGAGTTGAACCTTTCTTTTCACAGAGCAGCTTTGAAACACTC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,+12071242,150M,1;chr21,+11936490,150M,5;\n",
+         "hap1_12116288_12116701_0:0:0_0:0:0_ab0b\t147\tchr21\t12116547\t48\t150M\t=\t12116283\t-414\tGTGCATTCAAGTCACACAGTTGAATATTCCCTTTCACAGAGTAGGTTTGAAACACTCTTTTTGTAGTATCTGGAAGTGGACATTTGGAGCGCCTTGACACCTACGGTGAAAAGGGAAATATCTTCCCATAAAAACTAGAGAGAAGCAATC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:48\tAS:i:150\tXS:i:145\tXA:Z:chr21,-11936754,150M,1;chr21,-11365934,150M,3;chr21,-12090588,150M,4;chr21,-12190238,8S8M1D134M,2;chr21,-12071514,8S137M5S,2;\n"
+        ]
+       }
+      ]
+     },
+     "name-keyed, insert estimated": {
+      "reused_pairs_differing": 1,
+      "remapped_pairs_differing": 18,
+      "merged_equals_full": false,
+      "examples_reused": [
+       {
+        "name": "hap1_42586497_42586883_2:0:0_0:0:0_11bf2",
+        "full": [
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t99\tchr21\t42587940\t25\t150M\t=\t42588177\t387\tCCGAGCGTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCATGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:6C75G67\tMC:Z:150M\tMQ:i:25\tAS:i:140\tXS:i:135\n",
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t147\tchr21\t42588177\t25\t150M\t=\t42587940\t-387\tCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTATATCCACGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:25\tAS:i:150\tXS:i:145\tXA:Z:chr21,-42587973,150M,1;chr21,-42587922,150M,2;chr21,-42588534,150M,3;\n"
+        ],
+        "other": [
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t99\tchr21\t42587940\t25\t150M\t=\t42588177\t387\tCCGAGCGTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCATGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCT\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:2\tMD:Z:6C75G67\tMC:Z:150M\tMQ:i:25\tAS:i:140\tXS:i:135\n",
+         "hap1_42586497_42586883_2:0:0_0:0:0_11bf2\t147\tchr21\t42588177\t25\t150M\t=\t42587940\t-387\tCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTGCCGCCCCGTTTACATCCACGCAGGCGTTTCCCCTTACCTGCACCGAGCCTCCCGCCCCGTTTATATCCACGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:25\tAS:i:150\tXS:i:145\tXA:Z:chr21,-42587973,150M,1;chr21,-42587922,150M,2;chr21,-42588687,141M9S,1;\n"
+        ]
+       }
+      ],
+      "examples_remapped": [
+       {
+        "name": "hap1_43391213_43391642_0:0:0_1:0:0_4418",
+        "full": [
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t99\tchr21\t43392715\t34\t150M\t=\t43392995\t430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGATGGTGTGTAGACAGCACGGCCCAGGCCGGTGTCGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:34\tAS:i:150\tXS:i:135\tXA:Z:chr21,+43393275,150M,3;\n",
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t147\tchr21\t43392995\t34\t150M\t=\t43392715\t-430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTCTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACCGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:125G24\tMC:Z:150M\tMQ:i:34\tAS:i:145\tXS:i:140\n"
+        ],
+        "other": [
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t99\tchr21\t43392715\t32\t150M\t=\t43392995\t430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGATGGTGTGTAGACAGCACGGCCCAGGCCGGTGTCGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:28\tAS:i:150\tXS:i:135\tXA:Z:chr21,+43393275,150M,3;\n",
+         "hap1_43391213_43391642_0:0:0_1:0:0_4418\t147\tchr21\t43392995\t28\t150M\t=\t43392715\t-430\tGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTCTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACGGTGTGTAGACAGCACGGCCCAGGCAGGTGACCGTGTGTAGACAGCACGGCCCAGGC\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:125G24\tMC:Z:150M\tMQ:i:32\tAS:i:145\tXS:i:140\n"
+        ]
+       },
+       {
+        "name": "hap1_12601574_12602035_0:0:0_1:0:0_2553",
+        "full": [
+         "hap1_12601574_12602035_0:0:0_1:0:0_2553\t99\tchr21\t12601569\t19\t150M\t=\t12601881\t462\tCTCAGAAACTTGTTGGTGATATGTGTCCTCAACTAACAGAGTTGAACTTTGCCATTGATAGAGAGCAGTTTTGAAACACTCTTTTTGTGGAATCTGCAAGTGGATATTTGGATAGCTTGGAGGATTTCGTTGGAAGCGGGAATTCAAATA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:19\tAS:i:150\tXS:i:150\n",
+         "hap1_12601574_12602035_0:0:0_1:0:0_2553\t147\tchr21\t12601881\t19\t150M\t=\t12601569\t-462\tCTTCCCATAAAAACGAGACAGAAGGATTCTGAGAAACAAGTTGGTGATGTGTGTACTCAGCTAACAGAGTGGAACCTCTCTTTTGATGCAGCAGTTTGGAAACACTCTTTTTCTAGAAACTGTAAGTGGATATTTGGATAGCTCTAATGA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:42T107\tMC:Z:150M\tMQ:i:19\tAS:i:145\tXS:i:140\n"
+        ],
+        "other": [
+         "hap1_12601574_12602035_0:0:0_1:0:0_2553\t99\tchr21\t12601569\t13\t150M\t=\t12601881\t462\tCTCAGAAACTTGTTGGTGATATGTGTCCTCAACTAACAGAGTTGAACTTTGCCATTGATAGAGAGCAGTTTTGAAACACTCTTTTTGTGGAATCTGCAAGTGGATATTTGGATAGCTTGGAGGATTTCGTTGGAAGCGGGAATTCAAATA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:0\tMD:Z:150\tMC:Z:150M\tMQ:i:13\tAS:i:150\tXS:i:150\n",
+         "hap1_12601574_12602035_0:0:0_1:0:0_2553\t147\tchr21\t12601881\t13\t150M\t=\t12601569\t-462\tCTTCCCATAAAAACGAGACAGAAGGATTCTGAGAAACAAGTTGGTGATGTGTGTACTCAGCTAACAGAGTGGAACCTCTCTTTTGATGCAGCAGTTTGGAAACACTCTTTTTCTAGAAACTGTAAGTGGATATTTGGATAGCTCTAATGA\t<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\tNM:i:1\tMD:Z:42T107\tMC:Z:150M\tMQ:i:13\tAS:i:145\tXS:i:140\n"
+        ]
+       }
+      ]
+     },
+     "name-keyed, insert fixed (-I)": {
+      "reused_pairs_differing": 0,
+      "remapped_pairs_differing": 0,
+      "merged_equals_full": true,
+      "examples_reused": [],
+      "examples_remapped": []
+     }
+    }
+   }
+  }
+ },
+ "seconds": 318.26362569900084,
+ "bwa_effective_equals_pac": {
+  "R": {
+   "bases": 46709983,
+   "equal": true,
+   "differing_bases": 0,
+   "ambiguous_bases": 6621364
+  },
+  "R2c": {
+   "bases": 46709983,
+   "equal": true,
+   "differing_bases": 0,
+   "ambiguous_bases": 7391972
+  }
+ }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gl1-seq Studio</title>
+<meta name="description" content="Compute, version and prove gl1-seq sequence identifiers in the browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/app.css">
+</head>
+<body>
+<!-- Development entry: serve the repository root (python3 -m http.server) and open /ui/.
+     ui/build.py links everything into one file, ui/dist/gl1seq-studio.html, that opens from disk. -->
+<div id="gl1seq-studio"><p style="padding:24px">Loading gl1-seq Studio…</p></div>
+<script type="module">
+  import { mount } from "./src/app.mjs";
+  mount(document.getElementById("gl1seq-studio"));
+</script>
+</body>
+</html>

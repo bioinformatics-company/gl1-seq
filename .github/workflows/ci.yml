@@ -1,0 +1,103 @@
+# The test suite on every push and pull request: the Python package with the contracts in revm, the
+# Go, C++ and JavaScript ports, Studio in a headless browser, the Solidity builds against their
+# sources, the committed pages against their build, and the engine.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Python 3.13, contracts, ports, browser)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: ports/go/go.mod
+          cache: false
+
+      - name: solc 0.8.28, the official build, checked against its published SHA-256
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/solc" "https://binaries.soliditylang.org/linux-amd64/solc-linux-amd64-v0.8.28+commit.7893614a"
+          echo "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25  $RUNNER_TEMP/solc" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/solc"
+          echo "GSQ_SOLC=$RUNNER_TEMP/solc" >> "$GITHUB_ENV"
+
+      - name: Install the package with its chain and EVM extras
+        run: python -m pip install -e ".[chain,evm]"
+
+      - name: The Solidity build records are what solc makes of the sources
+        run: |
+          python -I genome/contracts/compile.py --check
+          python -I pilot/contracts/compile.py --check
+
+      - name: The committed pages are the build of their sources
+        run: |
+          python -I ui/build.py
+          python -I genome/ui/build.py
+          git diff --exit-code -- ui/dist genome/ui/dist
+
+      - name: The engine, for the tests that run it
+        working-directory: engine
+        run: cargo build --release --locked
+
+      - name: Test suite
+        run: python -m unittest discover -s tests
+
+      - name: Studio in a headless browser
+        run: python ui/check.py
+
+  minimum:
+    name: Tests (Python 3.10, no optional packages)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: ports/go/go.mod
+          cache: false
+
+      - name: Install the package
+        run: python -m pip install -e .
+
+      - name: Test suite (the contract tests are skipped without the EVM extras)
+        run: python -m unittest discover -s tests
+
+  engine:
+    name: Engine (Rust)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Tests
+        working-directory: engine
+        run: cargo test --release --locked

@@ -1,0 +1,266 @@
+{
+ "inputs": {
+  "chr21": "/work/data/nfcore/td/data/delete_me/glimpse/hs38DH.chr21.fa.gz",
+  "gtf": "/work/data/case/chr21_gencode.gtf",
+  "gnomad": "/work/data/nfcore/td/data/genomics/homo_sapiens/genome/chr21/germlineresources/gnomAD.r2.1.1.vcf.gz",
+  "uniprot": "/work/data/nfcore/td/data/proteomics/database/UP000005640_9606.fasta"
+ },
+ "reference": {
+  "name": "chr21",
+  "id": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+  "n": 46709983,
+  "import_s": 6.942329255000004,
+  "commit": "0xae6bba0b056d95fcf56c2be20075272fc4a14e32fffd2409910cd3ec31691c94",
+  "refget": "SQ.GXCqkr6wwzuwvHIzIV9oSL8FQWHf01gu"
+ },
+ "annotation": {
+  "protein_coding_transcripts": 83,
+  "complete_cds": 83,
+  "cds_segments": 855,
+  "uniprot_sequences": 20541
+ },
+ "baseline_proteins": {
+  "transcripts": 83,
+  "seconds": 0.9010686700003134,
+  "start_with_M": 83,
+  "no_internal_stop": 83,
+  "exact_uniprot_match": 40,
+  "cds_lengths_multiple_of_3": 83
+ },
+ "curation": {
+  "gnomad_sites_used": 2913424,
+  "gnomad_ref_mismatches": 0,
+  "curator_a_edits": 20,
+  "curator_a_simulated_disagreements": 3,
+  "curator_b_edits": 2935,
+  "curator_b_indels": 1262,
+  "branches": {
+   "a": {
+    "edits": 20,
+    "commit": "0x416663d8c6ca676f7841335ce03de889deda83f65e1606f326d4ec6c6ed13152",
+    "edit_s": 0.07594016300026851,
+    "certificate_object_bytes": 108201,
+    "certificate_binary_bytes": 108730,
+    "certificate_compact_bytes": 56881,
+    "certificate_objects": 87,
+    "certificate_pieces": 41,
+    "symbols_compared": 207986,
+    "walk_steps": 861,
+    "verify_s": 0.013589770000180579,
+    "delta_id": "0x5dd17dc9ab06c42bf0a6276357e5499246478dbc3c74b58a9040ce80c9d96105",
+    "delta_record_bytes": 180,
+    "delta_records": 20,
+    "sequence": "0x9d3a1452e051131b0be49538521119246e6ecb7bcd16bc41e94a32515bdb5fa9",
+    "store_assisted_verify_s": 0.016772484999819426,
+    "store_assisted_ids_match": true
+   },
+   "b": {
+    "edits": 2935,
+    "commit": "0xd1dd896f7a39e44df7b6f57388dea515fd487889c54a96d6eae42b35d4a6b99e",
+    "edit_s": 3.0471010089995616,
+    "certificate_object_bytes": 4761203,
+    "certificate_binary_bytes": 4807807,
+    "certificate_compact_bytes": 2554849,
+    "certificate_objects": 3718,
+    "certificate_pieces": 5871,
+    "symbols_compared": 16290057,
+    "walk_steps": 27806,
+    "verify_s": 0.5775879720004014,
+    "delta_id": "0x8e5068c9bfe77a5ee9e77c9084cef71c0be8f8df4e8addca1b6a97a1dfc71b59",
+    "delta_record_bytes": 29121,
+    "delta_records": 2935,
+    "sequence": "0x41f096b86661f2b7228b5683d0ad1518061a23ae248c6c0a1c2aeab5835da9d1",
+    "store_assisted_verify_s": 0.743931249000525,
+    "store_assisted_ids_match": true
+   }
+  }
+ },
+ "merge": {
+  "conflicts_reported": 3,
+  "first_commit": null,
+  "conflict_entries": [
+   {
+    "start": 13106417,
+    "end": 13106418,
+    "base": "A",
+    "ours": "C",
+    "theirs": "G",
+    "positions": [
+     13106417
+    ],
+    "name": "chr21"
+   },
+   {
+    "start": 20416302,
+    "end": 20416303,
+    "base": "T",
+    "ours": "A",
+    "theirs": "C",
+    "positions": [
+     20416302
+    ],
+    "name": "chr21"
+   },
+   {
+    "start": 31759859,
+    "end": 31759860,
+    "base": "T",
+    "ours": "A",
+    "theirs": "C",
+    "positions": [
+     31759859
+    ],
+    "name": "chr21"
+   }
+  ],
+  "detect_s": 1.9920091840003806,
+  "merge_s": 4.2407230199996775,
+  "commit": "0x81cbcdb76982f0fd9f8008fbcd7bba27675f686c0859bc03c623faf6255ead90",
+  "sequence": "0xef9d07b9c77f478bbf5e109e96e3caf85ba1cea4c3cc7e395a577ce3eddcf423",
+  "n": 46710374
+ },
+ "history_certificate": {
+  "edits": 2949,
+  "object_bytes": 4792701,
+  "binary_bytes": 4837379,
+  "compact_bytes": 2567108,
+  "certify_s": 3.6886688479999066,
+  "objects": 3742,
+  "sequence_bytes_2bit": 11677495
+ },
+ "history_bundle": {
+  "commits": 3,
+  "changes": 2,
+  "json_bytes": 9931851,
+  "certificate_object_bytes": 4855619,
+  "make_s": 3.71012869399965,
+  "verify_s": 0.5692564199998742,
+  "head_sequence": "0xef9d07b9c77f478bbf5e109e96e3caf85ba1cea4c3cc7e395a577ce3eddcf423"
+ },
+ "liftover": {
+  "cds_segments": 855,
+  "strict_exact": 832,
+  "edited_inside": 23,
+  "unmapped_loose": 0,
+  "coordinates_moved": 780,
+  "seconds": 3.342001077000532
+ },
+ "curated_proteins": {
+  "identical": 66,
+  "substitutions": 17,
+  "length_changed": 0,
+  "unmappable": 0,
+  "genes_with_substitutions": [
+   "ADAMTS1",
+   "ADAMTS5",
+   "LIPI",
+   "LTN1",
+   "MRPL39",
+   "RBM11",
+   "SAMSN1",
+   "TMPRSS15",
+   "TPTE"
+  ],
+  "seconds": 4.5027454379996925,
+  "examples": [
+   {
+    "transcript": "ENST00000622113.4",
+    "gene": "TPTE",
+    "changes": [
+     "K368E"
+    ],
+    "uniprot_before": false,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000344577.6",
+    "gene": "LIPI",
+    "changes": [
+     "D465E"
+    ],
+    "uniprot_before": false,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000400577.4",
+    "gene": "RBM11",
+    "changes": [
+     "L116V"
+    ],
+    "uniprot_before": true,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000285670.7",
+    "gene": "SAMSN1",
+    "changes": [
+     "N20D"
+    ],
+    "uniprot_before": false,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000284885.8",
+    "gene": "TMPRSS15",
+    "changes": [
+     "P732S"
+    ],
+    "uniprot_before": true,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000352957.9",
+    "gene": "MRPL39",
+    "changes": [
+     "S31P"
+    ],
+    "uniprot_before": true,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000284984.8",
+    "gene": "ADAMTS1",
+    "changes": [
+     "A227P"
+    ],
+    "uniprot_before": true,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000284987.6",
+    "gene": "ADAMTS5",
+    "changes": [
+     "L692P"
+    ],
+    "uniprot_before": true,
+    "uniprot_after": false
+   },
+   {
+    "transcript": "ENST00000361371.10",
+    "gene": "LTN1",
+    "changes": [
+     "L403S"
+    ],
+    "uniprot_before": true,
+    "uniprot_after": false
+   }
+  ],
+  "exact_uniprot_match_after": 32
+ },
+ "third_party_verification": {
+  "transcripts": 166,
+  "seconds": 0.49598291400070593,
+  "cds_certificate_bytes_median": 9935.0,
+  "cds_certificate_bytes_max": 35821,
+  "receipt_bytes_median": 339.0
+ },
+ "gene_range_proofs": [
+  {
+   "gene": "APP",
+   "span": 288970,
+   "object_bytes": 83236,
+   "binary_bytes": 83479
+  }
+ ],
+ "seconds": 52.65615376799997
+}

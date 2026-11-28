@@ -1,0 +1,1736 @@
+{
+ "what": "The whole-genome campaign on the owner's mini PC (Kodlix GD90: Intel i9-12900HK, 6 P + 8 E cores, 20 threads, 32 GB DDR4, Ubuntu 22.04; data on a 4 TB Samsung 870 QVO SATA SSD, references and sort scratch on the internal NVMe), transcribed from its console log as the owner pasted it. The primary records (bench/results/wg_smoke.json, wg_identity.json on that machine) are to be added; the pasted logs are kept beside this file in the review bundle.",
+ "reference": "GRCh38 no-alt analysis set; reads NA12878 (1000 Genomes 30x, 379,067,602 pairs); smoke runs on its first 2,000,000 pairs (about 0.2x) against the whole reference",
+ "certificates": {
+  "fixitfelix": {
+   "sequences": 10,
+   "bytes": 733376,
+   "build_s": 100.0,
+   "verify_s": 0.33,
+   "per_sequence": {
+    "chr11": {
+     "length": 135086622,
+     "bytes": 34289,
+     "build_s": 14.7,
+     "verify_s": 0.02
+    },
+    "chr11_KI270721v1_random": {
+     "length": 100316,
+     "bytes": 28949,
+     "build_s": 0.0,
+     "verify_s": 0.01
+    },
+    "chr13": {
+     "length": 114364328,
+     "bytes": 49288,
+     "build_s": 13.3,
+     "verify_s": 0.02
+    },
+    "chr16": {
+     "length": 90338345,
+     "bytes": 76282,
+     "build_s": 10.3,
+     "verify_s": 0.03
+    },
+    "chr21": {
+     "length": 46709983,
+     "bytes": 469214,
+     "build_s": 5.6,
+     "verify_s": 0.21
+    },
+    "chr22": {
+     "length": 50818468,
+     "bytes": 14811,
+     "build_s": 5.7,
+     "verify_s": 0.01
+    },
+    "chr22_KI270734v1_random": {
+     "length": 165050,
+     "bytes": 9594,
+     "build_s": 0.0,
+     "verify_s": 0.01
+    },
+    "chr8": {
+     "length": 145138636,
+     "bytes": 10148,
+     "build_s": 16.9,
+     "verify_s": 0.0
+    },
+    "chr9": {
+     "length": 138394717,
+     "bytes": 17414,
+     "build_s": 15.4,
+     "verify_s": 0.01
+    },
+    "chrX": {
+     "length": 156040895,
+     "bytes": 23387,
+     "build_s": 18.1,
+     "verify_s": 0.01
+    }
+   }
+  },
+  "fixitfelix+major-snv": {
+   "sequences": 23,
+   "bytes": 654873397,
+   "build_s": 993.1,
+   "verify_s": 234.62,
+   "per_sequence": {
+    "chr1": {
+     "length": 248956422,
+     "bytes": 52326349,
+     "build_s": 80.6,
+     "verify_s": 18.65
+    },
+    "chr10": {
+     "length": 133797422,
+     "bytes": 31042980,
+     "build_s": 45.0,
+     "verify_s": 10.94
+    },
+    "chr11": {
+     "length": 135086622,
+     "bytes": 32007385,
+     "build_s": 46.5,
+     "verify_s": 11.34
+    },
+    "chr12": {
+     "length": 133275309,
+     "bytes": 30725075,
+     "build_s": 44.8,
+     "verify_s": 10.5
+    },
+    "chr13": {
+     "length": 114364328,
+     "bytes": 23819708,
+     "build_s": 36.1,
+     "verify_s": 8.49
+    },
+    "chr14": {
+     "length": 107043718,
+     "bytes": 20550305,
+     "build_s": 31.3,
+     "verify_s": 7.3
+    },
+    "chr15": {
+     "length": 101991189,
+     "bytes": 19096679,
+     "build_s": 28.3,
+     "verify_s": 6.72
+    },
+    "chr16": {
+     "length": 90338345,
+     "bytes": 17903479,
+     "build_s": 27.1,
+     "verify_s": 6.4
+    },
+    "chr17": {
+     "length": 83257441,
+     "bytes": 17676539,
+     "build_s": 26.2,
+     "verify_s": 5.97
+    },
+    "chr18": {
+     "length": 80373285,
+     "bytes": 18245833,
+     "build_s": 27.2,
+     "verify_s": 6.66
+    },
+    "chr19": {
+     "length": 58617616,
+     "bytes": 12541273,
+     "build_s": 19.1,
+     "verify_s": 4.38
+    },
+    "chr2": {
+     "length": 242193529,
+     "bytes": 54727655,
+     "build_s": 82.6,
+     "verify_s": 19.47
+    },
+    "chr20": {
+     "length": 64444167,
+     "bytes": 14123788,
+     "build_s": 21.2,
+     "verify_s": 5.17
+    },
+    "chr21": {
+     "length": 46709983,
+     "bytes": 8583132,
+     "build_s": 13.8,
+     "verify_s": 3.09
+    },
+    "chr22": {
+     "length": 50818468,
+     "bytes": 8513478,
+     "build_s": 14.0,
+     "verify_s": 3.18
+    },
+    "chr3": {
+     "length": 198295559,
+     "bytes": 45359607,
+     "build_s": 70.6,
+     "verify_s": 16.65
+    },
+    "chr4": {
+     "length": 190214555,
+     "bytes": 44678326,
+     "build_s": 69.1,
+     "verify_s": 17.06
+    },
+    "chr5": {
+     "length": 181538259,
+     "bytes": 39886764,
+     "build_s": 60.3,
+     "verify_s": 13.98
+    },
+    "chr6": {
+     "length": 170805979,
+     "bytes": 39499377,
+     "build_s": 59.4,
+     "verify_s": 14.64
+    },
+    "chr7": {
+     "length": 159345973,
+     "bytes": 36096383,
+     "build_s": 54.5,
+     "verify_s": 13.07
+    },
+    "chr8": {
+     "length": 145138636,
+     "bytes": 32903865,
+     "build_s": 50.6,
+     "verify_s": 12.44
+    },
+    "chr9": {
+     "length": 138394717,
+     "bytes": 27409807,
+     "build_s": 42.6,
+     "verify_s": 9.71
+    },
+    "chrX": {
+     "length": 156040895,
+     "bytes": 27155610,
+     "build_s": 42.2,
+     "verify_s": 8.81
+    }
+   }
+  },
+  "major": {
+   "sequences": 23,
+   "bytes": 691539461,
+   "build_s": 1136.3,
+   "verify_s": 275.23,
+   "per_sequence": {
+    "chr1": {
+     "length": 248950852,
+     "bytes": 55566736,
+     "build_s": 89.4,
+     "verify_s": 22.42
+    },
+    "chr10": {
+     "length": 133794206,
+     "bytes": 32678318,
+     "build_s": 50.8,
+     "verify_s": 12.43
+    },
+    "chr11": {
+     "length": 135081648,
+     "bytes": 33747483,
+     "build_s": 51.8,
+     "verify_s": 13.14
+    },
+    "chr12": {
+     "length": 133271088,
+     "bytes": 32430521,
+     "build_s": 51.6,
+     "verify_s": 12.63
+    },
+    "chr13": {
+     "length": 114363006,
+     "bytes": 24966317,
+     "build_s": 41.0,
+     "verify_s": 10.0
+    },
+    "chr14": {
+     "length": 107041412,
+     "bytes": 21586847,
+     "build_s": 37.7,
+     "verify_s": 8.88
+    },
+    "chr15": {
+     "length": 101989488,
+     "bytes": 20128161,
+     "build_s": 35.2,
+     "verify_s": 7.9
+    },
+    "chr16": {
+     "length": 90335831,
+     "bytes": 19000063,
+     "build_s": 33.1,
+     "verify_s": 7.84
+    },
+    "chr17": {
+     "length": 83254881,
+     "bytes": 18892272,
+     "build_s": 31.2,
+     "verify_s": 7.19
+    },
+    "chr18": {
+     "length": 80370690,
+     "bytes": 19225090,
+     "build_s": 31.6,
+     "verify_s": 7.63
+    },
+    "chr19": {
+     "length": 58616233,
+     "bytes": 13365165,
+     "build_s": 22.3,
+     "verify_s": 5.32
+    },
+    "chr2": {
+     "length": 242187387,
+     "bytes": 57619775,
+     "build_s": 96.9,
+     "verify_s": 23.68
+    },
+    "chr20": {
+     "length": 64442955,
+     "bytes": 14902281,
+     "build_s": 25.3,
+     "verify_s": 5.73
+    },
+    "chr21": {
+     "length": 46709181,
+     "bytes": 9132097,
+     "build_s": 16.2,
+     "verify_s": 3.72
+    },
+    "chr22": {
+     "length": 50817180,
+     "bytes": 8987804,
+     "build_s": 15.9,
+     "verify_s": 3.69
+    },
+    "chr3": {
+     "length": 198291850,
+     "bytes": 47720199,
+     "build_s": 79.2,
+     "verify_s": 19.46
+    },
+    "chr4": {
+     "length": 190208405,
+     "bytes": 46833858,
+     "build_s": 78.8,
+     "verify_s": 19.51
+    },
+    "chr5": {
+     "length": 181536076,
+     "bytes": 42092223,
+     "build_s": 67.2,
+     "verify_s": 16.27
+    },
+    "chr6": {
+     "length": 170803249,
+     "bytes": 41516954,
+     "build_s": 67.4,
+     "verify_s": 16.57
+    },
+    "chr7": {
+     "length": 159341245,
+     "bytes": 38106856,
+     "build_s": 61.3,
+     "verify_s": 15.31
+    },
+    "chr8": {
+     "length": 145135022,
+     "bytes": 34590347,
+     "build_s": 57.4,
+     "verify_s": 14.28
+    },
+    "chr9": {
+     "length": 138391407,
+     "bytes": 28788565,
+     "build_s": 47.5,
+     "verify_s": 11.11
+    },
+    "chrX": {
+     "length": 156036792,
+     "bytes": 29661529,
+     "build_s": 47.5,
+     "verify_s": 10.52
+    }
+   }
+  },
+  "major-snv": {
+   "sequences": 23,
+   "bytes": 654934019,
+   "build_s": 1058.1,
+   "verify_s": 252.07,
+   "per_sequence": {
+    "chr1": {
+     "length": 248956422,
+     "bytes": 52326349,
+     "build_s": 86.9,
+     "verify_s": 21.18
+    },
+    "chr10": {
+     "length": 133797422,
+     "bytes": 31042980,
+     "build_s": 50.0,
+     "verify_s": 12.54
+    },
+    "chr11": {
+     "length": 135086622,
+     "bytes": 32010960,
+     "build_s": 49.7,
+     "verify_s": 12.22
+    },
+    "chr12": {
+     "length": 133275309,
+     "bytes": 30725075,
+     "build_s": 48.1,
+     "verify_s": 11.59
+    },
+    "chr13": {
+     "length": 114364328,
+     "bytes": 23821689,
+     "build_s": 38.4,
+     "verify_s": 9.14
+    },
+    "chr14": {
+     "length": 107043718,
+     "bytes": 20550305,
+     "build_s": 35.6,
+     "verify_s": 7.97
+    },
+    "chr15": {
+     "length": 101991189,
+     "bytes": 19096679,
+     "build_s": 32.5,
+     "verify_s": 7.5
+    },
+    "chr16": {
+     "length": 90338345,
+     "bytes": 17904635,
+     "build_s": 30.4,
+     "verify_s": 7.2
+    },
+    "chr17": {
+     "length": 83257441,
+     "bytes": 17676539,
+     "build_s": 28.4,
+     "verify_s": 6.46
+    },
+    "chr18": {
+     "length": 80373285,
+     "bytes": 18245833,
+     "build_s": 29.8,
+     "verify_s": 7.5
+    },
+    "chr19": {
+     "length": 58617616,
+     "bytes": 12541273,
+     "build_s": 20.2,
+     "verify_s": 4.73
+    },
+    "chr2": {
+     "length": 242193529,
+     "bytes": 54727655,
+     "build_s": 87.2,
+     "verify_s": 20.54
+    },
+    "chr20": {
+     "length": 64444167,
+     "bytes": 14123788,
+     "build_s": 21.6,
+     "verify_s": 5.4
+    },
+    "chr21": {
+     "length": 46709983,
+     "bytes": 8629019,
+     "build_s": 14.6,
+     "verify_s": 3.23
+    },
+    "chr22": {
+     "length": 50818468,
+     "bytes": 8519873,
+     "build_s": 14.4,
+     "verify_s": 3.28
+    },
+    "chr3": {
+     "length": 198295559,
+     "bytes": 45359607,
+     "build_s": 73.1,
+     "verify_s": 18.55
+    },
+    "chr4": {
+     "length": 190214555,
+     "bytes": 44678326,
+     "build_s": 75.0,
+     "verify_s": 17.76
+    },
+    "chr5": {
+     "length": 181538259,
+     "bytes": 39886764,
+     "build_s": 64.2,
+     "verify_s": 14.63
+    },
+    "chr6": {
+     "length": 170805979,
+     "bytes": 39499377,
+     "build_s": 61.8,
+     "verify_s": 15.14
+    },
+    "chr7": {
+     "length": 159345973,
+     "bytes": 36096383,
+     "build_s": 55.9,
+     "verify_s": 13.44
+    },
+    "chr8": {
+     "length": 145138636,
+     "bytes": 32903812,
+     "build_s": 52.5,
+     "verify_s": 12.82
+    },
+    "chr9": {
+     "length": 138394717,
+     "bytes": 27409622,
+     "build_s": 43.9,
+     "verify_s": 10.05
+    },
+    "chrX": {
+     "length": 156040895,
+     "bytes": 27157476,
+     "build_s": 43.9,
+     "verify_s": 9.2
+    }
+   }
+  },
+  "rearrange": {
+   "sequences": 1,
+   "bytes": 26994,
+   "build_s": 24.3,
+   "verify_s": 0.0,
+   "per_sequence": {
+    "chr1": {
+     "length": 248941422,
+     "bytes": 26994,
+     "build_s": 24.3,
+     "verify_s": 0.0
+    }
+   }
+  }
+ },
+ "smoke_3_3a5": {
+  "pairs": 2000000,
+  "finished": "2026-10-27 18:36:56",
+  "runs": [
+   {
+    "update": "fixitfelix",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": false,
+    "reuse_s": 318.71601195899893,
+    "full_s": 227.22543133699992,
+    "peak_tree_mb": 13179.3388671875,
+    "steps": [
+     {
+      "step": "faidx old.fa",
+      "s": 15.5,
+      "peak_rss_mb": 9,
+      "peak_tree_mb": 7
+     },
+     {
+      "step": "index old.fa",
+      "s": 58.1,
+      "peak_rss_mb": 11582,
+      "peak_tree_mb": 11584
+     },
+     {
+      "step": "faidx new.fa",
+      "s": 6.5,
+      "peak_rss_mb": 9,
+      "peak_tree_mb": 7
+     },
+     {
+      "step": "index new.fa",
+      "s": 56.9,
+      "peak_rss_mb": 11579,
+      "peak_tree_mb": 11581
+     },
+     {
+      "step": "original map",
+      "s": 105.8,
+      "peak_rss_mb": 11657,
+      "peak_tree_mb": 11660
+     },
+     {
+      "step": "original sort",
+      "s": 4.4,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1797
+     },
+     {
+      "step": "original index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "original call",
+      "s": 106.1,
+      "chromosomes": 195
+     },
+     {
+      "step": "full map+sort",
+      "s": 116.3,
+      "peak_rss_mb": 11643,
+      "peak_tree_mb": 13179
+     },
+     {
+      "step": "full index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 108.5,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 235.7,
+      "peak_rss_mb": 5374,
+      "peak_tree_mb": 5294
+     },
+     {
+      "step": "remap stationary",
+      "s": 51.9,
+      "peak_rss_mb": 11567,
+      "peak_tree_mb": 11571
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 9.5,
+      "peak_rss_mb": 612,
+      "peak_tree_mb": 1962
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 4.6,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1797
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.3,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 9.7,
+      "peak_rss_mb": 158,
+      "peak_tree_mb": 1017
+     },
+     {
+      "step": "region call stationary",
+      "s": 1.3,
+      "chromosomes": 40
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 3.7,
+      "peak_rss_mb": 205,
+      "peak_tree_mb": 173
+     }
+    ]
+   },
+   {
+    "update": "fixitfelix+major-snv",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 2589.285501917999,
+    "full_s": 224.08509069400088,
+    "peak_tree_mb": 19676.8759765625,
+    "steps": [
+     {
+      "step": "faidx new.fa",
+      "s": 7.5,
+      "peak_rss_mb": 10,
+      "peak_tree_mb": 7
+     },
+     {
+      "step": "index new.fa",
+      "s": 60.7,
+      "peak_rss_mb": 11581,
+      "peak_tree_mb": 11583
+     },
+     {
+      "step": "full map+sort",
+      "s": 111.4,
+      "peak_rss_mb": 11648,
+      "peak_tree_mb": 13175
+     },
+     {
+      "step": "full index",
+      "s": 2.5,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 110.3,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 1594.8,
+      "peak_rss_mb": 19687,
+      "peak_tree_mb": 19677
+     },
+     {
+      "step": "remap stationary",
+      "s": 109.8,
+      "peak_rss_mb": 11647,
+      "peak_tree_mb": 11649
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 264.3,
+      "peak_rss_mb": 1755,
+      "peak_tree_mb": 3541
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 5.5,
+      "peak_rss_mb": 1797,
+      "peak_tree_mb": 1785
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.1,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 274.7,
+      "peak_rss_mb": 1510,
+      "peak_tree_mb": 3378
+     },
+     {
+      "step": "region call stationary",
+      "s": 78.3,
+      "chromosomes": 136
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 259.7,
+      "peak_rss_mb": 1636,
+      "peak_tree_mb": 1606
+     }
+    ]
+   },
+   {
+    "update": "major-snv",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 2597.939755509,
+    "full_s": 214.48839150000003,
+    "peak_tree_mb": 19676.015625,
+    "steps": [
+     {
+      "step": "faidx new.fa",
+      "s": 6.8,
+      "peak_rss_mb": 9,
+      "peak_tree_mb": 7
+     },
+     {
+      "step": "index new.fa",
+      "s": 57.5,
+      "peak_rss_mb": 11583,
+      "peak_tree_mb": 11585
+     },
+     {
+      "step": "full map+sort",
+      "s": 106.4,
+      "peak_rss_mb": 11656,
+      "peak_tree_mb": 13193
+     },
+     {
+      "step": "full index",
+      "s": 2.3,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 105.8,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 1612.8,
+      "peak_rss_mb": 19681,
+      "peak_tree_mb": 19676
+     },
+     {
+      "step": "remap stationary",
+      "s": 110.6,
+      "peak_rss_mb": 11653,
+      "peak_tree_mb": 11655
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 266.4,
+      "peak_rss_mb": 1785,
+      "peak_tree_mb": 3392
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 5.7,
+      "peak_rss_mb": 1763,
+      "peak_tree_mb": 1746
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.0,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 270.2,
+      "peak_rss_mb": 1548,
+      "peak_tree_mb": 3190
+     },
+     {
+      "step": "region call stationary",
+      "s": 77.9,
+      "chromosomes": 137
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 252.3,
+      "peak_rss_mb": 1519,
+      "peak_tree_mb": 1468
+     }
+    ]
+   },
+   {
+    "update": "rearrange",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": false,
+    "reuse_s": 624.351797557998,
+    "full_s": 215.18215225899894,
+    "peak_tree_mb": 13288.5380859375,
+    "steps": [
+     {
+      "step": "faidx new.fa",
+      "s": 6.8,
+      "peak_rss_mb": 9,
+      "peak_tree_mb": 7
+     },
+     {
+      "step": "index new.fa",
+      "s": 68.9,
+      "peak_rss_mb": 11582,
+      "peak_tree_mb": 11585
+     },
+     {
+      "step": "full map+sort",
+      "s": 106.8,
+      "peak_rss_mb": 11652,
+      "peak_tree_mb": 13289
+     },
+     {
+      "step": "full index",
+      "s": 2.3,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 106.1,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 472.0,
+      "peak_rss_mb": 8028,
+      "peak_tree_mb": 7133
+     },
+     {
+      "step": "remap stationary",
+      "s": 112.4,
+      "peak_rss_mb": 11661,
+      "peak_tree_mb": 11665
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 11.0,
+      "peak_rss_mb": 523,
+      "peak_tree_mb": 1387
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 4.7,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1797
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 14.6,
+      "peak_rss_mb": 199,
+      "peak_tree_mb": 1181
+     },
+     {
+      "step": "region call stationary",
+      "s": 5.4,
+      "chromosomes": 52
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 1.9,
+      "peak_rss_mb": 202,
+      "peak_tree_mb": 178
+     }
+    ]
+   },
+   {
+    "update": "rearrange",
+    "rule": "tie-free",
+    "alignments_equal": true,
+    "calls_equal_every_field": false,
+    "reuse_s": 638.7937369019983,
+    "full_s": 215.18215225899894,
+    "peak_tree_mb": 13288.5380859375,
+    "steps": [
+     {
+      "step": "reuse-reads tie-free",
+      "s": 489.5,
+      "peak_rss_mb": 8028,
+      "peak_tree_mb": 7341
+     },
+     {
+      "step": "remap tie-free",
+      "s": 112.0,
+      "peak_rss_mb": 11686,
+      "peak_tree_mb": 11687
+     },
+     {
+      "step": "reuse-merge tie-free",
+      "s": 11.8,
+      "peak_rss_mb": 590,
+      "peak_tree_mb": 1605
+     },
+     {
+      "step": "merged tie-free sort",
+      "s": 4.7,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1712
+     },
+     {
+      "step": "merged tie-free index",
+      "s": 2.5,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions tie-free",
+      "s": 11.0,
+      "peak_rss_mb": 167,
+      "peak_tree_mb": 1118
+     },
+     {
+      "step": "region call tie-free",
+      "s": 5.4,
+      "chromosomes": 52
+     },
+     {
+      "step": "reuse-calls tie-free",
+      "s": 2.0,
+      "peak_rss_mb": 204,
+      "peak_tree_mb": 172
+     }
+    ]
+   },
+   {
+    "update": "major",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 4084.0101805990016,
+    "full_s": 227.02721626499988,
+    "peak_tree_mb": 27228.1943359375,
+    "steps": [
+     {
+      "step": "faidx new.fa",
+      "s": 7.7,
+      "peak_rss_mb": 9,
+      "peak_tree_mb": 7
+     },
+     {
+      "step": "index new.fa",
+      "s": 70.2,
+      "peak_rss_mb": 11583,
+      "peak_tree_mb": 11585
+     },
+     {
+      "step": "full map+sort",
+      "s": 113.5,
+      "peak_rss_mb": 11653,
+      "peak_tree_mb": 13187
+     },
+     {
+      "step": "full index",
+      "s": 2.5,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 111.0,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 3012.4,
+      "peak_rss_mb": 27328,
+      "peak_tree_mb": 27228
+     },
+     {
+      "step": "remap stationary",
+      "s": 106.4,
+      "peak_rss_mb": 11656,
+      "peak_tree_mb": 11659
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 293.8,
+      "peak_rss_mb": 1931,
+      "peak_tree_mb": 3598
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 4.1,
+      "peak_rss_mb": 1797,
+      "peak_tree_mb": 1785
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.1,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 299.8,
+      "peak_rss_mb": 1749,
+      "peak_tree_mb": 7362
+     },
+     {
+      "step": "region call stationary",
+      "s": 84.3,
+      "chromosomes": 150
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 281.0,
+      "peak_rss_mb": 1777,
+      "peak_tree_mb": 1753
+     }
+    ]
+   },
+   {
+    "update": "major",
+    "rule": "tie-free",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 3985.7336784129966,
+    "full_s": 227.02721626499988,
+    "peak_tree_mb": 28188.8896484375,
+    "steps": [
+     {
+      "step": "reuse-reads tie-free",
+      "s": 2875.9,
+      "peak_rss_mb": 28196,
+      "peak_tree_mb": 28189
+     },
+     {
+      "step": "remap tie-free",
+      "s": 113.0,
+      "peak_rss_mb": 11638,
+      "peak_tree_mb": 11641
+     },
+     {
+      "step": "reuse-merge tie-free",
+      "s": 311.2,
+      "peak_rss_mb": 1890,
+      "peak_tree_mb": 3567
+     },
+     {
+      "step": "merged tie-free sort",
+      "s": 4.7,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1712
+     },
+     {
+      "step": "merged tie-free index",
+      "s": 2.1,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 24
+     },
+     {
+      "step": "reuse-regions tie-free",
+      "s": 313.0,
+      "peak_rss_mb": 1775,
+      "peak_tree_mb": 7331
+     },
+     {
+      "step": "region call tie-free",
+      "s": 83.9,
+      "chromosomes": 150
+     },
+     {
+      "step": "reuse-calls tie-free",
+      "s": 281.9,
+      "peak_rss_mb": 1778,
+      "peak_tree_mb": 1733
+     }
+    ]
+   }
+  ],
+  "identity": [
+   {
+    "identical_without_ht": true,
+    "records": 4019201,
+    "mapped_records_without_tag": 0,
+    "reference": "old"
+   },
+   {
+    "identical_without_ht": true,
+    "records": 4019288,
+    "mapped_records_without_tag": 0,
+    "reference": "fixitfelix"
+   },
+   {
+    "identical_without_ht": true,
+    "records": 4019201,
+    "mapped_records_without_tag": 0,
+    "reference": "rearrange"
+   }
+  ],
+  "projections_linear": [
+   {
+    "pairs": 379067602,
+    "update": "fixitfelix",
+    "rule": "stationary",
+    "full_h": 12.0,
+    "reuse_h": 16.8
+   },
+   {
+    "pairs": 379067602,
+    "update": "fixitfelix+major-snv",
+    "rule": "stationary",
+    "full_h": 11.8,
+    "reuse_h": 136.3
+   },
+   {
+    "pairs": 379067602,
+    "update": "major-snv",
+    "rule": "stationary",
+    "full_h": 11.3,
+    "reuse_h": 136.8
+   },
+   {
+    "pairs": 379067602,
+    "update": "rearrange",
+    "rule": "stationary",
+    "full_h": 11.3,
+    "reuse_h": 32.9
+   },
+   {
+    "pairs": 379067602,
+    "update": "rearrange",
+    "rule": "tie-free",
+    "full_h": 11.3,
+    "reuse_h": 33.6
+   },
+   {
+    "pairs": 379067602,
+    "update": "major",
+    "rule": "stationary",
+    "full_h": 12.0,
+    "reuse_h": 215.0
+   },
+   {
+    "pairs": 379067602,
+    "update": "major",
+    "rule": "tie-free",
+    "full_h": 12.0,
+    "reuse_h": 209.8
+   }
+  ],
+  "differences": {
+   "fixitfelix stationary": "517,714 records in both files; 14 lines differ (7 records), all at chrUn_KI270438v1:104,352-104,448 (DP 61-252): other RPBZ, BQBZ, SCBZ, VDB and QUAL, same DP, DP4 and genotypes",
+   "rearrange stationary": "517,432 records in full recalling, 517,431 merged; 37 lines differ (19 records against 18), at chr3:93,470,371-93,470,549 near the centromere (DP 248-329)",
+   "rearrange tie-free": "calls differ (not diffed separately)",
+   "cause": "bcftools mpileup's depth cap (-d 250) and htslib errmod_cal's random 255-base sample read the order of reads that start at one position and, for the sample, every earlier deep column of the process; 3.3a5's reuse-merge wrote kept records before re-mapped ones, so ties sorted in another order than full re-mapping's (B31)"
+  },
+  "diff_output": "smoke_3.3a5_vcf_differences.txt"
+ },
+ "smoke_3_3a6": {
+  "pairs": 2000000,
+  "passed": true,
+  "stage_finished": "2026-10-27 23:59:09",
+  "stage_s": 10425,
+  "runs": [
+   {
+    "update": "fixitfelix",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 420.063655689999,
+    "full_s": 243.72134466000352,
+    "peak_tree_mb": 13196.8232421875,
+    "steps": [
+     {
+      "step": "original map",
+      "s": 106.9,
+      "peak_rss_mb": 11642,
+      "peak_tree_mb": 11645
+     },
+     {
+      "step": "original sort",
+      "s": 4.5,
+      "peak_rss_mb": 1786,
+      "peak_tree_mb": 1774
+     },
+     {
+      "step": "original index",
+      "s": 2.3,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "original call",
+      "s": 109.5,
+      "chromosomes": 195
+     },
+     {
+      "step": "full map+sort",
+      "s": 124.2,
+      "peak_rss_mb": 11647,
+      "peak_tree_mb": 13197
+     },
+     {
+      "step": "full index",
+      "s": 2.4,
+      "peak_rss_mb": 24,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 117.0,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 273.0,
+      "peak_rss_mb": 5395,
+      "peak_tree_mb": 5384
+     },
+     {
+      "step": "remap stationary",
+      "s": 56.9,
+      "peak_rss_mb": 11567,
+      "peak_tree_mb": 11570
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 10.8,
+      "peak_rss_mb": 776,
+      "peak_tree_mb": 2303
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 4.8,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1712
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.5,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 10.4,
+      "peak_rss_mb": 158,
+      "peak_tree_mb": 994
+     },
+     {
+      "step": "deep columns stationary",
+      "s": 2.5,
+      "sequences_called_whole": 5,
+      "sequences_with_regions": 40
+     },
+     {
+      "step": "region call stationary",
+      "s": 56.5,
+      "chromosomes": 40
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 2.7,
+      "peak_rss_mb": 206,
+      "peak_tree_mb": 171
+     }
+    ]
+   },
+   {
+    "update": "fixitfelix+major-snv",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 1747.7820795299995,
+    "full_s": 252.3587319340004,
+    "peak_tree_mb": 19668.751953125,
+    "steps": [
+     {
+      "step": "full map+sort",
+      "s": 128.9,
+      "peak_rss_mb": 11637,
+      "peak_tree_mb": 13171
+     },
+     {
+      "step": "full index",
+      "s": 2.6,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 120.9,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 730.0,
+      "peak_rss_mb": 19672,
+      "peak_tree_mb": 19669
+     },
+     {
+      "step": "remap stationary",
+      "s": 110.8,
+      "peak_rss_mb": 11650,
+      "peak_tree_mb": 11652
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 271.3,
+      "peak_rss_mb": 1693,
+      "peak_tree_mb": 4983
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 5.8,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1713
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.0,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 275.8,
+      "peak_rss_mb": 1518,
+      "peak_tree_mb": 3093
+     },
+     {
+      "step": "deep columns stationary",
+      "s": 10.7,
+      "sequences_called_whole": 8,
+      "sequences_with_regions": 136
+     },
+     {
+      "step": "region call stationary",
+      "s": 88.9,
+      "chromosomes": 136
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 252.4,
+      "peak_rss_mb": 1567,
+      "peak_tree_mb": 1539
+     }
+    ]
+   },
+   {
+    "update": "major-snv",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 1795.8985489170082,
+    "full_s": 221.77795506700204,
+    "peak_tree_mb": 19672.2001953125,
+    "steps": [
+     {
+      "step": "full map+sort",
+      "s": 111.5,
+      "peak_rss_mb": 11661,
+      "peak_tree_mb": 13194
+     },
+     {
+      "step": "full index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 107.9,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 770.4,
+      "peak_rss_mb": 19676,
+      "peak_tree_mb": 19672
+     },
+     {
+      "step": "remap stationary",
+      "s": 110.3,
+      "peak_rss_mb": 11658,
+      "peak_tree_mb": 11660
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 274.9,
+      "peak_rss_mb": 1763,
+      "peak_tree_mb": 4724
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 5.9,
+      "peak_rss_mb": 1797,
+      "peak_tree_mb": 1713
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.1,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 277.6,
+      "peak_rss_mb": 1520,
+      "peak_tree_mb": 3172
+     },
+     {
+      "step": "deep columns stationary",
+      "s": 10.8,
+      "sequences_called_whole": 8,
+      "sequences_with_regions": 137
+     },
+     {
+      "step": "region call stationary",
+      "s": 88.2,
+      "chromosomes": 137
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 255.7,
+      "peak_rss_mb": 1625,
+      "peak_tree_mb": 1594
+     }
+    ]
+   },
+   {
+    "update": "rearrange",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 683.2212247309981,
+    "full_s": 221.93599400000312,
+    "peak_tree_mb": 13188.091796875,
+    "steps": [
+     {
+      "step": "full map+sort",
+      "s": 112.4,
+      "peak_rss_mb": 11654,
+      "peak_tree_mb": 13188
+     },
+     {
+      "step": "full index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 107.2,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 465.9,
+      "peak_rss_mb": 8056,
+      "peak_tree_mb": 7518
+     },
+     {
+      "step": "remap stationary",
+      "s": 115.9,
+      "peak_rss_mb": 11663,
+      "peak_tree_mb": 11665
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 11.2,
+      "peak_rss_mb": 699,
+      "peak_tree_mb": 2036
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 4.9,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1712
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.5,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 15.1,
+      "peak_rss_mb": 196,
+      "peak_tree_mb": 1226
+     },
+     {
+      "step": "deep columns stationary",
+      "s": 5.8,
+      "sequences_called_whole": 7,
+      "sequences_with_regions": 52
+     },
+     {
+      "step": "region call stationary",
+      "s": 59.6,
+      "chromosomes": 52
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 2.4,
+      "peak_rss_mb": 202,
+      "peak_tree_mb": 168
+     }
+    ]
+   },
+   {
+    "update": "rearrange",
+    "rule": "tie-free",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 696.3658392470134,
+    "full_s": 221.93599400000312,
+    "peak_tree_mb": 13188.091796875,
+    "steps": [
+     {
+      "step": "reuse-reads tie-free",
+      "s": 485.4,
+      "peak_rss_mb": 8057,
+      "peak_tree_mb": 7836
+     },
+     {
+      "step": "remap tie-free",
+      "s": 113.0,
+      "peak_rss_mb": 11689,
+      "peak_tree_mb": 11692
+     },
+     {
+      "step": "reuse-merge tie-free",
+      "s": 12.2,
+      "peak_rss_mb": 840,
+      "peak_tree_mb": 2379
+     },
+     {
+      "step": "merged tie-free sort",
+      "s": 4.8,
+      "peak_rss_mb": 1798,
+      "peak_tree_mb": 1712
+     },
+     {
+      "step": "merged tie-free index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions tie-free",
+      "s": 11.1,
+      "peak_rss_mb": 174,
+      "peak_tree_mb": 1100
+     },
+     {
+      "step": "deep columns tie-free",
+      "s": 6.0,
+      "sequences_called_whole": 7,
+      "sequences_with_regions": 52
+     },
+     {
+      "step": "region call tie-free",
+      "s": 59.3,
+      "chromosomes": 52
+     },
+     {
+      "step": "reuse-calls tie-free",
+      "s": 2.2,
+      "peak_rss_mb": 202,
+      "peak_tree_mb": 181
+     }
+    ]
+   },
+   {
+    "update": "major",
+    "rule": "stationary",
+    "alignments_equal": true,
+    "calls_equal_every_field": true,
+    "reuse_s": 2040.9069590880026,
+    "full_s": 238.64356441500422,
+    "peak_tree_mb": 27227.587890625,
+    "steps": [
+     {
+      "step": "full map+sort",
+      "s": 122.6,
+      "peak_rss_mb": 11652,
+      "peak_tree_mb": 13236
+     },
+     {
+      "step": "full index",
+      "s": 2.4,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "full call",
+      "s": 113.6,
+      "chromosomes": 195
+     },
+     {
+      "step": "reuse-reads stationary",
+      "s": 912.9,
+      "peak_rss_mb": 27235,
+      "peak_tree_mb": 27228
+     },
+     {
+      "step": "remap stationary",
+      "s": 111.7,
+      "peak_rss_mb": 11655,
+      "peak_tree_mb": 11658
+     },
+     {
+      "step": "reuse-merge stationary",
+      "s": 299.9,
+      "peak_rss_mb": 1916,
+      "peak_tree_mb": 4810
+     },
+     {
+      "step": "merged stationary sort",
+      "s": 5.9,
+      "peak_rss_mb": 1763,
+      "peak_tree_mb": 1746
+     },
+     {
+      "step": "merged stationary index",
+      "s": 2.2,
+      "peak_rss_mb": 25,
+      "peak_tree_mb": 23
+     },
+     {
+      "step": "reuse-regions stationary",
+      "s": 316.5,
+      "peak_rss_mb": 1768,
+      "peak_tree_mb": 7377
+     },
+     {
+      "step": "deep columns stationary",
+      "s": 15.7,
+      "sequences_called_whole": 8,
+      "sequences_with_regions": 150
+     },
+     {
+      "step": "region call stationary",
+      "s": 90.5,
+      "chromosomes": 150
+     },
+     {
+      "step": "reuse-calls stationary",
+      "s": 285.6,
+      "peak_rss_mb": 1705,
+      "peak_tree_mb": 1666
+     }
+    ]
+   }
+  ],
+  "not_in_the_pasted_log": "the major tie-free run and the stock-vs-ht3 identity check (the stage passes only when every run is equal and the identity holds: it passed)",
+  "interruption": {
+   "failed": {
+    "step": "reuse-reads stationary",
+    "exit": 1
+   },
+   "cause": "'KmerBloom' object has no attribute 'k': the first read of a cached Bloom-filter block set (3.3a5's cache did not record the number of hash positions); fixed in gl1seq/reuse.py, the run resumed",
+   "time": "2026-10-27 20:51:59"
+  },
+  "block_cache": "reused from the 3.3a5 smoke run (same certificates, k, window and rule), so reuse-reads times are those of a cached block set"
+ },
+ "run_NA12878_original_30x": {
+  "pairs": 379067602,
+  "steps": [
+   {
+    "step": "original map",
+    "s": 20107.6,
+    "peak_rss_mb": 11765,
+    "peak_tree_mb": 11767
+   },
+   {
+    "step": "original sort",
+    "s": 2263.3,
+    "peak_rss_mb": 9261,
+    "peak_tree_mb": 9162
+   },
+   {
+    "step": "original index",
+    "s": 244.3,
+    "peak_rss_mb": 30,
+    "peak_tree_mb": 29
+   },
+   {
+    "step": "original call",
+    "s": 2305.5,
+    "chromosomes": 195
+   }
+  ],
+  "total_h": 6.92,
+  "note": "power limits PL1 = PL2 = 115 W (the BIOS's); sustained clocks set by cooling"
+ }
+}

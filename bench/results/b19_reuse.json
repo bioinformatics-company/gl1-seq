@@ -1,0 +1,674 @@
+{
+ "masks21": {
+  "transcripts": 479,
+  "masks": [
+   [
+    5009999,
+    5166246
+   ],
+   [
+    5966592,
+    6161371
+   ],
+   [
+    6427258,
+    6580181
+   ],
+   [
+    6789000,
+    6934000
+   ],
+   [
+    7744000,
+    7866000
+   ]
+  ],
+  "U2AF1 locus only": {
+   "change": {
+    "pieces": 3,
+    "splice_s": 0.011141577999978836,
+    "certify_s": 0.006839361000174904,
+    "certificate_compact_bytes": 55433,
+    "decode_s": 0.007848103000014817,
+    "verify_s": 0.015373576000001776
+   },
+   "semantics": {
+    "protein/1": {
+     "semantics": "protein/1",
+     "pairs": 479,
+     "check_s": 0.01004964599997038,
+     "touched_kmers": null,
+     "symbols_read_for_touched": 0,
+     "full_recompute_s": 0.293297290000055,
+     "recompute_refused_s": 0.013422572000081345,
+     "evaluated": 479,
+     "reused": 472,
+     "wrong_reuse": 0,
+     "refused_changed": 7,
+     "refused_unchanged": 0,
+     "reasons": {
+      "footprint not a proven copy": 7,
+      "reused": 472
+     },
+     "reuse_recall": 1.0
+    },
+    "promoter/1": {
+     "semantics": "promoter/1",
+     "pairs": 479,
+     "check_s": 0.0010972800000672578,
+     "touched_kmers": null,
+     "symbols_read_for_touched": 0,
+     "full_recompute_s": 0.0111668039999131,
+     "recompute_refused_s": 0.00011776300016208552,
+     "evaluated": 479,
+     "reused": 472,
+     "wrong_reuse": 0,
+     "refused_changed": 7,
+     "refused_unchanged": 0,
+     "reasons": {
+      "footprint not a proven copy": 7,
+      "reused": 472
+     },
+     "reuse_recall": 1.0
+    },
+    "uniq/1": {
+     "semantics": "uniq/1",
+     "pairs": 479,
+     "check_s": 0.4073208820000218,
+     "touched_kmers": 150893,
+     "symbols_read_for_touched": 305970,
+     "full_index_s": 8.375645703999908,
+     "index_bytes": 416963280,
+     "full_recompute_s": 8.780721327000037,
+     "recompute_refused_s": 0.013630874999989828,
+     "incremental_recompute_exact": true,
+     "evaluated": 479,
+     "reused": 463,
+     "wrong_reuse": 0,
+     "refused_changed": 14,
+     "refused_unchanged": 2,
+     "reasons": {
+      "footprint not a proven copy": 7,
+      "a k-mer of the footprint is touched": 9,
+      "reused": 463
+     },
+     "reuse_recall": 0.9956989247311828
+    },
+    "conseq/1": {
+     "semantics": "conseq/1",
+     "pairs": 36347,
+     "check_s": 2.9628522939999584,
+     "touched_kmers": null,
+     "symbols_read_for_touched": 0,
+     "full_recompute_s": 1.695666994000021,
+     "recompute_refused_s": 0.002485310000110985,
+     "evaluated": 36347,
+     "reused": 36347,
+     "wrong_reuse": 0,
+     "refused_changed": 0,
+     "refused_unchanged": 0,
+     "reasons": {
+      "reused": 36347
+     },
+     "reuse_recall": 1.0
+    }
+   },
+   "variant_transcript_pairs": 36347
+  },
+  "five false duplications": {
+   "change": {
+    "pieces": 11,
+    "splice_s": 0.04924782900002356,
+    "certify_s": 0.031022513999914736,
+    "certificate_compact_bytes": 265940,
+    "decode_s": 0.038951723999844035,
+    "verify_s": 0.0788919789999909
+   },
+   "semantics": {
+    "protein/1": {
+     "semantics": "protein/1",
+     "pairs": 479,
+     "check_s": 0.01092526400020688,
+     "touched_kmers": null,
+     "symbols_read_for_touched": 0,
+     "full_recompute_s": 0.32609052100019653,
+     "recompute_refused_s": 0.035144375000072614,
+     "evaluated": 479,
+     "reused": 463,
+     "wrong_reuse": 0,
+     "refused_changed": 16,
+     "refused_unchanged": 0,
+     "reasons": {
+      "footprint not a proven copy": 16,
+      "reused": 463
+     },
+     "reuse_recall": 1.0
+    },
+    "promoter/1": {
+     "semantics": "promoter/1",
+     "pairs": 479,
+     "check_s": 0.0018596419999994396,
+     "touched_kmers": null,
+     "symbols_read_for_touched": 0,
+     "full_recompute_s": 0.01683572899992214,
+     "recompute_refused_s": 0.00042473999997127976,
+     "evaluated": 479,
+     "reused": 463,
+     "wrong_reuse": 0,
+     "refused_changed": 16,
+     "refused_unchanged": 0,
+     "reasons": {
+      "footprint not a proven copy": 16,
+      "reused": 463
+     },
+     "reuse_recall": 1.0
+    },
+    "uniq/1": {
+     "semantics": "uniq/1",
+     "pairs": 479,
+     "check_s": 1.645102063999957,
+     "touched_kmers": 758553,
+     "symbols_read_for_touched": 1542518,
+     "full_index_s": 11.823805415999914,
+     "index_bytes": 416692740,
+     "full_recompute_s": 12.182050480999806,
+     "recompute_refused_s": 0.0480803499999638,
+     "incremental_recompute_exact": true,
+     "evaluated": 479,
+     "reused": 426,
+     "wrong_reuse": 0,
+     "refused_changed": 50,
+     "refused_unchanged": 3,
+     "reasons": {
+      "footprint not a proven copy": 16,
+      "a k-mer of the footprint is touched": 37,
+      "reused": 426
+     },
+     "reuse_recall": 0.993006993006993
+    },
+    "conseq/1": {
+     "semantics": "conseq/1",
+     "pairs": 36347,
+     "check_s": 2.78385334099994,
+     "touched_kmers": null,
+     "symbols_read_for_touched": 0,
+     "full_recompute_s": 1.615908003999948,
+     "recompute_refused_s": 0.002655617999835158,
+     "evaluated": 36347,
+     "reused": 36347,
+     "wrong_reuse": 0,
+     "refused_changed": 0,
+     "refused_unchanged": 0,
+     "reasons": {
+      "reused": 36347
+     },
+     "reuse_recall": 1.0
+    }
+   },
+   "variant_transcript_pairs": 36347
+  }
+ },
+ "chr22": {
+  "change": {
+   "pieces": 4279,
+   "splice_s": 0.8779602209999666,
+   "certify_s": 0.752545648000023,
+   "certificate_compact_bytes": 2026713,
+   "decode_s": 0.4412057800000184,
+   "verify_s": 0.8914980550000564,
+   "change_detection_s": 3.6812872160001007
+  },
+  "crossmap_gff_s": 4.669019831000014,
+  "transcripts": {
+   "ens75": 1827,
+   "ens75_lifted": 1819,
+   "ens111": 1901
+  },
+  "synthetic_variants": {
+   "drawn": 5500,
+   "lifted_by_crossmap": 5228,
+   "crossmap_vcf_s": 0.972743962000095
+  },
+  "conditions": {
+   "unchanged": {
+    "transcript_pairs": 1827,
+    "variant_transcript_pairs": 28181,
+    "only_old": 0,
+    "only_new": 0,
+    "semantics": {
+     "protein/1": {
+      "semantics": "protein/1",
+      "pairs": 1827,
+      "check_s": 0.04297727800008033,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 1.1781905420000385,
+      "recompute_refused_s": 0.00031891100002212625,
+      "evaluated": 1827,
+      "reused": 1827,
+      "wrong_reuse": 0,
+      "refused_changed": 0,
+      "refused_unchanged": 0,
+      "reasons": {
+       "reused": 1827
+      },
+      "reuse_recall": 1.0
+     },
+     "promoter/1": {
+      "semantics": "promoter/1",
+      "pairs": 1827,
+      "check_s": 0.005043283999839332,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.046816304000003583,
+      "recompute_refused_s": 0.00024169599987544643,
+      "evaluated": 1827,
+      "reused": 1827,
+      "wrong_reuse": 0,
+      "refused_changed": 0,
+      "refused_unchanged": 0,
+      "reasons": {
+       "reused": 1827
+      },
+      "reuse_recall": 1.0
+     },
+     "uniq/1": {
+      "semantics": "uniq/1",
+      "pairs": 1827,
+      "check_s": 0.6693311940000513,
+      "touched_kmers": 0,
+      "symbols_read_for_touched": 0,
+      "full_index_s": 9.533480134000001,
+      "index_bytes": 380489976,
+      "full_recompute_s": 10.903807779999852,
+      "recompute_refused_s": 0.00037850899980185204,
+      "incremental_recompute_exact": true,
+      "evaluated": 1827,
+      "reused": 1827,
+      "wrong_reuse": 0,
+      "refused_changed": 0,
+      "refused_unchanged": 0,
+      "reasons": {
+       "reused": 1827
+      },
+      "reuse_recall": 1.0
+     },
+     "conseq/1": {
+      "semantics": "conseq/1",
+      "pairs": 28181,
+      "check_s": 1.3455808159999378,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 27.61544548100005,
+      "recompute_refused_s": 0.0027931350000471866,
+      "evaluated": 28181,
+      "reused": 28181,
+      "wrong_reuse": 0,
+      "refused_changed": 0,
+      "refused_unchanged": 0,
+      "reasons": {
+       "reused": 28181
+      },
+      "reuse_recall": 1.0
+     }
+    }
+   },
+   "reference changed": {
+    "transcript_pairs": 1819,
+    "variant_transcript_pairs": 26937,
+    "only_old": 8,
+    "only_new": 0,
+    "semantics": {
+     "protein/1": {
+      "semantics": "protein/1",
+      "pairs": 1819,
+      "check_s": 0.0406366249999337,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.9198493649998909,
+      "recompute_refused_s": 0.059699234999925466,
+      "evaluated": 1819,
+      "reused": 1744,
+      "wrong_reuse": 0,
+      "refused_changed": 41,
+      "refused_unchanged": 34,
+      "reasons": {
+       "reused": 1744,
+       "footprint not a proven copy": 60,
+       "structure differs": 15
+      },
+      "reuse_recall": 0.9808773903262092
+     },
+     "promoter/1": {
+      "semantics": "promoter/1",
+      "pairs": 1819,
+      "check_s": 0.006502035000039541,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.04566048100014086,
+      "recompute_refused_s": 0.0019351860000824672,
+      "evaluated": 1819,
+      "reused": 1747,
+      "wrong_reuse": 0,
+      "refused_changed": 65,
+      "refused_unchanged": 7,
+      "reasons": {
+       "reused": 1747,
+       "footprint not a proven copy": 70,
+       "structure differs": 2
+      },
+      "reuse_recall": 0.9960091220068416
+     },
+     "uniq/1": {
+      "semantics": "uniq/1",
+      "pairs": 1819,
+      "check_s": 10.781629499000019,
+      "touched_kmers": 3063385,
+      "symbols_read_for_touched": 13095329,
+      "full_index_s": 10.66148472299983,
+      "index_bytes": 398782668,
+      "full_recompute_s": 11.997240080999745,
+      "recompute_refused_s": 0.19437500999993063,
+      "incremental_recompute_exact": true,
+      "evaluated": 1819,
+      "reused": 1693,
+      "wrong_reuse": 0,
+      "refused_changed": 25,
+      "refused_unchanged": 101,
+      "reasons": {
+       "reused": 1693,
+       "a k-mer of the footprint is touched": 46,
+       "footprint not a proven copy": 66,
+       "structure differs": 14
+      },
+      "reuse_recall": 0.9437012263099219
+     },
+     "conseq/1": {
+      "semantics": "conseq/1",
+      "pairs": 26937,
+      "check_s": 1.264773962000163,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 28.92294568400007,
+      "recompute_refused_s": 1.6004082179999841,
+      "evaluated": 26937,
+      "reused": 25750,
+      "wrong_reuse": 0,
+      "refused_changed": 29,
+      "refused_unchanged": 1158,
+      "reasons": {
+       "reused": 25750,
+       "footprint not a proven copy": 942,
+       "structure differs": 245
+      },
+      "reuse_recall": 0.9569644715326296
+     }
+    }
+   },
+   "annotation changed": {
+    "transcript_pairs": 1508,
+    "variant_transcript_pairs": 22319,
+    "only_old": 311,
+    "only_new": 393,
+    "semantics": {
+     "protein/1": {
+      "semantics": "protein/1",
+      "pairs": 1508,
+      "check_s": 0.02797517399994831,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.8315083029999641,
+      "recompute_refused_s": 0.07374920200004453,
+      "evaluated": 1508,
+      "reused": 1387,
+      "wrong_reuse": 0,
+      "refused_changed": 116,
+      "refused_unchanged": 5,
+      "reasons": {
+       "reused": 1387,
+       "structure differs": 120,
+       "footprint not a proven copy": 1
+      },
+      "reuse_recall": 0.9964080459770115
+     },
+     "promoter/1": {
+      "semantics": "promoter/1",
+      "pairs": 1508,
+      "check_s": 0.004966498999920077,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.038432478000004267,
+      "recompute_refused_s": 0.011710809999840421,
+      "evaluated": 1508,
+      "reused": 1059,
+      "wrong_reuse": 0,
+      "refused_changed": 445,
+      "refused_unchanged": 4,
+      "reasons": {
+       "reused": 1059,
+       "footprint not a proven copy": 449
+      },
+      "reuse_recall": 0.9962370649106302
+     },
+     "uniq/1": {
+      "semantics": "uniq/1",
+      "pairs": 1508,
+      "check_s": 0.5817401460001292,
+      "touched_kmers": 0,
+      "symbols_read_for_touched": 0,
+      "full_index_s": 9.533278511999924,
+      "index_bytes": 398782668,
+      "full_recompute_s": 10.560113827999885,
+      "recompute_refused_s": 0.11005886099997042,
+      "incremental_recompute_exact": true,
+      "evaluated": 1508,
+      "reused": 1387,
+      "wrong_reuse": 0,
+      "refused_changed": 116,
+      "refused_unchanged": 5,
+      "reasons": {
+       "reused": 1387,
+       "structure differs": 120,
+       "footprint not a proven copy": 1
+      },
+      "reuse_recall": 0.9964080459770115
+     },
+     "conseq/1": {
+      "semantics": "conseq/1",
+      "pairs": 22319,
+      "check_s": 1.0548901590000241,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 22.788509718000114,
+      "recompute_refused_s": 2.053626022999879,
+      "evaluated": 22319,
+      "reused": 20513,
+      "wrong_reuse": 0,
+      "refused_changed": 783,
+      "refused_unchanged": 1023,
+      "reasons": {
+       "reused": 20513,
+       "structure differs": 1794,
+       "footprint not a proven copy": 12
+      },
+      "reuse_recall": 0.9524981426448736
+     }
+    }
+   },
+   "both changed": {
+    "transcript_pairs": 1508,
+    "variant_transcript_pairs": 22319,
+    "only_old": 319,
+    "only_new": 393,
+    "semantics": {
+     "protein/1": {
+      "semantics": "protein/1",
+      "pairs": 1508,
+      "check_s": 0.02831978600011098,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.7398431910000909,
+      "recompute_refused_s": 0.110760646000017,
+      "evaluated": 1508,
+      "reused": 1345,
+      "wrong_reuse": 0,
+      "refused_changed": 134,
+      "refused_unchanged": 29,
+      "reasons": {
+       "reused": 1345,
+       "footprint not a proven copy": 42,
+       "structure differs": 121
+      },
+      "reuse_recall": 0.9788937409024745
+     },
+     "promoter/1": {
+      "semantics": "promoter/1",
+      "pairs": 1508,
+      "check_s": 0.005612474000145085,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 0.03779573700012406,
+      "recompute_refused_s": 0.012360181000076409,
+      "evaluated": 1508,
+      "reused": 1025,
+      "wrong_reuse": 0,
+      "refused_changed": 477,
+      "refused_unchanged": 6,
+      "reasons": {
+       "reused": 1025,
+       "footprint not a proven copy": 482,
+       "structure differs": 1
+      },
+      "reuse_recall": 0.9941804073714839
+     },
+     "uniq/1": {
+      "semantics": "uniq/1",
+      "pairs": 1508,
+      "check_s": 11.735816075000002,
+      "touched_kmers": 3063385,
+      "symbols_read_for_touched": 13095329,
+      "full_index_s": 13.991825343000073,
+      "index_bytes": 398782668,
+      "full_recompute_s": 15.267895781999869,
+      "recompute_refused_s": 0.3662725629999386,
+      "incremental_recompute_exact": true,
+      "evaluated": 1508,
+      "reused": 1312,
+      "wrong_reuse": 0,
+      "refused_changed": 122,
+      "refused_unchanged": 74,
+      "reasons": {
+       "reused": 1312,
+       "a k-mer of the footprint is touched": 33,
+       "footprint not a proven copy": 42,
+       "structure differs": 121
+      },
+      "reuse_recall": 0.9466089466089466
+     },
+     "conseq/1": {
+      "semantics": "conseq/1",
+      "pairs": 22319,
+      "check_s": 1.1605296489999546,
+      "touched_kmers": null,
+      "symbols_read_for_touched": 0,
+      "full_recompute_s": 22.767076091000035,
+      "recompute_refused_s": 2.9149215069999173,
+      "evaluated": 22319,
+      "reused": 19931,
+      "wrong_reuse": 0,
+      "refused_changed": 783,
+      "refused_unchanged": 1605,
+      "reasons": {
+       "reused": 19931,
+       "structure differs": 1795,
+       "footprint not a proven copy": 593
+      },
+      "reuse_recall": 0.9254736255572066
+     }
+    }
+   }
+  }
+ },
+ "sv21": {
+  "change": {
+   "pieces": 85,
+   "splice_s": 0.06295924599999125,
+   "certify_s": 0.04706745599992246,
+   "certificate_compact_bytes": 240326,
+   "decode_s": 0.015628584000069168,
+   "verify_s": 0.10225351700000829
+  },
+  "events": {
+   "insertion": 1,
+   "translocation": 10,
+   "inversion": 1,
+   "deletion": 17,
+   "duplication": 11
+  },
+  "crossmap_gff_s": 0.18928597800004354,
+  "transcript_pairs": 410,
+  "semantics": {
+   "protein/1": {
+    "semantics": "protein/1",
+    "pairs": 410,
+    "check_s": 0.008722857999828193,
+    "touched_kmers": null,
+    "symbols_read_for_touched": 0,
+    "full_recompute_s": 0.24085764699998435,
+    "recompute_refused_s": 0.012577231000022948,
+    "evaluated": 410,
+    "reused": 388,
+    "wrong_reuse": 0,
+    "refused_changed": 22,
+    "refused_unchanged": 0,
+    "reasons": {
+     "reused": 388,
+     "structure differs": 22
+    },
+    "reuse_recall": 1.0
+   },
+   "promoter/1": {
+    "semantics": "promoter/1",
+    "pairs": 410,
+    "check_s": 0.001195636999909766,
+    "touched_kmers": null,
+    "symbols_read_for_touched": 0,
+    "full_recompute_s": 0.009240475000069637,
+    "recompute_refused_s": 0.00020678700002463302,
+    "evaluated": 410,
+    "reused": 398,
+    "wrong_reuse": 0,
+    "refused_changed": 12,
+    "refused_unchanged": 0,
+    "reasons": {
+     "reused": 398,
+     "footprint not a proven copy": 12
+    },
+    "reuse_recall": 1.0
+   },
+   "uniq/1": {
+    "semantics": "uniq/1",
+    "pairs": 410,
+    "check_s": 8.944663540999954,
+    "touched_kmers": 3968302,
+    "symbols_read_for_touched": 4058236,
+    "full_index_s": 8.960761579000064,
+    "index_bytes": 383731452,
+    "full_recompute_s": 9.293968837999955,
+    "recompute_refused_s": 0.04940030500006287,
+    "incremental_recompute_exact": true,
+    "evaluated": 410,
+    "reused": 364,
+    "wrong_reuse": 0,
+    "refused_changed": 25,
+    "refused_unchanged": 21,
+    "reasons": {
+     "reused": 364,
+     "structure differs": 22,
+     "a k-mer of the footprint is touched": 24
+    },
+    "reuse_recall": 0.9454545454545454
+   }
+  }
+ }
+}

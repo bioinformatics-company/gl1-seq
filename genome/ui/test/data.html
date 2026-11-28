@@ -1,0 +1,111 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<script type="module">
+// Headless check of the genome browser's data layer against a pack (genome/ui/check.py serves it):
+// ?pack=URL&genome=NAME&hap=1&chrom=NAME. Results go to document.title as JSON.
+import { PackSource } from "../src/sources.mjs";
+import { Model, applyEdits, refToHap, hapToRef, editsIn } from "../src/genome.mjs";
+import { findMotif, composition, topKmers, vcf } from "../src/tools.mjs";
+import { buildTree, toHex, verifyProof } from "../../../ports/js/gsq.mjs";
+
+const q = new URLSearchParams(location.search);
+const out = { ok: false, checks: {} };
+try {
+  const src = await PackSource.fromUrl(q.get("pack"));
+  const m = await new Model(src).open();
+  const chrom = q.get("chrom") || m.members[0].name;
+  const mem = m.member(chrom);
+  out.checks.members = m.members.map((x) => [x.name, x.n, !!x.layers.overview, !!x.layers.mask]);
+  out.checks.genomes = m.genomes.map((g) => g.name);
+  out.checks.ranged = src.describe().ranged;
+  const ov = await m.overview(chrom);
+  out.checks.overview = ov ? { leaves: ov.leaves, covered: ov.starts[ov.leaves] } : null;
+  const a = Number(q.get("start") || Math.floor(mem.n / 2)), b = a + 20000;
+  const seq = await m.sequence(chrom, a, b);
+  out.checks.window = { start: a, length: seq.length, comp: composition(seq) };
+  out.checks.mask = (await m.maskRuns(chrom, a, b)).length;
+  out.checks.kmers = topKmers(seq, 4, 3);
+  out.checks.motif = findMotif(seq, q.get("motif") || "GAATTC", a).length;
+  const proof = await m.proof(chrom, a, a + 5000);
+  const v = verifyProof(proof);
+  out.checks.proof = { leaves: proof.leaves.length, nodes: proof.nodes.length, verified: v.codes.length === 5000 };
+  const g = m.genomes.find((x) => x.name === (q.get("genome") || m.genomes[0].name));
+  const man = await m.manifest(g);
+  out.checks.manifest = man.map((e) => [e.name, e.hap, e.snv + e.ins + e.del + e.complex, e.resultN]);
+  const hap = Number(q.get("hap") || 1);
+  const e = man.find((x) => x.name === chrom && x.hap === hap);
+  const edits = await m.edits(g, e);
+  out.checks.edits = edits.length;
+  // liftover round trips on every 997th edit
+  let lifts = 0;
+  for (let k = 0; k < edits.length; k += 997) {
+    const x = edits[k].pos + edits[k].del + 3;
+    const h = refToHap(edits, x);
+    const back = hapToRef(edits, h.pos);
+    if (!h.deleted && back.kind === "base" && back.pos !== x) throw new Error(`liftover ${x} -> ${h.pos} -> ${back.pos}`);
+    lifts++;
+  }
+  out.checks.lifts = lifts;
+  // 5.11.17: a region's edits (read by position, with each edit's shift and the shift before them) are
+  // the whole delta's edits that touch it, and give the same coordinates inside it: random regions,
+  // regions that start where an edit ends or end where one starts, one base at an edit, empty ones
+  // between two edits, before the first edit and after the last
+  {
+    const key = (x) => [x.pos, x.del, Array.from(x.ins).join("."), x.shift, x.shiftAfter].join(":");
+    const touching = (lo, hi) => edits.filter((d) => (d.del > 0 && d.pos < hi && d.pos + d.del > lo) || (d.del === 0 && lo <= d.pos && d.pos <= hi));
+    let seed = 5;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const n = e.baseN, regions = [];
+    for (let k = 0; k < 40; k++) { const lo = Math.floor(rnd() * n); regions.push([lo, Math.min(n, lo + [1, 10, 300, 5000, 60000][k % 5])]); }
+    const step = Math.max(1, Math.floor(edits.length / 25));
+    for (let k = 0; k < edits.length; k += step) {
+      const x = edits[k];
+      regions.push([x.pos + x.del, Math.min(n, x.pos + x.del + 50)], [Math.max(0, x.pos - 20), x.pos], [x.pos, x.pos + 1]);
+      const y = edits[k + 1];
+      if (y && y.pos > x.pos + x.del + 2) regions.push([x.pos + x.del + 1, y.pos - 1]);
+    }
+    if (edits.length) {
+      const z = edits[edits.length - 1];
+      regions.push([0, Math.max(1, edits[0].pos)], [Math.min(n - 1, z.pos + z.del + 1), n]);
+    }
+    let checked = 0, coords = 0, empty = 0;
+    for (const [lo, hi] of regions) {
+      if (!(lo < hi)) continue;
+      const r = await m.regionEdits(e, lo, hi, null, { shifts: true });
+      const want = touching(lo, hi);
+      if (r.map(key).join("|") !== want.map(key).join("|")) throw new Error(`region ${lo}-${hi}: ${r.length} edits, the whole delta ${want.length} there`);
+      if (!r.length) empty++;
+      for (const x of new Set([lo, Math.floor((lo + hi) / 2), hi - 1])) {
+        const u = refToHap(r, x), w = refToHap(edits, x);
+        if (u.pos !== w.pos || u.deleted !== w.deleted) throw new Error(`region ${lo}-${hi}: reference ${x} gives haplotype ${u.pos} (${u.deleted}), the whole delta ${w.pos} (${w.deleted})`);
+        if (!w.deleted) {
+          const bu = hapToRef(r, w.pos), bw = hapToRef(edits, w.pos);
+          if (bu.kind !== bw.kind || bu.pos !== bw.pos || bu.offset !== bw.offset) throw new Error(`region ${lo}-${hi}: haplotype ${w.pos} gives ${bu.kind} ${bu.pos}, the whole delta ${bw.kind} ${bw.pos}`);
+        }
+        coords++;
+      }
+      checked++;
+    }
+    out.checks.regions = { checked, empty, coords };
+  }
+  // the haplotype window equals the slice of the whole haplotype
+  const t0 = performance.now();
+  const full = await m.fullSequence(chrom);
+  const hapCodes = applyEdits(full, edits);
+  const win = Model.haplotypeWindow(full.subarray(a, b), a, edits);
+  const ha = refToHap(edits, a).pos, hb = refToHap(edits, b).pos;
+  const same = win.length === hb - ha && win.every((x, i) => x === hapCodes[ha + i]);
+  out.checks.windowMatchesWhole = same;
+  const t = buildTree(hapCodes, "dna", { objects: false });
+  out.checks.rebuilt = { id: toHex(t.id), recorded: e.resultId, equal: toHex(t.id) === e.resultId, ms: Math.round(performance.now() - t0) };
+  const refTree = buildTree(full, "dna", { objects: false });
+  out.checks.refId = toHex(refTree.id) === mem.id;
+  out.checks.vcfLines = vcf(chrom, [{ genome: g.name, haps: new Map([[hap, editsIn(edits, a - 100000, b + 100000)]]) }], a - 100000, b + 100000, (p) => full[p]).split("\n").length;
+  out.checks.stats = src.stats;
+  out.ok = out.checks.windowMatchesWhole && out.checks.rebuilt.equal && out.checks.refId && out.checks.proof.verified && out.checks.regions.checked > 0;
+} catch (err) {
+  out.error = String(err && err.stack || err);
+}
+document.title = JSON.stringify(out);
+</script>

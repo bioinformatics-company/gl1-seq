@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gl1seq"
+version = "5.11.21"
+description = "Verifiable, versioned biological sequences: one content id everywhere, git-like history at base resolution, and EVM verification without precompiles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Bioinformatics LLC"}, {name = "Decentralized Science Labs LLC"}]
+keywords = ["bioinformatics", "genomics", "sequence", "merkle", "content-defined chunking",
+            "refget", "version control", "evm", "verifiable computation", "mcp", "ai agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pycryptodome>=3.18",     # Keccak-256; a pure-Python fallback is used if it is missing
+]
+
+[project.optional-dependencies]
+chain = ["eth-account>=0.10"]                        # sign uploads locally (plans need nothing)
+evm = ["vyper==0.4.3", "pyrevm>=0.3.7", "eth-abi>=5"] # compile and test the contracts
+bench = ["zstandard>=0.22"]                           # baselines in bench/b1, bench/b2
+
+[project.urls]
+Homepage = "https://gl1-seq.com"
+Repository = "https://github.com/bioinformatics-company/gl1-seq"
+Issues = "https://github.com/bioinformatics-company/gl1-seq/issues"
+Changelog = "https://github.com/bioinformatics-company/gl1-seq/blob/main/CHANGES.md"
+
+[project.scripts]
+gsq = "gl1seq.cli:main"
+
+[tool.setuptools]
+packages = ["gl1seq", "gl1seq.genome"]

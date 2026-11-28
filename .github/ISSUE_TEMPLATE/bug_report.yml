@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in gl1-seq does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report security vulnerabilities privately instead, as [SECURITY.md](https://github.com/bioinformatics-company/gl1-seq/blob/main/SECURITY.md) describes.
+        Never attach personal genomic data: reproduce the problem with synthetic or open-access data.
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      placeholder: "5.11.21, or a commit hash"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Python package or the gsq command
+        - Go port
+        - C++ port
+        - JavaScript port
+        - Engine
+        - Vyper contracts (contracts/)
+        - Genome contracts and tools (genome/)
+        - Pilot kit and salted commitments (pilot/)
+        - Studio or the genome browser (ui/, genome/ui/)
+        - Benchmarks (bench/)
+        - Specification or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The commands, and a minimal input (a short FASTA, VCF, object or proof).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: The operating system, `python3 --version`, and for the ports or the engine the version of their toolchain.

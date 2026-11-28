@@ -1,0 +1,31 @@
+{
+ "description": "B20's first run (haplotypes from GIAB v4.2 only; the caller rerun on the call regions themselves, without a guard band). Kept as the record of the region-start effect described in THEORY \u00a714: 7 of the merged records differed from full recalling, 3 of them outside the five Mann-Whitney z-score annotations. Superseded by b20_reads.json (CMRG haplotypes added, 2-kb guard band), where merged calls equal full recalling in every field.",
+ "read_pairs": 1965870,
+ "coverage": 15.0,
+ "tools": {
+  "minimap2": "2.28-r1209",
+  "pysam": "0.24.1"
+ },
+ "reuse_alignments": {
+  "pairs": 1965870,
+  "pairs_reused": 1411507,
+  "pairs_remapped": 554363,
+  "pairs_whose_alignment_changed": 61708,
+  "reused_pairs_differing_from_full_remap": 0,
+  "remapped_pairs_differing_from_full_remap": 0
+ },
+ "reuse_calls": {
+  "regions": 1757,
+  "region_bases": 6943990,
+  "fraction_of_sequence_recalled": 0.14866179677265137,
+  "recall_regions_s": 35.167947673000526,
+  "full_recall_s": 210.9945922979996,
+  "records_kept": 45368,
+  "records_recomputed": 8914,
+  "merged_equals_full": false,
+  "lines_differing": 3,
+  "merged_equals_full_with_z_scores": false,
+  "lines_differing_with_z_scores": 7
+ },
+ "merged_records": 54282
+}

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.eggs/
+/.venv/
+/venv/
+
+# The engine's build (ports/cpp/.gitignore lists the C++ port's)
+/engine/target/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/

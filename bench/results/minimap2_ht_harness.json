@@ -1,0 +1,88 @@
+{
+ "ht2": {
+  "version": "2.28-r1209-gsq-ht2",
+  "cases": {
+   "stale_parent_pe": {
+    "orders": 2,
+    "outcomes_differ": true,
+    "flagged_in_every_order": false,
+    "ht": [
+     0,
+     0
+    ]
+   },
+   "stale_parent_hit": {
+    "orders": 2,
+    "outcomes_differ": true,
+    "flagged_in_every_order": false,
+    "ht": [
+     0,
+     0
+    ]
+   },
+   "pairing_keys": {
+    "orders": 2,
+    "outcomes_differ": true,
+    "flagged_in_every_order": false,
+    "ht": [
+     0,
+     0
+    ]
+   },
+   "backtrack_order": {
+    "cases": 34,
+    "outcomes_differ": true,
+    "flagged_in_every_order": false
+   },
+   "key_overflow": {
+    "key_below_2_30": "000000037fffff39",
+    "key_above_2_30": "ffffffff800000c9",
+    "rid_lost_above_2_30": true
+   }
+  },
+  "all_flagged_in_both_orders": false
+ },
+ "ht3": {
+  "version": "2.28-r1209-gsq-ht3",
+  "cases": {
+   "stale_parent_pe": {
+    "orders": 2,
+    "outcomes_differ": true,
+    "flagged_in_every_order": true,
+    "ht": [
+     64,
+     64
+    ]
+   },
+   "stale_parent_hit": {
+    "orders": 2,
+    "outcomes_differ": true,
+    "flagged_in_every_order": true,
+    "ht": [
+     64,
+     64
+    ]
+   },
+   "pairing_keys": {
+    "orders": 2,
+    "outcomes_differ": true,
+    "flagged_in_every_order": true,
+    "ht": [
+     256,
+     256
+    ]
+   },
+   "backtrack_order": {
+    "cases": 34,
+    "outcomes_differ": true,
+    "flagged_in_every_order": true
+   },
+   "key_overflow": {
+    "key_below_2_30": "000000037fffff39",
+    "key_above_2_30": "ffffffff800000c9",
+    "rid_lost_above_2_30": true
+   }
+  },
+  "all_flagged_in_both_orders": true
+ }
+}

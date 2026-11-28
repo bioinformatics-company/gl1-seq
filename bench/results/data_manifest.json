@@ -1,0 +1,301 @@
+{
+ "files": [
+  {
+   "variable": "CHR21",
+   "file": "hs38DH.chr21.fa.gz",
+   "description": "GRCh38 chr21, analysis set with decoys (bwakit hs38DH)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/delete_me/glimpse/hs38DH.chr21.fa.gz",
+   "commit": null,
+   "bytes": 12952421,
+   "sha256": "695308258228c5190c1993183c0e997c120bf8b3bc1f10883eeac5f73dd83f13"
+  },
+  {
+   "variable": "CHR22",
+   "file": "hg38.chr22.fasta",
+   "description": "GRCh38 chr22 (UCSC hg38)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/genome/chr22/sequence/hg38.chr22.fasta",
+   "commit": null,
+   "bytes": 51326778,
+   "sha256": "1c5a882247bc78584b586c951624daf42bc549fb2690ee141d790b26b8f3fa24"
+  },
+  {
+   "variable": "GNOMAD21",
+   "file": "gnomAD.r2.1.1.vcf.gz",
+   "description": "gnomAD r2.1.1 variants of chr21 (allele frequencies for simulated haplotypes)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/genome/chr21/germlineresources/gnomAD.r2.1.1.vcf.gz",
+   "commit": null,
+   "bytes": 51941497,
+   "sha256": "2a003b515958a07a3e026a7f32809ac1f144865d24cf8efa2970be2002da9d0b"
+  },
+  {
+   "variable": "B16_GRCH37",
+   "file": "GRCh37_chr22.fasta.gz",
+   "description": "GRCh37 chr22",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/genome/GRCh37_chr22.fasta.gz",
+   "commit": null,
+   "bytes": 9563043,
+   "sha256": "9eab41e160d8fca3ff3fd161a7e747e476752b61faacaefa0752af730a6c018d"
+  },
+  {
+   "variable": "B18_ENSEMBL_GTF",
+   "file": "Homo_sapiens.GRCh38.111_chr19_22.pc.gtf.gz",
+   "description": "Ensembl 111 (GRCh38.p14) chr19-22 protein-coding annotation",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/riboseq_expression/price/Homo_sapiens.GRCh38.111_chr19_22.pc.gtf.gz",
+   "commit": null,
+   "bytes": 1655276,
+   "sha256": "7532bd886ae97fe0f3266067d1ca3e18a0bed97ad0590220a5a513de4096aa80"
+  },
+  {
+   "variable": "B19_ENS75_GTF",
+   "file": "chr22.gtf.gz",
+   "description": "Ensembl 75 (GRCh37) chr22 annotation, rtracklayer GTF",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "hicar",
+   "path": "data/genomics/homo_sapiens/annotation/chr22.gtf.gz",
+   "commit": "9d779140e293aaa5c471232097c2647350f840d4",
+   "bytes": 873739,
+   "sha256": "bc18254c7e1ffcae041ae1fb163ddab13bb9110024dada426d0c5f4f8e3015de"
+  },
+  {
+   "variable": "B19_REFSEQ21_GTF",
+   "file": "GRCh38_chr21.gtf",
+   "description": "RefSeq GRCh38 chr21 annotation",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "references",
+   "path": "references/GRCh38_chr21/GRCh38_chr21.gtf",
+   "commit": null,
+   "bytes": 1219941,
+   "sha256": "a3d92e72f0f59555a9acda5848687a6280a8707b53e68c2831080287da24909b"
+  },
+  {
+   "variable": "B19_HG002_38",
+   "file": "HG002_GRCh38_1_22_v4.2_benchmark_chr21.vcf.gz",
+   "description": "GIAB HG002 v4.2 small-variant benchmark, chr21",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "variantbenchmarking",
+   "path": "testdata/hg38/truth/germline/HG002_GRCh38_1_22_v4.2_benchmark_chr21.vcf.gz",
+   "commit": "cf5a17d90acac5968a480cdf8e32903b1bac566c",
+   "bytes": 2105426,
+   "sha256": "5d38d4115ef13deb0aa237681050d469fe107b0a626c4fd657fbe0db419717f3"
+  },
+  {
+   "variable": "B19_CHAIN_37_38",
+   "file": "GRCh37_to_GRCh38.chain.gz",
+   "description": "Ensembl assembly-mapping chain (ftp.ensembl.org/pub/assembly_mapping)",
+   "repository": "https://github.com/liguowang/CrossMap",
+   "branch": "master",
+   "path": "chain_files/human/GRCh37_to_GRCh38.chain.gz",
+   "commit": "2fefee44bcc28041ecae26e77198337c8caf6546",
+   "bytes": 284811,
+   "sha256": "79bd57935d581551ff46241cad1d8dbdb34f9dbd45de5ad17750ccea0d16d66f"
+  },
+  {
+   "variable": "B19_CHAIN_38_37",
+   "file": "GRCh38_to_GRCh37.chain.gz",
+   "description": "Ensembl assembly-mapping chain (ftp.ensembl.org/pub/assembly_mapping)",
+   "repository": "https://github.com/liguowang/CrossMap",
+   "branch": "master",
+   "path": "chain_files/human/GRCh38_to_GRCh37.chain.gz",
+   "commit": "2fefee44bcc28041ecae26e77198337c8caf6546",
+   "bytes": 730394,
+   "sha256": "6bee5bfdd6defc0fb2bd388ef51819c32bbfae1d3e7a3345aa5ebbdc3dd492b1"
+  },
+  {
+   "variable": "B15_GTF",
+   "file": "chr21_gencode.gtf",
+   "description": "GENCODE GRCh38 chr21 annotation",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/genome/chr21/sequence/chr21_gencode.gtf",
+   "commit": null,
+   "bytes": 1624272,
+   "sha256": "41372960a6f4d57bd41249f85051e16615ccb5f48dfe50a41aa9082d6f07c0a0"
+  },
+  {
+   "variable": "B20_BED38",
+   "file": "HG002_GRCh38_1_22_v4.2_benchmark_chr21.bed",
+   "description": "GIAB HG002 v4.2 benchmark regions, chr21",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "variantbenchmarking",
+   "path": "testdata/hg38/truth/germline/HG002_GRCh38_1_22_v4.2_benchmark_chr21.bed",
+   "commit": "cf5a17d90acac5968a480cdf8e32903b1bac566c",
+   "bytes": 167459,
+   "sha256": "bafff85eeeeb8492df58d97f2ceff8624add06130620f103bfa7c3e8b59e694d"
+  },
+  {
+   "variable": "B20_CMRG",
+   "file": "HG002_GRCh38_CMRG_smallvar_v1.00_chr21.vcf.gz",
+   "description": "GIAB challenging medically relevant genes (CMRG) v1.00 small variants, chr21",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "variantbenchmarking",
+   "path": "testdata/hg38/truth/germline/HG002_GRCh38_CMRG_smallvar_v1.00_chr21.vcf.gz",
+   "commit": "cf5a17d90acac5968a480cdf8e32903b1bac566c",
+   "bytes": 9639,
+   "sha256": "969e5d2c3340299e75b2e8ff81e9810a11158258ea48887a73fc53875df44d47"
+  },
+  {
+   "variable": "B20_CMRG_BED",
+   "file": "HG002_GRCh38_CMRG_smallvar_v1.00_chr21.bed",
+   "description": "CMRG v1.00 benchmark regions, chr21",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "variantbenchmarking",
+   "path": "testdata/hg38/truth/germline/HG002_GRCh38_CMRG_smallvar_v1.00_chr21.bed",
+   "commit": "cf5a17d90acac5968a480cdf8e32903b1bac566c",
+   "bytes": 1919,
+   "sha256": "5ecc97ae938e4c827e15e52c343c8c839832074be97fcc359d93eb890474f426"
+  },
+  {
+   "variable": "B21_GRCH37_21",
+   "file": "hg19_chr21.fa",
+   "description": "GRCh37 chr21 (UCSC hg19)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "covid19",
+   "path": "reference/hg19_chr21.fa",
+   "commit": "d7a8e38b2e7ee1dc9a01b217731de45f3e0ad5f0",
+   "bytes": 49092500,
+   "sha256": "33f1357172a6265bb6fb82c7368e7e7efca11c303ca2e6cc25d70f6b44c5821a"
+  },
+  {
+   "variable": "B21_CHM13_21",
+   "file": "chm13v2.0.chr21.fa.gz",
+   "description": "T2T-CHM13 v2.0 chr21",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "nascent",
+   "path": "reference/chm13v2.0.chr21.fa.gz",
+   "commit": "a9010a0c5ff942987cb06f77d09c2b1dbebddb0c",
+   "bytes": 13695234,
+   "sha256": "32775f2b50b49ebf78ad0b07284bce3039749903994da69086bd0ca3e74aafce"
+  },
+  {
+   "variable": "B24_REAL/NA12878",
+   "file": "NA12878.chr21_22.bam",
+   "description": "NA12878 (1000 Genomes, NYGC 2 x 150), reads on chr21:16-17 Mb and chr22 (B24, B25)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/bam/NA12878.chr21_22.bam",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 1106852,
+   "sha256": "4d3171db0f8a2ee152ca18e971e705e56576551a76280686922b995b75cd6f45"
+  },
+  {
+   "variable": "B24_REAL/NA19401",
+   "file": "NA19401.chr21_22.bam",
+   "description": "NA19401 (1000 Genomes, NYGC 2 x 150), reads on chr21:16-17 Mb and chr22 (B24, B25)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/bam/NA19401.chr21_22.bam",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 1077594,
+   "sha256": "c1daa28bc9ec5fe8fc4023a2324289e01310569d90f7d51ce81c74303302e453"
+  },
+  {
+   "variable": "B27_CHR20",
+   "file": "GRCh38_chr20_1_2000000.fasta.gz",
+   "description": "GRCh38 chr20:1-2,000,000 (B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/genome/chr20/sequence/GRCh38_chr20_1_2000000.fasta.gz",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 532805,
+   "sha256": "003aee207e4788f468eb42a60f51ad3dbb3c8043674d863d183ec709a4d2ef95"
+  },
+  {
+   "variable": "B27_1KG/0",
+   "file": "HG00349.chr20_1400000-1500000.bam",
+   "description": "HG00349 (1000 Genomes FIN, low coverage, 2 x 101), chr20:1.40-1.50 Mb (B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/bam/HG00349.chr20_1400000-1500000.bam",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 688595,
+   "sha256": "e33f7f91bce54328671766c054e763e1f4562d406d3042a65ff6621fbd89c161"
+  },
+  {
+   "variable": "B27_1KG/1",
+   "file": "HG00350.chr20_1400000-1500000.bam",
+   "description": "HG00350 (1000 Genomes FIN, low coverage, 2 x 101), chr20:1.40-1.50 Mb (B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/bam/HG00350.chr20_1400000-1500000.bam",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 611690,
+   "sha256": "9bf6ac839ee26fe38a0a99c6ce8b83227a91839d781f3ec860a0192702e17bbf"
+  },
+  {
+   "variable": "B27_1KG/2",
+   "file": "HG00351.chr20_1400000-1500000.bam",
+   "description": "HG00351 (1000 Genomes FIN, low coverage, 2 x 101), chr20:1.40-1.50 Mb (B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/bam/HG00351.chr20_1400000-1500000.bam",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 534040,
+   "sha256": "320f2f4f3f9806ab04fe0e5c1b35cfa6e9c9e29f0c9f51b4f0ea6223c29dcdd9"
+  },
+  {
+   "variable": "B27_1KG/3",
+   "file": "HG00358.chr20_1400000-1500000.bam",
+   "description": "HG00358 (1000 Genomes FIN, low coverage, 2 x 101), chr20:1.40-1.50 Mb (B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/bam/HG00358.chr20_1400000-1500000.bam",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 695850,
+   "sha256": "95cd4423aae69a0a16c51567b860df958f941077ea62531bb1191201c58a7e34"
+  },
+  {
+   "variable": "B27_SYN_NORMAL/1",
+   "file": "test_1.fastq.gz",
+   "description": "nf-core test pairs, normal sample, read 1 (a simulator other than wgsim; B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/fastq/test_1.fastq.gz",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 16013759,
+   "sha256": "bae22d1ab233d9a746d7f6413dbc99f3c4a24b278eba97286940b3460f4dac97"
+  },
+  {
+   "variable": "B27_SYN_NORMAL/2",
+   "file": "test_2.fastq.gz",
+   "description": "nf-core test pairs, normal sample, read 2 (a simulator other than wgsim; B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/fastq/test_2.fastq.gz",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 16698858,
+   "sha256": "d89ff7b7009e29c31f7722646dfec7fe6dd1ac90c2a82e631e59685065c9dddf"
+  },
+  {
+   "variable": "B27_SYN_TUMOR/1",
+   "file": "test2_1.fastq.gz",
+   "description": "nf-core test pairs, tumor sample, read 1 (a simulator other than wgsim; B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/fastq/test2_1.fastq.gz",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 16579912,
+   "sha256": "93b4d38834f6cd6c045f89a88a674618aa33c9ca52da1360bdea17c6f971cf8a"
+  },
+  {
+   "variable": "B27_SYN_TUMOR/2",
+   "file": "test2_2.fastq.gz",
+   "description": "nf-core test pairs, tumor sample, read 2 (a simulator other than wgsim; B27)",
+   "repository": "https://github.com/nf-core/test-datasets",
+   "branch": "modules",
+   "path": "data/genomics/homo_sapiens/illumina/fastq/test2_2.fastq.gz",
+   "commit": "56591d0269db196203af3b0cb2191da22384d24a",
+   "bytes": 17421020,
+   "sha256": "4c20267ace1585db77984a98308361a0565916444867ab8ab5e9956d3e09df49"
+  }
+ ]
+}

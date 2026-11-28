@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use gl1-seq, please cite it as below."
+type: software
+title: "gl1-seq: verifiable, versioned biological sequences"
+abstract: >-
+  One content identifier for every DNA, RNA, protein or text sequence, the same in every program
+  and inside an EVM contract; git for sequences at base resolution (commits, branches, diff,
+  three-way merge, liftover, provenance); range proofs; certificates of how a sequence was made from
+  others; and certified reuse of results computed from a sequence that has changed.
+version: "5.11.21"
+date-released: "2026-11-28"
+license: Apache-2.0
+repository-code: "https://github.com/bioinformatics-company/gl1-seq"
+url: "https://gl1-seq.com"
+keywords:
+  - bioinformatics
+  - genomics
+  - sequence identifiers
+  - version control
+  - refget
+  - GA4GH seqcol
+  - verifiable computation
+  - provenance
+authors:
+  - name: "Bioinformatics LLC"
+  - name: "Decentralized Science Labs LLC"

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gl1-seq Genome</title>
+<link rel="stylesheet" href="src/app.css">
+</head>
+<body>
+<!-- development entry: serve the repository root (python3 -I genome/serve.py) and open /genome/ui/ -->
+<div id="gsq-genome"></div>
+<script type="module">
+  import { mount } from "./src/app.mjs";
+  mount(document.getElementById("gsq-genome"));
+</script>
+</body>
+</html>

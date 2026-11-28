@@ -1,0 +1,25 @@
+[package]
+name = "gl1seq"
+version = "5.8.0"
+edition = "2021"
+description = "gl1-seq 5 engine: certified reuse of read alignments and variant calls across reference updates"
+license = "Apache-2.0"
+publish = false
+
+# No dependencies: the engine uses the Rust standard library only.
+[dependencies]
+
+[[bin]]
+name = "gl1seq"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
+panic = "unwind"
+incremental = false
+
+[profile.test]
+opt-level = 2

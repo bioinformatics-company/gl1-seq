@@ -1,0 +1,110 @@
+{
+ "grch37_to_grch38_chr22": {
+  "grch37": {
+   "n": 51304566,
+   "N": 16410021,
+   "leaves": 9679,
+   "id": "0xfb3930d71e7884008cea0cda017aced0a293956ebcdcd493b2f45a18ec0c05b7"
+  },
+  "grch38": {
+   "n": 50818468,
+   "N": 13746483,
+   "leaves": 10060,
+   "id": "0xff62f9f60bb7d4afb87dae74ba21e6600bac2d5f9f654b06a50f0e649e329b9b",
+   "object_bytes": 9828722
+  },
+  "shared_leaf_bases": 44103102,
+  "shared_leaf_bases_nonN": 30717374,
+  "grch38_nonN": 37071985,
+  "pieces": 4279,
+  "ref_pieces": 2299,
+  "literal_pieces": 1980,
+  "bases_from_grch37": 47346613,
+  "anchor_leaves": 7809,
+  "blocks": 333,
+  "bridged": 283,
+  "bridge_edits": 2229,
+  "literal_bases": 3471855,
+  "n_bases_by_reference": 13593832,
+  "splice_new_objects": 1708,
+  "splice_objects_read": 914,
+  "certificate_object_bytes": 2906172,
+  "certificate_binary_bytes": 6410098,
+  "certificate_compact_bytes": 2026713,
+  "certificate_objects": 2524,
+  "build_s": 14.03685748099997,
+  "table_s": 2.6366372809989116,
+  "splice_s": 0.6760062249995826,
+  "certify_s": 1.2429004639998311,
+  "verify_s": 0.6854364200007694,
+  "symbols_compared": 15667917,
+  "walk_steps": 21834,
+  "certified_map": {
+   "grch37_nonN": 34894545,
+   "grch37_nonN_with_certified_image": 33599964,
+   "probes_100bp": 10000,
+   "probes_one_image": 9564,
+   "probes_several_images": 1,
+   "probes_no_strict_image": 435,
+   "probe_content_mismatches": 0,
+   "map_s": 0.726529682000546,
+   "lift_10000_s": 0.012394700999720953,
+   "chain_file": {
+    "chains": 58,
+    "blocks": 2299,
+    "bytes": 23107,
+    "seconds": 0.0021015019992773887
+   }
+  }
+ },
+ "structural_variants_chr21": {
+  "events": 40,
+  "event_sizes": {
+   "translocation": {
+    "count": 10,
+    "median": 11326.5
+   },
+   "insertion": {
+    "count": 1,
+    "median": 9080
+   },
+   "inversion": {
+    "count": 1,
+    "median": 1355
+   },
+   "deletion": {
+    "count": 17,
+    "median": 58673
+   },
+   "duplication": {
+    "count": 11,
+    "median": 30400
+   }
+  },
+  "pieces": 85,
+  "literal_bases": 10435,
+  "new_n": 44832501,
+  "splice_new_objects": 173,
+  "splice_objects_read": 226,
+  "splice_s": 0.046736514999793144,
+  "certificate_object_bytes": 379215,
+  "certificate_binary_bytes": 391213,
+  "certificate_compact_bytes": 240326,
+  "certificate_bytes_without_literals": 379215,
+  "certificate_objects": 320,
+  "symbols_compared": 962553,
+  "walk_steps": 2521,
+  "bases_copied": 44822066,
+  "certify_s": 0.03678183900046861,
+  "verify_s": 0.03620263399898249,
+  "liftover": {
+   "segments": 350,
+   "deleted": 20,
+   "one_image": 313,
+   "two_images": 17,
+   "split_by_breakpoint": 0,
+   "content_mismatch": 0
+  },
+  "rebuild_objects_bytes": 9756044
+ }
+}

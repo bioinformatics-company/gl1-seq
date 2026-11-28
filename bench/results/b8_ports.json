@@ -1,0 +1,43 @@
+{
+ "input": "hs38DH chr21, decompressed FASTA",
+ "fasta_mb": 47.6,
+ "runs": 3,
+ "rows": [
+  {
+   "implementation": "Python (reference)",
+   "seconds": 5.89,
+   "same_ids": true,
+   "mb_per_s": 8.1
+  },
+  {
+   "implementation": "Go",
+   "seconds": 0.85,
+   "same_ids": true,
+   "mb_per_s": 56.1
+  },
+  {
+   "implementation": "C++17",
+   "seconds": 0.87,
+   "same_ids": true,
+   "mb_per_s": 54.8
+  },
+  {
+   "implementation": "JavaScript (Chromium)",
+   "seconds": 2.53,
+   "same_ids": true,
+   "mb_per_s": 18.8
+  }
+ ],
+ "reference": [
+  {
+   "name": "chr21",
+   "n": 46709983,
+   "seq": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+   "mask": "0x207fdf9e008a3e14b0cb7593d4921c001d93616d1ec57057b27f0549f4dca2b7",
+   "view": "0x2ec1ea9d8918e204897ca567144540d84f75998bddcca2137d43655409784651"
+  },
+  {
+   "assembly": "0xa03a26d7e7f74c1e76b167ebe5d7ca169bbb5afea2f7f48939a2eda6a5b3644d"
+  }
+ ]
+}

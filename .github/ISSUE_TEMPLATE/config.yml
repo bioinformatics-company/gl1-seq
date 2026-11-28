@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/bioinformatics-company/gl1-seq/security/advisories/new
+    about: Privately, as SECURITY.md describes.
+  - name: Questions and discussion
+    url: https://github.com/bioinformatics-company/gl1-seq/discussions
+    about: Using gl1-seq, ideas and results.

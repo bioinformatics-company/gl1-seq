@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<script type="module">
+// Headless check of the comparison across genomes (src/cohort.mjs, src/cohort_ui.mjs, Model.regionEdits)
+// against gl1seq/genome/cohort.py and compare.py: genome/ui/check.py serves a pack and
+// /cohort_expected.json, what Python computes (the designed transcript of tests/test_genome_cohort.py
+// on both strands: every single-variant case, two cohorts with their alignments and exports; every
+// gene of the pack compared across all its genomes). Results go to document.title as JSON.
+import { PackSource } from "../src/sources.mjs";
+import { Model, editsTouching } from "../src/genome.mjs";
+import * as C from "../src/cohort.mjs";
+import { compareGene } from "../src/cohort_ui.mjs";
+
+const q = new URLSearchParams(location.search);
+const out = { ok: false, checks: {}, mismatches: [] };
+const codes = (s) => Uint8Array.from(s, (c) => C.NUC.indexOf(c));
+const edit = (e) => ({ pos: e.pos, del: e.del, ins: codes(e.ins) });
+function sortKeys(x) {
+  if (Array.isArray(x)) return x.map(sortKeys);
+  if (x && typeof x === "object") return Object.fromEntries(Object.keys(x).sort().map((k) => [k, sortKeys(x[k])]));
+  return x;
+}
+const same = (a, b) => JSON.stringify(sortKeys(a)) === JSON.stringify(sortKeys(b));
+function firstDiff(a, b, path = "") {
+  if (same(a, b)) return null;
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = firstDiff(a[k], b[k], path + "." + k); if (d) return d; }
+  }
+  return `${path}: ${JSON.stringify(a)?.slice(0, 160)} / Python ${JSON.stringify(b)?.slice(0, 160)}`;
+}
+function textDiff(a, b) {
+  const x = a.split("\n"), y = b.split("\n");
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) return `line ${i + 1}: ${JSON.stringify(x[i])} / Python ${JSON.stringify(y[i])}`;
+  return null;
+}
+function exportsOf(r, aln) {
+  const e = { tsv: C.tsv(r), vcf: C.vcf(r, r.assembly ? r.assembly.name : "", r.reference_length || null) };
+  if (r.transcript.coding) Object.assign(e, { fasta: C.fasta(r), aln: C.alignedFasta(r, aln), clustal: C.clustal(r, aln) });
+  return e;
+}
+try {
+  const want = await (await fetch(q.get("expected") || "/cohort_expected.json")).json();
+  // the designed transcript, both strands
+  const D = want.designed;
+  const N = D.seq.length;
+  const refs = { plus: new C.Ref(codes(D.seq), 0, N), minus: new C.Ref(C.rc(codes(D.seq)), 0, N) };
+  const genes = { plus: D.plus, minus: D.minus };
+  const maps = { plus: new C.TxMap(D.plus, D.plus.transcripts[0]), minus: new C.TxMap(D.minus, D.minus.transcripts[0]) };
+  let cases = 0;
+  for (const c of D.cases) {
+    for (const s of ["plus", "minus"]) {
+      const got = C.annotate(refs[s], maps[s], edit(c[s]));
+      cases++;
+      const d = firstDiff(got, c["want_" + s]);
+      if (d) out.mismatches.push(`designed ${c.name} (${s}): ${d}`);
+    }
+    const hg = C.hgvsG(refs.plus, "chrT", edit(c.plus));
+    if (hg !== c.hgvs_g) out.mismatches.push(`designed ${c.name}: ${hg}, Python ${c.hgvs_g}`);
+    if (!same(C.vcfAlleles(refs.plus, edit(c.plus)), c.vcf)) out.mismatches.push(`designed ${c.name}: VCF alleles differ`);
+  }
+  out.checks.cases = cases;
+  let cohorts = 0, exportsSame = 0;
+  for (const co of D.cohorts) {
+    const g = genes[co.strand], t = g.transcripts[0];
+    const haps = co.haps.map((h) => ({ genome: h.genome, hap: h.hap, ploidy: h.ploidy, edits: h.edits.map(edit) }));
+    const r = C.analyse(refs[co.strand], g, t, haps, "chrT", "exons", C.REGION_FLANK, D.seq ? "MAEKKWLRDDSQGTVPELIFGNYHADMCRSVLGPTDLANVQ" : null);
+    cohorts++;
+    const d = firstDiff(C.publicResult(r), co.result);
+    if (d) out.mismatches.push(`designed ${co.label} (${co.strand}): ${d}`);
+    const aln = C.alignment(r);
+    const da = firstDiff(aln, co.alignment);
+    if (da) out.mismatches.push(`designed ${co.label} (${co.strand}) alignment: ${da}`);
+    const ex = exportsOf(r, aln);
+    for (const [k, v] of Object.entries(co.exports)) {
+      const dt = textDiff(ex[k], v);
+      if (dt) out.mismatches.push(`designed ${co.label} (${co.strand}) ${k}: ${dt}`); else exportsSame++;
+    }
+  }
+  out.checks.cohorts = cohorts;
+  // every gene of each pack across all its genomes, read by region as the page reads it
+  let packGenes = 0, regionSame = 0;
+  for (const [packName, wantGenes] of Object.entries(want.packs)) {
+  const src = await PackSource.fromUrl("/" + packName);
+  const m = await new Model(src).open();
+  for (const [sym, w] of Object.entries(wantGenes)) {
+    const layer = await m.genes(w.chrom);
+    const g = layer.find((x) => x.symbol === sym);
+    const t = g.transcripts.find((x) => x.id === w.transcript);
+    const r = await compareGene(m, w.chrom, g, t, m.genomes);
+    delete r.read;
+    packGenes++;
+    const d = firstDiff(C.publicResult(r), w.result);
+    if (d) out.mismatches.push(`${packName} ${sym}: ${d}`);
+    if (w.alignment) { const da = firstDiff(r._alignment, w.alignment); if (da) out.mismatches.push(`${sym} alignment: ${da}`); }
+    const ex = exportsOf(r, r._alignment);
+    for (const [k, v] of Object.entries(w.exports)) {
+      const dt = textDiff(ex[k], v);
+      if (dt) out.mismatches.push(`${sym} ${k}: ${dt}`); else exportsSame++;
+    }
+    // region reads against the whole deltas cut to the same region
+    const ivs = C.regionOf(g, t);
+    const lo = Math.min(...ivs.map(([s]) => s)), hi = Math.max(...ivs.map(([, e]) => e));
+    for (const gm of m.genomes) for (const e of await m.entries(gm, w.chrom)) {
+      const a = await m.regionEdits(e, lo, hi);
+      const b = editsTouching(await m.edits(gm, e), lo, hi);
+      if (!same(a.map((x) => [x.pos, x.del, Array.from(x.ins)]), b.map((x) => [x.pos, x.del, Array.from(x.ins)]))) out.mismatches.push(`${sym} ${gm.name}/${e.hap}: region edits differ from the whole delta's`);
+      else regionSame++;
+    }
+  }
+  }
+  out.checks.packGenes = packGenes;
+  out.checks.exports = exportsSame;
+  out.checks.regionReads = regionSame;
+  out.ok = out.mismatches.length === 0 && cases > 0 && packGenes > 0;
+} catch (e) {
+  out.error = String(e && e.stack || e);
+}
+document.title = JSON.stringify(out);
+</script>

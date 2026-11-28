@@ -1,0 +1,83 @@
+{
+ "edits_per_size": 60,
+ "rows": [
+  {
+   "mb": 1,
+   "n": 1000000,
+   "leaves": 262,
+   "depth": 2,
+   "build_s": 0.3848340240001562,
+   "splice_ms_median": 1.0844805001397617,
+   "splice_ms_p90": 6.83144300001004,
+   "list_editor_ms_median": 0.9171389997391088,
+   "list_editor_ms_p90": 5.057304000729346,
+   "objects_read_mean": 6.116666666666666,
+   "objects_written_mean": 3.25
+  },
+  {
+   "mb": 4,
+   "n": 4000000,
+   "leaves": 978,
+   "depth": 3,
+   "build_s": 0.8693460720005532,
+   "splice_ms_median": 1.2695964996964904,
+   "splice_ms_p90": 2.2491580002679257,
+   "list_editor_ms_median": 1.0914545005107357,
+   "list_editor_ms_p90": 1.606594000804762,
+   "objects_read_mean": 8.05,
+   "objects_written_mean": 4.133333333333334
+  },
+  {
+   "mb": 16,
+   "n": 16000000,
+   "leaves": 3917,
+   "depth": 3,
+   "build_s": 4.2412981389998095,
+   "splice_ms_median": 1.9149599997945188,
+   "splice_ms_p90": 7.065881999551493,
+   "list_editor_ms_median": 2.017839499785623,
+   "list_editor_ms_p90": 6.7280680004842,
+   "objects_read_mean": 8.9,
+   "objects_written_mean": 4.2
+  },
+  {
+   "mb": 64,
+   "n": 64000000,
+   "leaves": 15738,
+   "depth": 4,
+   "build_s": 17.745554512000126,
+   "splice_ms_median": 2.040266000221891,
+   "splice_ms_p90": 6.267429000217817,
+   "list_editor_ms_median": 4.988791500181833,
+   "list_editor_ms_p90": 11.10339099977864,
+   "objects_read_mean": 11.983333333333333,
+   "objects_written_mean": 5.283333333333333
+  },
+  {
+   "mb": 256,
+   "n": 256000000,
+   "leaves": 62683,
+   "depth": 4,
+   "build_s": 75.09902967399921,
+   "splice_ms_median": 6.389380499967956,
+   "splice_ms_p90": 10.080353000375908,
+   "list_editor_ms_median": 25.418676500066795,
+   "list_editor_ms_p90": 39.482784000028914,
+   "objects_read_mean": 12.1,
+   "objects_written_mean": 5.383333333333334
+  },
+  {
+   "mb": 1024,
+   "n": 1024000000,
+   "leaves": 250346,
+   "depth": 5,
+   "build_s": 277.7493670949998,
+   "splice_ms_median": 3.1359290005639195,
+   "splice_ms_p90": 11.35478600008355,
+   "list_editor_ms_median": 79.59122500005833,
+   "list_editor_ms_p90": 126.64443599987862,
+   "objects_read_mean": 14.35,
+   "objects_written_mean": 6.316666666666666
+  }
+ ]
+}

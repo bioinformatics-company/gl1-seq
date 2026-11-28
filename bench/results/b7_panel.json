@@ -1,0 +1,281 @@
+{
+ "panel": {
+  "file": "1000GP.chr21.noNA12878.s.bcf",
+  "file bytes (BCF: every haplotype's genotypes, with annotations)": 1897634,
+  "samples": 3199,
+  "haplotypes": 6398,
+  "sites": 4719,
+  "region (0-based, end-exclusive)": [
+   16600000,
+   16800000
+  ],
+  "reference N bases": 0,
+  "parse seconds": 0.2,
+  "allele filtering": {
+   "skipped (overlap or contact)": 24169
+  }
+ },
+ "real phased haplotypes": {
+  "haplotypes": 6398,
+  "variants per haplotype (mean)": 264.6,
+  "shared non-N bases with the reference %: v3 leaves (mean)": 14.1,
+  "shared non-N bases with the reference %: 1 kb fixed chunks (mean)": 39.92,
+  "growth": [
+   {
+    "haplotypes": 1,
+    "distinct haplotype sequences": 1,
+    "cumulative new bytes: v3 leaves": 38692,
+    "cumulative new bytes: v3 nodes": 2215,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 24929,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 8605,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 6400,
+    "cumulative new bytes: deltas": 2521
+   },
+   {
+    "haplotypes": 2,
+    "distinct haplotype sequences": 2,
+    "cumulative new bytes: v3 leaves": 80277,
+    "cumulative new bytes: v3 nodes": 4550,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 50629,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 16724,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 12800,
+    "cumulative new bytes: deltas": 6698
+   },
+   {
+    "haplotypes": 5,
+    "distinct haplotype sequences": 5,
+    "cumulative new bytes: v3 leaves": 124180,
+    "cumulative new bytes: v3 nodes": 11029,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 60652,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 35593,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 32000,
+    "cumulative new bytes: deltas": 16545
+   },
+   {
+    "haplotypes": 10,
+    "distinct haplotype sequences": 10,
+    "cumulative new bytes: v3 leaves": 185564,
+    "cumulative new bytes: v3 nodes": 21378,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 81469,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 62713,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 64000,
+    "cumulative new bytes: deltas": 33177
+   },
+   {
+    "haplotypes": 20,
+    "distinct haplotype sequences": 20,
+    "cumulative new bytes: v3 leaves": 259306,
+    "cumulative new bytes: v3 nodes": 40917,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 96889,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 105567,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 128000,
+    "cumulative new bytes: deltas": 70373
+   },
+   {
+    "haplotypes": 50,
+    "distinct haplotype sequences": 48,
+    "cumulative new bytes: v3 leaves": 439589,
+    "cumulative new bytes: v3 nodes": 90728,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 119248,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 222805,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 307200,
+    "cumulative new bytes: deltas": 165836
+   },
+   {
+    "haplotypes": 100,
+    "distinct haplotype sequences": 94,
+    "cumulative new bytes: v3 leaves": 632640,
+    "cumulative new bytes: v3 nodes": 166899,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 152144,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 380425,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 601600,
+    "cumulative new bytes: deltas": 333103
+   },
+   {
+    "haplotypes": 200,
+    "distinct haplotype sequences": 187,
+    "cumulative new bytes: v3 leaves": 990065,
+    "cumulative new bytes: v3 nodes": 322054,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 214338,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 703692,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 1196800,
+    "cumulative new bytes: deltas": 669664
+   },
+   {
+    "haplotypes": 500,
+    "distinct haplotype sequences": 412,
+    "cumulative new bytes: v3 leaves": 1624585,
+    "cumulative new bytes: v3 nodes": 658604,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 323049,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 1347512,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 2636800,
+    "cumulative new bytes: deltas": 1772574
+   },
+   {
+    "haplotypes": 1000,
+    "distinct haplotype sequences": 788,
+    "cumulative new bytes: v3 leaves": 3085076,
+    "cumulative new bytes: v3 nodes": 1257142,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 581334,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 2501039,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 5043200,
+    "cumulative new bytes: deltas": 3600150
+   },
+   {
+    "haplotypes": 2000,
+    "distinct haplotype sequences": 1537,
+    "cumulative new bytes: v3 leaves": 4966285,
+    "cumulative new bytes: v3 nodes": 2277631,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 835764,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 4408650,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 9836800,
+    "cumulative new bytes: deltas": 7081425
+   },
+   {
+    "haplotypes": 4000,
+    "distinct haplotype sequences": 3143,
+    "cumulative new bytes: v3 leaves": 9317430,
+    "cumulative new bytes: v3 nodes": 4582251,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 1291425,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 8858496,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 20115200,
+    "cumulative new bytes: deltas": 14661122
+   },
+   {
+    "haplotypes": 6398,
+    "distinct haplotype sequences": 5062,
+    "cumulative new bytes: v3 leaves": 12563825,
+    "cumulative new bytes: v3 nodes": 7131665,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 1562046,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 13124112,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 32396800,
+    "cumulative new bytes: deltas": 23388406
+   }
+  ]
+ },
+ "first 1000 real haplotypes": {
+  "haplotypes": 1000,
+  "distinct haplotype sequences": 788,
+  "cumulative new bytes: v3 leaves": 3085076,
+  "cumulative new bytes: v3 nodes": 1257142,
+  "cumulative new bytes: 1 kb chunks (same leaf codec)": 581334,
+  "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 2501039,
+  "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 5043200,
+  "cumulative new bytes: deltas": 3600150
+ },
+ "1000 haplotypes with independent sites": {
+  "haplotypes": 1000,
+  "variants per haplotype (mean)": 266.7,
+  "shared non-N bases with the reference %: v3 leaves (mean)": 5.94,
+  "shared non-N bases with the reference %: 1 kb fixed chunks (mean)": 33.08,
+  "growth": [
+   {
+    "haplotypes": 1,
+    "distinct haplotype sequences": 1,
+    "cumulative new bytes: v3 leaves": 48849,
+    "cumulative new bytes: v3 nodes": 2338,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 33667,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 8562,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 6400,
+    "cumulative new bytes: deltas": 3529
+   },
+   {
+    "haplotypes": 2,
+    "distinct haplotype sequences": 2,
+    "cumulative new bytes: v3 leaves": 95727,
+    "cumulative new bytes: v3 nodes": 4427,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 60909,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 16909,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 12800,
+    "cumulative new bytes: deltas": 7496
+   },
+   {
+    "haplotypes": 5,
+    "distinct haplotype sequences": 5,
+    "cumulative new bytes: v3 leaves": 232537,
+    "cumulative new bytes: v3 nodes": 11235,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 124388,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 42466,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 32000,
+    "cumulative new bytes: deltas": 18648
+   },
+   {
+    "haplotypes": 10,
+    "distinct haplotype sequences": 10,
+    "cumulative new bytes: v3 leaves": 447743,
+    "cumulative new bytes: v3 nodes": 22719,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 203287,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 84588,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 64000,
+    "cumulative new bytes: deltas": 37465
+   },
+   {
+    "haplotypes": 20,
+    "distinct haplotype sequences": 20,
+    "cumulative new bytes: v3 leaves": 861213,
+    "cumulative new bytes: v3 nodes": 45426,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 321250,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 169314,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 128000,
+    "cumulative new bytes: deltas": 74966
+   },
+   {
+    "haplotypes": 50,
+    "distinct haplotype sequences": 50,
+    "cumulative new bytes: v3 leaves": 2004320,
+    "cumulative new bytes: v3 nodes": 114474,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 561802,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 420936,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 320000,
+    "cumulative new bytes: deltas": 187008
+   },
+   {
+    "haplotypes": 100,
+    "distinct haplotype sequences": 100,
+    "cumulative new bytes: v3 leaves": 3783744,
+    "cumulative new bytes: v3 nodes": 228472,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 850413,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 837219,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 640000,
+    "cumulative new bytes: deltas": 374632
+   },
+   {
+    "haplotypes": 200,
+    "distinct haplotype sequences": 200,
+    "cumulative new bytes: v3 leaves": 7138950,
+    "cumulative new bytes: v3 nodes": 457102,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 1265211,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 1671010,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 1280000,
+    "cumulative new bytes: deltas": 746554
+   },
+   {
+    "haplotypes": 500,
+    "distinct haplotype sequences": 500,
+    "cumulative new bytes: v3 leaves": 16394865,
+    "cumulative new bytes: v3 nodes": 1142907,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 2083242,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 4155043,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 3200000,
+    "cumulative new bytes: deltas": 1864972
+   },
+   {
+    "haplotypes": 1000,
+    "distinct haplotype sequences": 1000,
+    "cumulative new bytes: v3 leaves": 30539689,
+    "cumulative new bytes: v3 nodes": 2285914,
+    "cumulative new bytes: 1 kb chunks (same leaf codec)": 2939566,
+    "cumulative new bytes: 1 kb chunk index nodes (content-defined tree over chunk hashes)": 8272269,
+    "cumulative new bytes: 1 kb chunk manifests (flat, 32-byte hashes)": 6400000,
+    "cumulative new bytes: deltas": 3731368
+   }
+  ]
+ },
+ "independent allele filtering": {
+  "skipped (overlap or contact)": 2311
+ },
+ "zstd -19 --long, 1000 real haplotypes: bytes beyond the reference": 60476,
+ "zstd seconds (real)": 6.2,
+ "zstd -19 --long, 1000 independent haplotypes: bytes beyond the reference": 440751,
+ "zstd seconds (independent)": 9.7
+}

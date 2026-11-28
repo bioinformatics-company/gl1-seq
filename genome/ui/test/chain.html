@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<script type="module">
+// Headless check of how the genome browser reads a chain through an endpoint that fails and hangs
+// (genome/ui/check.py runs it against a revm node told to fail some requests and hold others):
+// ?rpc=URL&registry=0x..&hedge=MS&timeout=MS&parallel=N. It opens the registry, reads the first
+// sequence whole and the first genome's first haplotype of it, rebuilds that haplotype and compares
+// its id with the one recorded on chain. Results go to document.title as JSON.
+import { ChainSource } from "../src/sources.mjs";
+import { Model, applyEdits } from "../src/genome.mjs";
+import { buildTree, toHex } from "../../../ports/js/gsq.mjs";
+
+const q = new URLSearchParams(location.search);
+const out = { ok: false };
+try {
+  const src = new ChainSource(q.get("rpc"), q.get("registry"), {
+    hedgeMs: Number(q.get("hedge") || 2000), timeoutMs: Number(q.get("timeout") || 30000), parallel: Number(q.get("parallel") || 8) });
+  const m = await new Model(src).open();
+  const chrom = m.members[0].name;
+  const full = await m.fullSequence(chrom);
+  const g = m.genomes[0];
+  const e = (await m.manifest(g)).find((x) => x.name === chrom);
+  const hap = applyEdits(full, await m.edits(g, e));
+  const id = toHex(buildTree(hap, "dna", { objects: false }).id);
+  out.rebuilt = { chrom, genome: g.name, hap: e.hap, id, recorded: e.resultId, equal: id === e.resultId };
+  out.stats = { ...src.stats };
+  out.ok = out.rebuilt.equal;
+} catch (e) {
+  out.error = String(e && e.stack || e);
+}
+document.title = JSON.stringify(out);
+</script>

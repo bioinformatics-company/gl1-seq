@@ -1,0 +1,1558 @@
+{
+ "rates_default": {
+  "map_per_pair": 0.000114,
+  "classify_per_pair": 2.7e-05,
+  "identify_per_base": 1.14e-07,
+  "zone_per_symbol": 1.6e-06,
+  "merge_per_pair": 5.4e-06,
+  "call_per_base": 4.5e-06,
+  "region_call_per_base": 4.5e-06,
+  "region_call_per_region": 0.004,
+  "count_per_base": 2.6e-07,
+  "touched_per_symbol": 1e-06,
+  "check_per_record": 5e-05,
+  "compute_per_record": 2e-05
+ },
+ "alignment": {
+  "cases": [
+   {
+    "case": "B20 five masks, simulated",
+    "pairs": 1965868,
+    "old_map_s": 220.60141260900127,
+    "rates": {
+     "map_per_pair": 0.00011221578081997432,
+     "classify_per_pair": 2.657742177315181e-05,
+     "zone_per_symbol": 1.574958327297885e-06,
+     "merge_per_pair": 5.315484354630363e-06
+    },
+    "reuse": {
+     "classify_s": 55.309512970998185,
+     "remap_s": 54.47493419099919,
+     "merge_s": 36.45293983800366,
+     "pairs_reused": 1411258,
+     "pairs_remapped": 554610,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 62.1472999730031,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 9.692161111997848,
+     "block_set_s": 1.2522404090050259,
+     "sample_s": 8.433480332998442,
+     "pairs_estimated": 1973568,
+     "zone_symbols": 791154,
+     "predicted_reuse_s": 121.51235219906756,
+     "predicted_full_s": 221.46547412131508,
+     "sample": {
+      "sampled": 19628,
+      "to_remap": 5449,
+      "n": 19628,
+      "fraction": 0.2776136132056246,
+      "low": 0.271392561412551,
+      "high": 0.2839216990692573,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1965868,
+      "reused": 1411258,
+      "to_remap": 554610
+     }
+    },
+    "full_s": 210.444843932004,
+    "reuse_s": 146.23738700000104,
+    "planned_s": 153.07517400200595,
+    "oracle_s": 146.23738700000104,
+    "regret_s": 6.837787002004916,
+    "reuse_loses": false
+   },
+   {
+    "case": "B24 U2AF1 correction, simulated",
+    "pairs": 1965868,
+    "old_map_s": 220.60141260900127,
+    "rates": {
+     "map_per_pair": 0.00011221578081997432,
+     "classify_per_pair": 2.657742177315181e-05,
+     "zone_per_symbol": 1.574958327297885e-06,
+     "merge_per_pair": 5.315484354630363e-06
+    },
+    "reuse": {
+     "classify_s": 44.56415857400134,
+     "remap_s": 47.11093057799735,
+     "merge_s": 36.09040873699996,
+     "pairs_reused": 1537414,
+     "pairs_remapped": 428454,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 52.79141479799728,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 8.238853716000449,
+     "block_set_s": 0.16737459400610533,
+     "sample_s": 8.06453597899963,
+     "pairs_estimated": 1973568,
+     "zone_symbols": 156964,
+     "predicted_reuse_s": 109.26938671348273,
+     "predicted_full_s": 221.46547412131508,
+     "sample": {
+      "sampled": 19578,
+      "to_remap": 4299,
+      "n": 19578,
+      "fraction": 0.21958320563898254,
+      "low": 0.21383977098333076,
+      "high": 0.22543666561086576,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1965868,
+      "reused": 1537414,
+      "to_remap": 428454
+     }
+    },
+    "full_s": 208.3261903800012,
+    "reuse_s": 127.76549788899865,
+    "planned_s": 135.9927541129946,
+    "oracle_s": 127.76549788899865,
+    "regret_s": 8.227256223995937,
+    "reuse_loses": false
+   },
+   {
+    "case": "B24 point corrections, simulated",
+    "pairs": 1965868,
+    "old_map_s": 220.60141260900127,
+    "rates": {
+     "map_per_pair": 0.00011221578081997432,
+     "classify_per_pair": 2.657742177315181e-05,
+     "zone_per_symbol": 1.574958327297885e-06,
+     "merge_per_pair": 5.315484354630363e-06
+    },
+    "reuse": {
+     "classify_s": 62.05382431999897,
+     "remap_s": 187.52507171699835,
+     "merge_s": 29.732285984995542,
+     "pairs_reused": 1026501,
+     "pairs_remapped": 939367,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 75.66971437499888,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 13.213049133999448,
+     "block_set_s": 3.8816463010007283,
+     "sample_s": 9.322415788999933,
+     "pairs_estimated": 1973568,
+     "zone_symbols": 3850572,
+     "predicted_reuse_s": 164.96167983822033,
+     "predicted_full_s": 221.46547412131508,
+     "sample": {
+      "sampled": 19646,
+      "to_remap": 9500,
+      "n": 19646,
+      "fraction": 0.4835589941972921,
+      "low": 0.47657487158152134,
+      "high": 0.49054954533998707,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1965868,
+      "reused": 1026501,
+      "to_remap": 939367
+     }
+    },
+    "full_s": 211.7331830769981,
+    "reuse_s": 279.31118202199286,
+    "planned_s": 292.9270720769928,
+    "oracle_s": 211.7331830769981,
+    "regret_s": 81.19388899999467,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 major alleles, simulated",
+    "pairs": 1965868,
+    "old_map_s": 220.60141260900127,
+    "rates": {
+     "map_per_pair": 0.00011221578081997432,
+     "classify_per_pair": 2.657742177315181e-05,
+     "zone_per_symbol": 1.574958327297885e-06,
+     "merge_per_pair": 5.315484354630363e-06
+    },
+    "reuse": {
+     "classify_s": 144.5173944010021,
+     "remap_s": 133.74294406200352,
+     "merge_s": 29.116428259003442,
+     "pairs_reused": 321423,
+     "pairs_remapped": 1644445,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 75.26107862899516,
+     "choice": "recompute",
+     "stage": "sample",
+     "applied": true,
+     "decision_s": 50.876747119000356,
+     "block_set_s": 40.405283056999906,
+     "sample_s": 10.379879056999926,
+     "pairs_estimated": 1973568,
+     "zone_symbols": 26227707,
+     "predicted_reuse_s": 239.58470219682647,
+     "predicted_full_s": 221.46547412131508,
+     "sample": {
+      "sampled": 19799,
+      "to_remap": 16577,
+      "n": 19799,
+      "fraction": 0.8372645083085004,
+      "low": 0.8320574617644616,
+      "high": 0.8423407013759232,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1965868,
+      "reused": 0,
+      "to_remap": 1965868
+     }
+    },
+    "full_s": 206.0236854169998,
+    "reuse_s": 307.37676672200905,
+    "planned_s": 281.28476404599496,
+    "oracle_s": 206.0236854169998,
+    "regret_s": 75.26107862899516,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 U2AF1 correction, NA12878",
+    "pairs": 4693,
+    "old_map_s": 0.7168591009976808,
+    "rates": {
+     "map_per_pair": 0.00015275071404169632,
+     "classify_per_pair": 3.617780069408597e-05,
+     "zone_per_symbol": 2.1438696707606498e-06,
+     "merge_per_pair": 7.2355601388171935e-06
+    },
+    "reuse": {
+     "classify_s": 1.092030594998505,
+     "remap_s": 0.43023561099835206,
+     "merge_s": 0.29806281200581,
+     "pairs_reused": 3989,
+     "pairs_remapped": 704,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 1.1127249330020277,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 0.24191430999781005,
+     "block_set_s": 0.1656114650031668,
+     "sample_s": 0.07324558500113199,
+     "pairs_estimated": 4693,
+     "zone_symbols": 156964,
+     "predicted_reuse_s": 0.30507967341022235,
+     "predicted_full_s": 0.7168591009976808,
+     "sample": {
+      "sampled": 1934,
+      "to_remap": 287,
+      "n": 1934,
+      "fraction": 0.1483971044467425,
+      "low": 0.13325070710531078,
+      "high": 0.16493754522656195,
+      "fraction_sampled": 0.42616663115278075
+     },
+     "counters": {
+      "pairs": 4693,
+      "reused": 3989,
+      "to_remap": 704
+     }
+    },
+    "full_s": 0.49507147599797463,
+    "reuse_s": 1.820329018002667,
+    "planned_s": 1.8410233560061897,
+    "oracle_s": 0.49507147599797463,
+    "regret_s": 1.345951880008215,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 point corrections, NA12878",
+    "pairs": 4693,
+    "old_map_s": 0.7168591009976808,
+    "rates": {
+     "map_per_pair": 0.00015275071404169632,
+     "classify_per_pair": 3.617780069408597e-05,
+     "zone_per_symbol": 2.1438696707606498e-06,
+     "merge_per_pair": 7.2355601388171935e-06
+    },
+    "reuse": {
+     "classify_s": 6.598863914994581,
+     "remap_s": 0.45697413600282744,
+     "merge_s": 0.8180287669965765,
+     "pairs_reused": 3358,
+     "pairs_remapped": 1335,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 1.721196495993354,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.0061516920031863265,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 4693,
+     "zone_symbols": 3850572,
+     "predicted_reuse_s": 8.424906944537522,
+     "predicted_full_s": 0.7168591009976808,
+     "sample": null,
+     "counters": {
+      "pairs": 4693,
+      "reused": 0,
+      "to_remap": 4693
+     }
+    },
+    "full_s": 0.5269311709998874,
+    "reuse_s": 7.873866817993985,
+    "planned_s": 2.2481276669932413,
+    "oracle_s": 0.5269311709998874,
+    "regret_s": 1.721196495993354,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 major alleles, NA12878",
+    "pairs": 4693,
+    "old_map_s": 0.7168591009976808,
+    "rates": {
+     "map_per_pair": 0.00015275071404169632,
+     "classify_per_pair": 3.617780069408597e-05,
+     "zone_per_symbol": 2.1438696707606498e-06,
+     "merge_per_pair": 7.2355601388171935e-06
+    },
+    "reuse": {
+     "classify_s": 50.89635414299846,
+     "remap_s": 0.5721186619994114,
+     "merge_s": 4.8021988890031935,
+     "pairs_reused": 2778,
+     "pairs_remapped": 1915,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 8.951197432994377,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.0941574149983353,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 4693,
+     "zone_symbols": 26227707,
+     "predicted_reuse_s": 56.39856798955414,
+     "predicted_full_s": 0.7168591009976808,
+     "sample": null,
+     "counters": {
+      "pairs": 4693,
+      "reused": 0,
+      "to_remap": 4693
+     }
+    },
+    "full_s": 0.5361216979945311,
+    "reuse_s": 56.27067169400107,
+    "planned_s": 9.487319130988908,
+    "oracle_s": 0.5361216979945311,
+    "regret_s": 8.951197432994377,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 U2AF1 correction, NA19401",
+    "pairs": 4703,
+    "old_map_s": 0.5423384419991635,
+    "rates": {
+     "map_per_pair": 0.00011531755092476368,
+     "classify_per_pair": 2.7312051534812447e-05,
+     "zone_per_symbol": 1.6184919428037005e-06,
+     "merge_per_pair": 5.46241030696249e-06
+    },
+    "reuse": {
+     "classify_s": 1.135107563000929,
+     "remap_s": 0.4390371379995486,
+     "merge_s": 0.2634470990014961,
+     "pairs_reused": 3969,
+     "pairs_remapped": 734,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 1.1174892119961441,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 0.2446085609990405,
+     "block_set_s": 0.16102203899936285,
+     "sample_s": 0.08067477099393727,
+     "pairs_estimated": 4703,
+     "zone_symbols": 156964,
+     "predicted_reuse_s": 0.24174624917186074,
+     "predicted_full_s": 0.5423384419991636,
+     "sample": {
+      "sampled": 1952,
+      "to_remap": 331,
+      "n": 1952,
+      "fraction": 0.16956967213114754,
+      "low": 0.15357516511076721,
+      "high": 0.1868622200026285,
+      "fraction_sampled": 0.425260472039124
+     },
+     "counters": {
+      "pairs": 4703,
+      "reused": 3969,
+      "to_remap": 734
+     }
+    },
+    "full_s": 0.5209162200044375,
+    "reuse_s": 1.8375918000019738,
+    "planned_s": 1.8199734489971888,
+    "oracle_s": 0.5209162200044375,
+    "regret_s": 1.2990572289927513,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 point corrections, NA19401",
+    "pairs": 4703,
+    "old_map_s": 0.5423384419991635,
+    "rates": {
+     "map_per_pair": 0.00011531755092476368,
+     "classify_per_pair": 2.7312051534812447e-05,
+     "zone_per_symbol": 1.6184919428037005e-06,
+     "merge_per_pair": 5.46241030696249e-06
+    },
+    "reuse": {
+     "classify_s": 6.336756167002022,
+     "remap_s": 0.4981826130024274,
+     "merge_s": 0.8720272880018456,
+     "pairs_reused": 3374,
+     "pairs_remapped": 1329,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 1.7953890770004364,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.005448447998787742,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 4703,
+     "zone_symbols": 3850572,
+     "predicted_reuse_s": 6.3605683355537534,
+     "predicted_full_s": 0.5423384419991636,
+     "sample": null,
+     "counters": {
+      "pairs": 4703,
+      "reused": 0,
+      "to_remap": 4703
+     }
+    },
+    "full_s": 0.57122328299738,
+    "reuse_s": 7.706966068006295,
+    "planned_s": 2.3666123599978164,
+    "oracle_s": 0.57122328299738,
+    "regret_s": 1.7953890770004364,
+    "reuse_loses": true
+   },
+   {
+    "case": "B24 major alleles, NA19401",
+    "pairs": 4703,
+    "old_map_s": 0.5423384419991635,
+    "rates": {
+     "map_per_pair": 0.00011531755092476368,
+     "classify_per_pair": 2.7312051534812447e-05,
+     "zone_per_symbol": 1.6184919428037005e-06,
+     "merge_per_pair": 5.46241030696249e-06
+    },
+    "reuse": {
+     "classify_s": 50.787604592995194,
+     "remap_s": 0.5209686840025824,
+     "merge_s": 4.742821883002762,
+     "pairs_reused": 2677,
+     "pairs_remapped": 2026,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 8.904112874995917,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.09871391499473248,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 4703,
+     "zone_symbols": 26227707,
+     "predicted_reuse_s": 42.57778103608444,
+     "predicted_full_s": 0.5423384419991636,
+     "sample": null,
+     "counters": {
+      "pairs": 4703,
+      "reused": 0,
+      "to_remap": 4703
+     }
+    },
+    "full_s": 0.5384706920012832,
+    "reuse_s": 56.05139516000054,
+    "planned_s": 9.4425835669972,
+    "oracle_s": 0.5384706920012832,
+    "regret_s": 8.904112874995917,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 homopolymer indels, NA12878",
+    "pairs": 9642,
+    "old_map_s": 1.239169006003067,
+    "rates": {
+     "map_per_pair": 0.00012851783924528801,
+     "classify_per_pair": 3.0438435610726105e-05,
+     "zone_per_symbol": 1.8037591473022878e-06,
+     "merge_per_pair": 6.087687122145221e-06
+    },
+    "reuse": {
+     "classify_s": 7.029984950000653,
+     "remap_s": 1.0118775260052644,
+     "merge_s": 0.9663326390000293,
+     "pairs_reused": 5060,
+     "pairs_remapped": 4582,
+     "forced": 150
+    },
+    "auto": {
+     "command_s": 2.406115150995902,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.013313413997821044,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 9642,
+     "zone_symbols": 3958506,
+     "predicted_reuse_s": 7.433678803309611,
+     "predicted_full_s": 1.2391690060030671,
+     "sample": null,
+     "counters": {
+      "pairs": 9642,
+      "reused": 0,
+      "to_remap": 9642
+     }
+    },
+    "full_s": 1.0408346359981806,
+    "reuse_s": 9.008195115005947,
+    "planned_s": 3.4469497869940824,
+    "oracle_s": 1.0408346359981806,
+    "regret_s": 2.406115150995902,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 major alleles, NA12878",
+    "pairs": 9642,
+    "old_map_s": 1.239169006003067,
+    "rates": {
+     "map_per_pair": 0.00012851783924528801,
+     "classify_per_pair": 3.0438435610726105e-05,
+     "zone_per_symbol": 1.8037591473022878e-06,
+     "merge_per_pair": 6.087687122145221e-06
+    },
+    "reuse": {
+     "classify_s": 56.13485010000295,
+     "remap_s": 1.1407053419970907,
+     "merge_s": 5.674579478996748,
+     "pairs_reused": 4775,
+     "pairs_remapped": 4867,
+     "forced": 68
+    },
+    "auto": {
+     "command_s": 10.261527611000929,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.09109125000395579,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 9642,
+     "zone_symbols": 27917923,
+     "predicted_reuse_s": 50.650696381089546,
+     "predicted_full_s": 1.2391690060030671,
+     "sample": null,
+     "counters": {
+      "pairs": 9642,
+      "reused": 0,
+      "to_remap": 9642
+     }
+    },
+    "full_s": 1.0749809319968335,
+    "reuse_s": 62.95013492099679,
+    "planned_s": 11.336508542997763,
+    "oracle_s": 1.0749809319968335,
+    "regret_s": 10.261527611000929,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 chr22 structure, NA12878",
+    "pairs": 9642,
+    "old_map_s": 1.239169006003067,
+    "rates": {
+     "map_per_pair": 0.00012851783924528801,
+     "classify_per_pair": 3.0438435610726105e-05,
+     "zone_per_symbol": 1.8037591473022878e-06,
+     "merge_per_pair": 6.087687122145221e-06
+    },
+    "reuse": {
+     "classify_s": 2.0074283979993197,
+     "remap_s": 0.9790727319996222,
+     "merge_s": 0.3227321779995691,
+     "pairs_reused": 6993,
+     "pairs_remapped": 2649,
+     "forced": 176
+    },
+    "auto": {
+     "command_s": 1.8658981129992753,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 0.1715433400022448,
+     "block_set_s": 0.018512517999624833,
+     "sample_s": 0.1472630809948896,
+     "pairs_estimated": 9642,
+     "zone_symbols": 25205,
+     "predicted_reuse_s": 0.6805912181947149,
+     "predicted_full_s": 1.2391690060030671,
+     "sample": {
+      "sampled": 1977,
+      "to_remap": 550,
+      "n": 1977,
+      "fraction": 0.278199291856348,
+      "low": 0.25889063529787376,
+      "high": 0.2983682591033748,
+      "fraction_sampled": 0.20742584526031943
+     },
+     "counters": {
+      "pairs": 9642,
+      "reused": 6993,
+      "to_remap": 2649
+     }
+    },
+    "full_s": 1.031338811997557,
+    "reuse_s": 3.309233307998511,
+    "planned_s": 3.1677030229984666,
+    "oracle_s": 1.031338811997557,
+    "regret_s": 2.1363642110009096,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 masks + points, NA12878",
+    "pairs": 9642,
+    "old_map_s": 1.239169006003067,
+    "rates": {
+     "map_per_pair": 0.00012851783924528801,
+     "classify_per_pair": 3.0438435610726105e-05,
+     "zone_per_symbol": 1.8037591473022878e-06,
+     "merge_per_pair": 6.087687122145221e-06
+    },
+    "reuse": {
+     "classify_s": 6.694425064997631,
+     "remap_s": 0.963356569998723,
+     "merge_s": 0.7119111789943418,
+     "pairs_reused": 6656,
+     "pairs_remapped": 2986,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 2.041567453001335,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.007393326006422285,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 9642,
+     "zone_symbols": 2765176,
+     "predicted_reuse_s": 5.281198900059372,
+     "predicted_full_s": 1.2391690060030671,
+     "sample": null,
+     "counters": {
+      "pairs": 9642,
+      "reused": 0,
+      "to_remap": 9642
+     }
+    },
+    "full_s": 1.0940544130062335,
+    "reuse_s": 8.369692813990696,
+    "planned_s": 3.1356218660075683,
+    "oracle_s": 1.0940544130062335,
+    "regret_s": 2.041567453001335,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 homopolymer indels, NA19401",
+    "pairs": 9324,
+    "old_map_s": 1.344633505003003,
+    "rates": {
+     "map_per_pair": 0.0001442120876236597,
+     "classify_per_pair": 3.4155494437182556e-05,
+     "zone_per_symbol": 2.0240292999811882e-06,
+     "merge_per_pair": 6.831098887436511e-06
+    },
+    "reuse": {
+     "classify_s": 7.531241076998413,
+     "remap_s": 0.9717172769960598,
+     "merge_s": 0.9639147599955322,
+     "pairs_reused": 4802,
+     "pairs_remapped": 4522,
+     "forced": 149
+    },
+    "auto": {
+     "command_s": 2.403491387995018,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.00736575299379183,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 9324,
+     "zone_symbols": 3958506,
+     "predicted_reuse_s": 8.330597958283624,
+     "predicted_full_s": 1.344633505003003,
+     "sample": null,
+     "counters": {
+      "pairs": 9324,
+      "reused": 0,
+      "to_remap": 9324
+     }
+    },
+    "full_s": 0.9801596980032627,
+    "reuse_s": 9.466873113990005,
+    "planned_s": 3.383651085998281,
+    "oracle_s": 0.9801596980032627,
+    "regret_s": 2.403491387995018,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 major alleles, NA19401",
+    "pairs": 9324,
+    "old_map_s": 1.344633505003003,
+    "rates": {
+     "map_per_pair": 0.0001442120876236597,
+     "classify_per_pair": 3.4155494437182556e-05,
+     "zone_per_symbol": 2.0240292999811882e-06,
+     "merge_per_pair": 6.831098887436511e-06
+    },
+    "reuse": {
+     "classify_s": 55.96478334599669,
+     "remap_s": 0.9349750219989801,
+     "merge_s": 5.233839672997419,
+     "pairs_reused": 4496,
+     "pairs_remapped": 4828,
+     "forced": 74
+    },
+    "auto": {
+     "command_s": 10.168185160997382,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.1207966869988013,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 9324,
+     "zone_symbols": 27917923,
+     "predicted_reuse_s": 56.825159976751,
+     "predicted_full_s": 1.344633505003003,
+     "sample": null,
+     "counters": {
+      "pairs": 9324,
+      "reused": 0,
+      "to_remap": 9324
+     }
+    },
+    "full_s": 1.0452346920064883,
+    "reuse_s": 62.13359804099309,
+    "planned_s": 11.21341985300387,
+    "oracle_s": 1.0452346920064883,
+    "regret_s": 10.168185160997382,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 chr22 structure, NA19401",
+    "pairs": 9324,
+    "old_map_s": 1.344633505003003,
+    "rates": {
+     "map_per_pair": 0.0001442120876236597,
+     "classify_per_pair": 3.4155494437182556e-05,
+     "zone_per_symbol": 2.0240292999811882e-06,
+     "merge_per_pair": 6.831098887436511e-06
+    },
+    "reuse": {
+     "classify_s": 1.7463510680026957,
+     "remap_s": 0.8721490020034253,
+     "merge_s": 0.29276895599468844,
+     "pairs_reused": 6767,
+     "pairs_remapped": 2557,
+     "forced": 192
+    },
+    "auto": {
+     "command_s": 1.6728663199974108,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 0.16775319699809188,
+     "block_set_s": 0.01815221599827055,
+     "sample_s": 0.14436588299577124,
+     "pairs_estimated": 9324,
+     "zone_symbols": 25205,
+     "predicted_reuse_s": 0.7529746351717653,
+     "predicted_full_s": 1.344633505003003,
+     "sample": {
+      "sampled": 1969,
+      "to_remap": 570,
+      "n": 1969,
+      "fraction": 0.2894870492635856,
+      "low": 0.2698798478807607,
+      "high": 0.30991408995996617,
+      "fraction_sampled": 0.2145002145002145
+     },
+     "counters": {
+      "pairs": 9324,
+      "reused": 6767,
+      "to_remap": 2557
+     }
+    },
+    "full_s": 1.0015199949993985,
+    "reuse_s": 2.9112690260008094,
+    "planned_s": 2.8377842779955245,
+    "oracle_s": 1.0015199949993985,
+    "regret_s": 1.836264282996126,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 masks + points, NA19401",
+    "pairs": 9324,
+    "old_map_s": 1.344633505003003,
+    "rates": {
+     "map_per_pair": 0.0001442120876236597,
+     "classify_per_pair": 3.4155494437182556e-05,
+     "zone_per_symbol": 2.0240292999811882e-06,
+     "merge_per_pair": 6.831098887436511e-06
+    },
+    "reuse": {
+     "classify_s": 6.6464651560017955,
+     "remap_s": 0.9009440310037462,
+     "merge_s": 0.7646872859986615,
+     "pairs_reused": 6407,
+     "pairs_remapped": 2917,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 2.1300059800050803,
+     "choice": "recompute",
+     "stage": "certificate",
+     "applied": true,
+     "decision_s": 0.006853256003523711,
+     "block_set_s": null,
+     "sample_s": null,
+     "pairs_estimated": 9324,
+     "zone_symbols": 2765176,
+     "predicted_reuse_s": 5.915263073737072,
+     "predicted_full_s": 1.344633505003003,
+     "sample": null,
+     "counters": {
+      "pairs": 9324,
+      "reused": 0,
+      "to_remap": 9324
+     }
+    },
+    "full_s": 1.0157851189942448,
+    "reuse_s": 8.312096473004203,
+    "planned_s": 3.145791098999325,
+    "oracle_s": 1.0157851189942448,
+    "regret_s": 2.1300059800050803,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 homopolymer indels, simulated",
+    "pairs": 1500000,
+    "old_map_s": 141.5994169839978,
+    "rates": {
+     "map_per_pair": 9.43996113226652e-05,
+     "classify_per_pair": 2.235780268168386e-05,
+     "zone_per_symbol": 1.3249068255812657e-06,
+     "merge_per_pair": 4.4715605363367715e-06
+    },
+    "reuse": {
+     "classify_s": 69.00093071999436,
+     "remap_s": 124.91757699900336,
+     "merge_s": 23.96447683099541,
+     "pairs_reused": 749927,
+     "pairs_remapped": 750073,
+     "forced": 72136
+    },
+    "auto": {
+     "command_s": 74.08859348999977,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 25.135779008996906,
+     "block_set_s": 4.154423558997223,
+     "sample_s": 20.969657645000552,
+     "pairs_estimated": 1507376,
+     "zone_symbols": 3958506,
+     "predicted_reuse_s": 108.44459247283639,
+     "predicted_full_s": 142.29570851711378,
+     "sample": {
+      "sampled": 14763,
+      "to_remap": 7406,
+      "n": 14763,
+      "fraction": 0.5016595542911333,
+      "low": 0.49359457743999163,
+      "high": 0.5097236676747932,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1500000,
+      "reused": 749927,
+      "to_remap": 750073
+     }
+    },
+    "full_s": 140.0397398310015,
+    "reuse_s": 217.88298454999313,
+    "planned_s": 222.97064731999853,
+    "oracle_s": 140.0397398310015,
+    "regret_s": 82.93090748899704,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 major alleles, simulated",
+    "pairs": 1500000,
+    "old_map_s": 141.5994169839978,
+    "rates": {
+     "map_per_pair": 9.43996113226652e-05,
+     "classify_per_pair": 2.235780268168386e-05,
+     "zone_per_symbol": 1.3249068255812657e-06,
+     "merge_per_pair": 4.4715605363367715e-06
+    },
+    "reuse": {
+     "classify_s": 147.94894175800437,
+     "remap_s": 135.04159091500333,
+     "merge_s": 24.398811448001652,
+     "pairs_reused": 304629,
+     "pairs_remapped": 1195371,
+     "forced": 80981
+    },
+    "auto": {
+     "command_s": 87.76612921399646,
+     "choice": "recompute",
+     "stage": "sample",
+     "applied": true,
+     "decision_s": 64.82584094400227,
+     "block_set_s": 43.19345120899379,
+     "sample_s": 21.5336089659977,
+     "pairs_estimated": 1507376,
+     "zone_symbols": 27917923,
+     "predicted_reuse_s": 148.84109157065723,
+     "predicted_full_s": 142.29570851711378,
+     "sample": {
+      "sampled": 15010,
+      "to_remap": 12003,
+      "n": 15010,
+      "fraction": 0.7996668887408395,
+      "low": 0.7931873790747875,
+      "high": 0.8059930465399333,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1500000,
+      "reused": 0,
+      "to_remap": 1500000
+     }
+    },
+    "full_s": 139.9381871949954,
+    "reuse_s": 307.38934412100934,
+    "planned_s": 227.70431640899187,
+    "oracle_s": 139.9381871949954,
+    "regret_s": 87.76612921399646,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 chr22 structure, simulated",
+    "pairs": 1500000,
+    "old_map_s": 141.5994169839978,
+    "rates": {
+     "map_per_pair": 9.43996113226652e-05,
+     "classify_per_pair": 2.235780268168386e-05,
+     "zone_per_symbol": 1.3249068255812657e-06,
+     "merge_per_pair": 4.4715605363367715e-06
+    },
+    "reuse": {
+     "classify_s": 52.82575066899881,
+     "remap_s": 113.49220023800444,
+     "merge_s": 20.79946710800141,
+     "pairs_reused": 997368,
+     "pairs_remapped": 502632,
+     "forced": 199174
+    },
+    "auto": {
+     "command_s": 55.340771873998165,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 19.262781102996087,
+     "block_set_s": 0.01949110900022788,
+     "sample_s": 19.23654953899677,
+     "pairs_estimated": 1507376,
+     "zone_symbols": 25205,
+     "predicted_reuse_s": 85.65122180124796,
+     "predicted_full_s": 142.29570851711378,
+     "sample": {
+      "sampled": 14965,
+      "to_remap": 4991,
+      "n": 14965,
+      "fraction": 0.33351152689609087,
+      "low": 0.32600123384608826,
+      "high": 0.34110727507152894,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1500000,
+      "reused": 997368,
+      "to_remap": 502632
+     }
+    },
+    "full_s": 138.3299248369949,
+    "reuse_s": 187.11741801500466,
+    "planned_s": 189.63243922000402,
+    "oracle_s": 138.3299248369949,
+    "regret_s": 51.30251438300911,
+    "reuse_loses": true
+   },
+   {
+    "case": "B25 masks + points, simulated",
+    "pairs": 1500000,
+    "old_map_s": 141.5994169839978,
+    "rates": {
+     "map_per_pair": 9.43996113226652e-05,
+     "classify_per_pair": 2.235780268168386e-05,
+     "zone_per_symbol": 1.3249068255812657e-06,
+     "merge_per_pair": 4.4715605363367715e-06
+    },
+    "reuse": {
+     "classify_s": 49.51164452500234,
+     "remap_s": 117.04524053099885,
+     "merge_s": 23.732660588000726,
+     "pairs_reused": 872894,
+     "pairs_remapped": 627106,
+     "forced": 0
+    },
+    "auto": {
+     "command_s": 55.86337314199773,
+     "choice": "reuse",
+     "stage": "sample",
+     "applied": false,
+     "decision_s": 10.51771855699917,
+     "block_set_s": 3.047129345999565,
+     "sample_s": 7.463291264000873,
+     "pairs_estimated": 1507376,
+     "zone_symbols": 2765176,
+     "predicted_reuse_s": 96.74556049640029,
+     "predicted_full_s": 142.29570851711378,
+     "sample": {
+      "sampled": 15122,
+      "to_remap": 6281,
+      "n": 15122,
+      "fraction": 0.415355111757704,
+      "low": 0.4075232806865703,
+      "high": 0.42322993836075873,
+      "fraction_sampled": 0.01
+     },
+     "counters": {
+      "pairs": 1500000,
+      "reused": 872894,
+      "to_remap": 627106
+     }
+    },
+    "full_s": 137.34466984200117,
+    "reuse_s": 190.28954564400192,
+    "planned_s": 196.6412742609973,
+    "oracle_s": 137.34466984200117,
+    "regret_s": 59.29660441899614,
+    "reuse_loses": true
+   }
+  ],
+  "summary": {
+   "cases": 22,
+   "always_reuse_s": 2061.3920393329972,
+   "always_recompute_s": 1403.6530673479938,
+   "planned_s": 1769.1015105129554,
+   "oracle_s": 1258.8849179249883,
+   "max_regret_s": 87.76612921399646,
+   "cases_reuse_loses": 20,
+   "cases_planner_off_oracle": 22
+  },
+  "summary_simulated": {
+   "cases": 8,
+   "always_reuse_s": 1763.3701259630107,
+   "always_recompute_s": 1392.180424510996,
+   "planned_s": 1700.22844144798,
+   "oracle_s": 1247.4122750879906,
+   "max_regret_s": 87.76612921399646,
+   "cases_reuse_loses": 6,
+   "cases_planner_off_oracle": 8
+  },
+  "summary_real": {
+   "cases": 14,
+   "always_reuse_s": 298.0219133699866,
+   "always_recompute_s": 11.472642836997693,
+   "planned_s": 68.87306906497543,
+   "oracle_s": 11.472642836997693,
+   "max_regret_s": 10.261527611000929,
+   "cases_reuse_loses": 14,
+   "cases_planner_off_oracle": 14
+  },
+  "fallbacks_with_counters_updated": 12
+ },
+ "alignment_s": 4665.429522321996,
+ "calling": {
+  "summary": {
+   "cases": 22,
+   "always_reuse_s": 597.6798490319961,
+   "always_recompute_s": 2005.1830820460018,
+   "planned_s": 597.6798490319961,
+   "oracle_s": 597.6798490319961,
+   "max_regret_s": 0.0,
+   "cases_reuse_loses": 0,
+   "cases_planner_off_oracle": 0
+  },
+  "cases": [
+   {
+    "case": "B20 five masks, simulated",
+    "total": 46709983,
+    "computed": 12822777,
+    "regions": 1735,
+    "reuse_s": 65.16410832700058,
+    "full_s": 211.84149698200054,
+    "old_call_s": 215.51031321399932,
+    "choice": "reuse",
+    "predicted_reuse_s": 66.27716995101385,
+    "predicted_full_s": 215.51031321399932,
+    "planned_s": 65.16410832700058,
+    "oracle_s": 65.16410832700058,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 U2AF1 correction, NA19401",
+    "total": 46709983,
+    "computed": 183111,
+    "regions": 5,
+    "reuse_s": 0.4025669030015706,
+    "full_s": 0.5189951909997035,
+    "old_call_s": 0.5731920209982491,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0023015483488901278,
+    "predicted_full_s": 0.5731920209982491,
+    "planned_s": 0.4025669030015706,
+    "oracle_s": 0.4025669030015706,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 U2AF1 correction, NA12878",
+    "total": 46709983,
+    "computed": 191768,
+    "regions": 6,
+    "reuse_s": 0.36025971799972467,
+    "full_s": 0.5050105279988202,
+    "old_call_s": 0.6199088899993512,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0026158191657671723,
+    "predicted_full_s": 0.6199088899993512,
+    "planned_s": 0.36025971799972467,
+    "oracle_s": 0.36025971799972467,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 U2AF1 correction, simulated",
+    "total": 46709983,
+    "computed": 7673684,
+    "regions": 1129,
+    "reuse_s": 39.472379267997894,
+    "full_s": 206.67259978999937,
+    "old_call_s": 215.51031321399932,
+    "choice": "reuse",
+    "predicted_reuse_s": 40.03500952784937,
+    "predicted_full_s": 215.51031321399932,
+    "planned_s": 39.472379267997894,
+    "oracle_s": 39.472379267997894,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 point corrections, NA19401",
+    "total": 46709983,
+    "computed": 5585461,
+    "regions": 951,
+    "reuse_s": 0.2683669650032243,
+    "full_s": 0.5852263579981809,
+    "old_call_s": 0.5731920209982491,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0789141798777238,
+    "predicted_full_s": 0.5731920209982491,
+    "planned_s": 0.2683669650032243,
+    "oracle_s": 0.2683669650032243,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 point corrections, NA12878",
+    "total": 46709983,
+    "computed": 5597430,
+    "regions": 953,
+    "reuse_s": 0.24420745499810437,
+    "full_s": 0.507249864996993,
+    "old_call_s": 0.6199088899993512,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.08552836182244114,
+    "predicted_full_s": 0.6199088899993512,
+    "planned_s": 0.24420745499810437,
+    "oracle_s": 0.24420745499810437,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 point corrections, simulated",
+    "total": 46709983,
+    "computed": 9762808,
+    "regions": 1438,
+    "reuse_s": 50.50282116499875,
+    "full_s": 204.07238810900162,
+    "old_call_s": 215.51031321399932,
+    "choice": "reuse",
+    "predicted_reuse_s": 50.94105646316214,
+    "predicted_full_s": 215.51031321399932,
+    "planned_s": 50.50282116499875,
+    "oracle_s": 50.50282116499875,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 major alleles, NA19401",
+    "total": 46709983,
+    "computed": 28900270,
+    "regions": 4408,
+    "reuse_s": 0.3844634339984623,
+    "full_s": 0.5346349840001494,
+    "old_call_s": 0.5731920209982491,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.402725427730746,
+    "predicted_full_s": 0.5731920209982491,
+    "planned_s": 0.3844634339984623,
+    "oracle_s": 0.3844634339984623,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 major alleles, NA12878",
+    "total": 46709983,
+    "computed": 28898016,
+    "regions": 4407,
+    "reuse_s": 0.3322313659991778,
+    "full_s": 0.4912866269987717,
+    "old_call_s": 0.6199088899993512,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.43550704739429297,
+    "predicted_full_s": 0.6199088899993512,
+    "planned_s": 0.3322313659991778,
+    "oracle_s": 0.3322313659991778,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B24 major alleles, simulated",
+    "total": 46709983,
+    "computed": 32042890,
+    "regions": 3149,
+    "reuse_s": 167.29554685499897,
+    "full_s": 208.60544749900146,
+    "old_call_s": 215.51031321399932,
+    "choice": "reuse",
+    "predicted_reuse_s": 160.75387080440743,
+    "predicted_full_s": 215.51031321399932,
+    "planned_s": 167.29554685499897,
+    "oracle_s": 167.29554685499897,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 homopolymer indels, NA12878",
+    "total": 97528457,
+    "computed": 5899164,
+    "regions": 993,
+    "reuse_s": 0.6914072219988157,
+    "full_s": 0.9240939030023583,
+    "old_call_s": 0.951075237000623,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.06613486367981905,
+    "predicted_full_s": 0.9510752370006232,
+    "planned_s": 0.6914072219988157,
+    "oracle_s": 0.6914072219988157,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 homopolymer indels, NA19401",
+    "total": 97528457,
+    "computed": 5871338,
+    "regions": 988,
+    "reuse_s": 0.8220905790003599,
+    "full_s": 0.9961423280001327,
+    "old_call_s": 0.9068585370005167,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.06276010609417645,
+    "predicted_full_s": 0.9068585370005168,
+    "planned_s": 0.8220905790003599,
+    "oracle_s": 0.8220905790003599,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 homopolymer indels, simulated",
+    "total": 97528457,
+    "computed": 19385794,
+    "regions": 1820,
+    "reuse_s": 76.66846055900169,
+    "full_s": 293.3387004210017,
+    "old_call_s": 298.2354252289988,
+    "choice": "reuse",
+    "predicted_reuse_s": 64.22750193282924,
+    "predicted_full_s": 298.2354252289988,
+    "planned_s": 76.66846055900169,
+    "oracle_s": 76.66846055900169,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 major alleles, NA12878",
+    "total": 97527075,
+    "computed": 30329361,
+    "regions": 4404,
+    "reuse_s": 0.8464702530000068,
+    "full_s": 0.9209508409985574,
+    "old_call_s": 0.951075237000623,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.3339446684823767,
+    "predicted_full_s": 0.951075237000623,
+    "planned_s": 0.8464702530000068,
+    "oracle_s": 0.8464702530000068,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 major alleles, NA19401",
+    "total": 97527075,
+    "computed": 30319007,
+    "regions": 4401,
+    "reuse_s": 0.7352732350009319,
+    "full_s": 0.9750422120014264,
+    "old_call_s": 0.9068585370005167,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.3182980821282136,
+    "predicted_full_s": 0.9068585370005167,
+    "planned_s": 0.7352732350009319,
+    "oracle_s": 0.7352732350009319,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 major alleles, simulated",
+    "total": 97527075,
+    "computed": 38351663,
+    "regions": 3395,
+    "reuse_s": 156.41547859899947,
+    "full_s": 290.8081177239983,
+    "old_call_s": 298.2354252289988,
+    "choice": "reuse",
+    "predicted_reuse_s": 126.50674453064893,
+    "predicted_full_s": 298.2354252289988,
+    "planned_s": 156.41547859899947,
+    "oracle_s": 156.41547859899947,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 chr22 structure, NA12878",
+    "total": 97525451,
+    "computed": 50213,
+    "regions": 8,
+    "reuse_s": 0.25681211199844256,
+    "full_s": 0.8632445969997207,
+    "old_call_s": 0.951075237000623,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0005590288688934138,
+    "predicted_full_s": 0.951075237000623,
+    "planned_s": 0.25681211199844256,
+    "oracle_s": 0.25681211199844256,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 chr22 structure, NA19401",
+    "total": 97525451,
+    "computed": 32000,
+    "regions": 5,
+    "reuse_s": 0.1550946399984241,
+    "full_s": 0.9653291009999521,
+    "old_call_s": 0.9068585370005167,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0003388854420235954,
+    "predicted_full_s": 0.9068585370005167,
+    "planned_s": 0.1550946399984241,
+    "oracle_s": 0.1550946399984241,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 chr22 structure, simulated",
+    "total": 97525451,
+    "computed": 2748479,
+    "regions": 414,
+    "reuse_s": 10.385290882997651,
+    "full_s": 291.89935491300275,
+    "old_call_s": 298.2354252289988,
+    "choice": "reuse",
+    "predicted_reuse_s": 9.530275740865275,
+    "predicted_full_s": 298.2354252289988,
+    "planned_s": 10.385290882997651,
+    "oracle_s": 10.385290882997651,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 masks + points, NA12878",
+    "total": 97528451,
+    "computed": 3737161,
+    "regions": 504,
+    "reuse_s": 0.5074921320010617,
+    "full_s": 0.9209293700005219,
+    "old_call_s": 0.951075237000623,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.04081273668501886,
+    "predicted_full_s": 0.9510752370006229,
+    "planned_s": 0.5074921320010617,
+    "oracle_s": 0.5074921320010617,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 masks + points, NA19401",
+    "total": 97528451,
+    "computed": 3737243,
+    "regions": 503,
+    "reuse_s": 0.5348144160016091,
+    "full_s": 0.9594609599989781,
+    "old_call_s": 0.9068585370005167,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.03890779776143804,
+    "predicted_full_s": 0.9068585370005168,
+    "planned_s": 0.5348144160016091,
+    "oracle_s": 0.5348144160016091,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B25 masks + points, simulated",
+    "total": 97528451,
+    "computed": 7567268,
+    "regions": 940,
+    "reuse_s": 25.234212946001207,
+    "full_s": 287.2773797430018,
+    "old_call_s": 298.2354252289988,
+    "choice": "reuse",
+    "predicted_reuse_s": 25.695267693889225,
+    "predicted_full_s": 298.2354252289988,
+    "planned_s": 25.234212946001207,
+    "oracle_s": 25.234212946001207,
+    "regret_s": 0.0
+   }
+  ]
+ },
+ "uniq": {
+  "summary": {
+   "cases": 7,
+   "always_reuse_s": 35.54779987399979,
+   "always_recompute_s": 78.98579811699915,
+   "planned_s": 39.734842589999516,
+   "oracle_s": 35.54779987399979,
+   "max_regret_s": 3.1658071439999276,
+   "cases_reuse_loses": 0,
+   "cases_planner_off_oracle": 2
+  },
+  "cases": [
+   {
+    "case": "B19 chr21 U2AF1 locus only, uniq/1",
+    "reuse_s": 0.42095175700001164,
+    "full_s": 8.780721327000037,
+    "touched_symbols": 305970,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.33807122874436724,
+    "predicted_full_s": 11.700846131666518,
+    "planned_s": 0.42095175700001164,
+    "oracle_s": 0.42095175700001164,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B19 chr21 five false duplications, uniq/1",
+    "reuse_s": 1.6931824139999208,
+    "full_s": 12.182050480999806,
+    "touched_symbols": 1542518,
+    "choice": "reuse",
+    "predicted_reuse_s": 1.7091012683009843,
+    "predicted_full_s": 11.133957939333223,
+    "planned_s": 1.6931824139999208,
+    "oracle_s": 1.6931824139999208,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B19 chr22 unchanged, uniq/1",
+    "reuse_s": 0.6697097029998531,
+    "full_s": 10.903807779999852,
+    "touched_symbols": 0,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0,
+    "predicted_full_s": 11.346998389499882,
+    "planned_s": 0.6697097029998531,
+    "oracle_s": 0.6697097029998531,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B19 chr22 reference changed, uniq/1",
+    "reuse_s": 10.97600450899995,
+    "full_s": 11.997240080999745,
+    "touched_symbols": 13095329,
+    "choice": "recompute",
+    "predicted_reuse_s": 16.933735761359472,
+    "predicted_full_s": 11.164759672666568,
+    "planned_s": 11.997240080999745,
+    "oracle_s": 10.97600450899995,
+    "regret_s": 1.0212355719997959
+   },
+   {
+    "case": "B19 chr22 annotation changed, uniq/1",
+    "reuse_s": 0.6917990070000997,
+    "full_s": 10.560113827999885,
+    "touched_symbols": 0,
+    "choice": "reuse",
+    "predicted_reuse_s": 0.0,
+    "predicted_full_s": 11.404280714833211,
+    "planned_s": 0.6917990070000997,
+    "oracle_s": 0.6917990070000997,
+    "regret_s": 0.0
+   },
+   {
+    "case": "B19 chr22 both changed, uniq/1",
+    "reuse_s": 12.102088637999941,
+    "full_s": 15.267895781999869,
+    "touched_symbols": 13095329,
+    "choice": "recompute",
+    "predicted_reuse_s": 16.157691080769784,
+    "predicted_full_s": 10.619650389166546,
+    "planned_s": 15.267895781999869,
+    "oracle_s": 12.102088637999941,
+    "regret_s": 3.1658071439999276
+   },
+   {
+    "case": "B19 chr21 40 SVs, uniq/1",
+    "reuse_s": 8.994063846000017,
+    "full_s": 9.293968837999955,
+    "touched_symbols": 4058236,
+    "choice": "reuse",
+    "predicted_reuse_s": 3.8432457066747214,
+    "predicted_full_s": 11.615304879833198,
+    "planned_s": 8.994063846000017,
+    "oracle_s": 8.994063846000017,
+    "regret_s": 0.0
+   }
+  ]
+ }
+}

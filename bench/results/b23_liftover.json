@@ -1,0 +1,336 @@
+{
+ "leviosam2_rules_from": "0.5.0 (commit 90cebe1c3d323c877e9858e5f359c248c2f3795b)",
+ "pairs": 1965868,
+ "chain_blocks": 6,
+ "settings": [
+  "lift; re-map unliftable pairs",
+  "MAPQ >= 10, NM <= 5 (Bowtie2 preset without AS)",
+  "MAPQ >= 30, AS >= 100, NM <= 5 (BWA-MEM preset)",
+  "MAPQ >= 60, NM <= 5"
+ ],
+ "old_records": 3931811,
+ "old_supplementary_records": 75,
+ "lift_and_commit_s": 62.34540831900085,
+ "pairs_changed_core": 38263,
+ "pairs_changed_placement": 15019,
+ "write_deferred_fastq_s": 8.500422167000579,
+ "remap_union_s": 119.81896410700028,
+ "remap_union_pairs": 215049,
+ "remapped_pairs_differing_from_full_remap": 0,
+ "results": [
+  {
+   "setting": "lift; re-map unliftable pairs",
+   "rule": {
+    "mapq": 0
+   },
+   "pairs_remapped": 14989,
+   "fraction_remapped": 0.00762462179556308,
+   "reconciled": {
+    "pairs_differing_core": 23275,
+    "pairs_differing_placement": 31,
+    "differing_among_committed": 23275,
+    "differing_among_remapped": 0,
+    "ties_given_to_remapped": 1,
+    "lifted_pair_chosen": 0,
+    "supplementary_records_kept_by_collate": 0
+   },
+   "remapped": {
+    "pairs_differing_core": 23275,
+    "pairs_differing_placement": 31,
+    "differing_among_committed": 23275,
+    "differing_among_remapped": 0
+   },
+   "changed_pairs_committed": 23275,
+   "changed_pairs_committed_placement": 31,
+   "kept_pairs_differing_by_kind": {
+    "placement": 31,
+    "supplementary alignment lost or gained": 3,
+    "MAPQ only": 23241,
+    "FLAG or TLEN (MAPQ may differ too)": 0
+   }
+  },
+  {
+   "setting": "MAPQ >= 10, NM <= 5 (Bowtie2 preset without AS)",
+   "rule": {
+    "mapq": 10,
+    "hdist": 5
+   },
+   "pairs_remapped": 123955,
+   "fraction_remapped": 0.06305357226426189,
+   "reconciled": {
+    "pairs_differing_core": 8359,
+    "pairs_differing_placement": 57,
+    "differing_among_committed": 8356,
+    "differing_among_remapped": 3,
+    "ties_given_to_remapped": 94021,
+    "lifted_pair_chosen": 2,
+    "supplementary_records_kept_by_collate": 0
+   },
+   "remapped": {
+    "pairs_differing_core": 8356,
+    "pairs_differing_placement": 56,
+    "differing_among_committed": 8356,
+    "differing_among_remapped": 0
+   },
+   "changed_pairs_committed": 8302,
+   "changed_pairs_committed_placement": 0,
+   "kept_pairs_differing_by_kind": {
+    "placement": 0,
+    "supplementary alignment lost or gained": 57,
+    "MAPQ only": 8299,
+    "FLAG or TLEN (MAPQ may differ too)": 0
+   }
+  },
+  {
+   "setting": "MAPQ >= 30, AS >= 100, NM <= 5 (BWA-MEM preset)",
+   "rule": {
+    "mapq": 30,
+    "aln_score": 100,
+    "hdist": 5
+   },
+   "pairs_remapped": 155628,
+   "fraction_remapped": 0.0791650304089593,
+   "reconciled": {
+    "pairs_differing_core": 2818,
+    "pairs_differing_placement": 70,
+    "differing_among_committed": 2813,
+    "differing_among_remapped": 5,
+    "ties_given_to_remapped": 120139,
+    "lifted_pair_chosen": 3,
+    "supplementary_records_kept_by_collate": 0
+   },
+   "remapped": {
+    "pairs_differing_core": 2813,
+    "pairs_differing_placement": 68,
+    "differing_among_committed": 2813,
+    "differing_among_remapped": 0
+   },
+   "changed_pairs_committed": 2747,
+   "changed_pairs_committed_placement": 0,
+   "kept_pairs_differing_by_kind": {
+    "placement": 0,
+    "supplementary alignment lost or gained": 69,
+    "MAPQ only": 2744,
+    "FLAG or TLEN (MAPQ may differ too)": 0
+   }
+  },
+  {
+   "setting": "MAPQ >= 60, NM <= 5",
+   "rule": {
+    "mapq": 60,
+    "hdist": 5
+   },
+   "pairs_remapped": 215044,
+   "fraction_remapped": 0.10938882976883493,
+   "reconciled": {
+    "pairs_differing_core": 89,
+    "pairs_differing_placement": 73,
+    "differing_among_committed": 71,
+    "differing_among_remapped": 18,
+    "ties_given_to_remapped": 176812,
+    "lifted_pair_chosen": 15,
+    "supplementary_records_kept_by_collate": 0
+   },
+   "remapped": {
+    "pairs_differing_core": 71,
+    "pairs_differing_placement": 70,
+    "differing_among_committed": 71,
+    "differing_among_remapped": 0
+   },
+   "changed_pairs_committed": 4,
+   "changed_pairs_committed_placement": 0,
+   "kept_pairs_differing_by_kind": {
+    "placement": 0,
+    "supplementary alignment lost or gained": 70,
+    "MAPQ only": 1,
+    "FLAG or TLEN (MAPQ may differ too)": 0
+   }
+  }
+ ],
+ "certified": {
+  "pairs_remapped": 554229,
+  "fraction_remapped": 0.281925846496306,
+  "pairs_differing": 0
+ },
+ "checks": {
+  "compare_on_old_alignments": 38263,
+  "equals_pairs_changed": true
+ },
+ "total_s": 311.3725193240007,
+ "crossmap_bam": {
+  "file": "/work/b19/work/b20/crossmap_lifted.bam",
+  "pairs": 1965868,
+  "pairs_differing_core": 1965867,
+  "pairs_differing_placement": 15093,
+  "tool": "CrossMap 0.7.4 bam",
+  "wall_s": 130.30506785300167,
+  "pairs_remapped": 0,
+  "log_tail": "chpad/b19/work/b20/R.bam\" to \"/work/b19/work/b20/crossmap_lifted.bam\"\n2026-10-25 01:06:30 [INFO]  Done!\n2026-10-25 01:06:30 [INFO]  Sort \"/work/b19/work/b20/crossmap_lifted.bam\" and save as \"/work/b19/work/b20/crossmap_lifted.sorted.bam\"\n2026-10-25 01:07:00 [INFO]  Index \"/work/b19/work/b20/crossmap_lifted.sorted.bam\" ...\n",
+  "fields_differing_first_20000_pairs": {
+   "flag": 19715,
+   "rname": 153,
+   "pos": 154,
+   "mapq": 370,
+   "cigar": 0,
+   "rnext": 153,
+   "pnext": 154,
+   "tlen": 20000
+  },
+  "examples": [
+   {
+    "crossmap": [
+     [
+      97,
+      "chr21",
+      15617536,
+      60,
+      "150M",
+      "chr21",
+      15617826,
+      440
+     ],
+     [
+      145,
+      "chr21",
+      15617826,
+      60,
+      "150M",
+      "chr21",
+      15617536,
+      440
+     ]
+    ],
+    "full_remap": [
+     [
+      99,
+      "chr21",
+      15617536,
+      60,
+      "150M",
+      "chr21",
+      15617826,
+      440
+     ],
+     [
+      147,
+      "chr21",
+      15617826,
+      60,
+      "150M",
+      "chr21",
+      15617536,
+      -440
+     ]
+    ]
+   },
+   {
+    "crossmap": [
+     [
+      97,
+      "chr21",
+      13279871,
+      60,
+      "150M",
+      "chr21",
+      13280146,
+      425
+     ],
+     [
+      145,
+      "chr21",
+      13280146,
+      60,
+      "150M",
+      "chr21",
+      13279871,
+      425
+     ]
+    ],
+    "full_remap": [
+     [
+      99,
+      "chr21",
+      13279871,
+      60,
+      "150M",
+      "chr21",
+      13280146,
+      425
+     ],
+     [
+      147,
+      "chr21",
+      13280146,
+      60,
+      "150M",
+      "chr21",
+      13279871,
+      -425
+     ]
+    ]
+   },
+   {
+    "crossmap": [
+     [
+      81,
+      "chr21",
+      26439424,
+      60,
+      "150M",
+      "chr21",
+      26439125,
+      449
+     ],
+     [
+      161,
+      "chr21",
+      26439125,
+      60,
+      "150M",
+      "chr21",
+      26439424,
+      449
+     ]
+    ],
+    "full_remap": [
+     [
+      83,
+      "chr21",
+      26439424,
+      60,
+      "150M",
+      "chr21",
+      26439125,
+      -449
+     ],
+     [
+      163,
+      "chr21",
+      26439125,
+      60,
+      "150M",
+      "chr21",
+      26439424,
+      449
+     ]
+    ]
+   }
+  ],
+  "normalized": {
+   "pairs_differing": 38334,
+   "placement": 15093,
+   "mapq_only": 23241,
+   "other": 0,
+   "other_first_5000": {
+    "records_with": {
+     "record count": 0,
+     "TLEN magnitude": 0,
+     "RNEXT/PNEXT": 0,
+     "MAPQ too": 0
+    },
+    "flag_bits_differing": {},
+    "examples": []
+   }
+  }
+ }
+}

@@ -1,0 +1,606 @@
+{
+ "reference": {
+  "name": "chr21",
+  "length": 46709983,
+  "id": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+  "build seconds": 5.92
+ },
+ "gnomad": {
+  "pass_sites_used": 2913424,
+  "ref_mismatches_skipped": 0,
+  "parse seconds": 10.0,
+  "expected alt alleles per haplotype": 47143.7
+ },
+ "haplotypes": [
+  {
+   "haplotype": 0,
+   "variants": 46204,
+   "snv": 37220,
+   "indel": 8984,
+   "length": 46706188,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.66
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.41
+   },
+   "shared bases %: v3 leaves": 29.99,
+   "shared non-N bases %: v3 leaves": 18.63,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7466723,
+     40084824
+    ],
+    "1000 kb": [
+     2190000,
+     40084824
+    ],
+    "100 kb": [
+     2562359,
+     40084824
+    ],
+    "10 kb": [
+     2562359,
+     40084824
+    ],
+    "1 kb": [
+     2570999,
+     40084824
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8230932,
+   "v3 delta bytes (record tree)": 671253,
+   "v3 delta bytes, zstd -19 (transport)": 292266,
+   "VCF.gz bytes": 243118,
+   "seconds": {
+    "apply": 0.08,
+    "build": 5.45,
+    "delta": 0.4
+   },
+   "id": "0x5b191e7b28ae5afff8eed9a99e1a474bb99de32bf0024798b118bb3872a2db5c",
+   "diff seconds": 23.28,
+   "diff applies exactly": true,
+   "diff edits": 46771,
+   "applied variants found verbatim in diff (%)": 96.99
+  },
+  {
+   "haplotype": 1,
+   "variants": 46251,
+   "snv": 37289,
+   "indel": 8962,
+   "length": 46704028,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.72
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.48
+   },
+   "shared bases %: v3 leaves": 29.95,
+   "shared non-N bases %: v3 leaves": 18.59,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7450564,
+     40082664
+    ],
+    "1000 kb": [
+     2190000,
+     40082664
+    ],
+    "100 kb": [
+     2562359,
+     40082664
+    ],
+    "10 kb": [
+     2562359,
+     40082664
+    ],
+    "1 kb": [
+     2597999,
+     40082664
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8235765,
+   "v3 delta bytes (record tree)": 669852,
+   "v3 delta bytes, zstd -19 (transport)": 294017,
+   "VCF.gz bytes": 242927,
+   "seconds": {
+    "apply": 0.08,
+    "build": 5.82,
+    "delta": 0.39
+   },
+   "id": "0xa8c132afadb216924821d14fec4e6c02c41dbe85c72063476fc8131599b4cc20",
+   "diff seconds": 27.69,
+   "diff applies exactly": true,
+   "diff edits": 46846,
+   "applied variants found verbatim in diff (%)": 96.96
+  },
+  {
+   "haplotype": 2,
+   "variants": 46336,
+   "snv": 37356,
+   "indel": 8980,
+   "length": 46706304,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.65
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.41
+   },
+   "shared bases %: v3 leaves": 29.86,
+   "shared non-N bases %: v3 leaves": 18.48,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7407344,
+     40084940
+    ],
+    "1000 kb": [
+     2190000,
+     40084940
+    ],
+    "100 kb": [
+     2562359,
+     40084940
+    ],
+    "10 kb": [
+     2562359,
+     40084940
+    ],
+    "1 kb": [
+     2569999,
+     40084940
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8246110,
+   "v3 delta bytes (record tree)": 672874,
+   "v3 delta bytes, zstd -19 (transport)": 296460,
+   "VCF.gz bytes": 243745,
+   "seconds": {
+    "apply": 0.22,
+    "build": 6.12,
+    "delta": 0.42
+   },
+   "id": "0x9c722b06ba1362a2759dc2735c9bacafa754567947197ae41481ef8196cd6880"
+  },
+  {
+   "haplotype": 3,
+   "variants": 46129,
+   "snv": 37210,
+   "indel": 8919,
+   "length": 46704237,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.66
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.42
+   },
+   "shared bases %: v3 leaves": 29.85,
+   "shared non-N bases %: v3 leaves": 18.43,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7387096,
+     40082873
+    ],
+    "1000 kb": [
+     2190000,
+     40082873
+    ],
+    "100 kb": [
+     2562359,
+     40082873
+    ],
+    "10 kb": [
+     2562359,
+     40082873
+    ],
+    "1 kb": [
+     2571999,
+     40082873
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8246773,
+   "v3 delta bytes (record tree)": 669322,
+   "v3 delta bytes, zstd -19 (transport)": 291900,
+   "VCF.gz bytes": 241953,
+   "seconds": {
+    "apply": 0.07,
+    "build": 5.62,
+    "delta": 0.47
+   },
+   "id": "0x4e4219cf68d25ea2d98744da29e670bd0d4c5eec92e691cb416528d7d01f43eb"
+  },
+  {
+   "haplotype": 4,
+   "variants": 45899,
+   "snv": 36975,
+   "indel": 8924,
+   "length": 46705390,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.7
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.47
+   },
+   "shared bases %: v3 leaves": 30.06,
+   "shared non-N bases %: v3 leaves": 18.65,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7473942,
+     40084026
+    ],
+    "1000 kb": [
+     2190000,
+     40084026
+    ],
+    "100 kb": [
+     2562359,
+     40084026
+    ],
+    "10 kb": [
+     2562359,
+     40084026
+    ],
+    "1 kb": [
+     2592999,
+     40084026
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8222852,
+   "v3 delta bytes (record tree)": 667119,
+   "v3 delta bytes, zstd -19 (transport)": 294250,
+   "VCF.gz bytes": 241248,
+   "seconds": {
+    "apply": 0.07,
+    "build": 5.47,
+    "delta": 0.43
+   },
+   "id": "0xfe8217ab86eb7e71a026d5dc119a7680b41a04c592911317dfb05c7ecf76597f"
+  },
+  {
+   "haplotype": 5,
+   "variants": 46380,
+   "snv": 37459,
+   "indel": 8921,
+   "length": 46705347,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.66
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.42
+   },
+   "shared bases %: v3 leaves": 29.77,
+   "shared non-N bases %: v3 leaves": 18.37,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7364610,
+     40083983
+    ],
+    "1000 kb": [
+     2190000,
+     40083983
+    ],
+    "100 kb": [
+     2562359,
+     40083983
+    ],
+    "10 kb": [
+     2562359,
+     40083983
+    ],
+    "1 kb": [
+     2571999,
+     40083983
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8257122,
+   "v3 delta bytes (record tree)": 671736,
+   "v3 delta bytes, zstd -19 (transport)": 291698,
+   "VCF.gz bytes": 243453,
+   "seconds": {
+    "apply": 0.08,
+    "build": 5.74,
+    "delta": 0.47
+   },
+   "id": "0x090aa386d2e9fe16cf31578f721170622438a767283a0f7570963795cae75242"
+  },
+  {
+   "haplotype": 6,
+   "variants": 46477,
+   "snv": 37491,
+   "indel": 8986,
+   "length": 46705404,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.67
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.43
+   },
+   "shared bases %: v3 leaves": 29.96,
+   "shared non-N bases %: v3 leaves": 18.59,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7452819,
+     40084040
+    ],
+    "1000 kb": [
+     2190000,
+     40084040
+    ],
+    "100 kb": [
+     2562359,
+     40084040
+    ],
+    "10 kb": [
+     2562359,
+     40084040
+    ],
+    "1 kb": [
+     2577999,
+     40084040
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8234243,
+   "v3 delta bytes (record tree)": 672483,
+   "v3 delta bytes, zstd -19 (transport)": 292761,
+   "VCF.gz bytes": 243770,
+   "seconds": {
+    "apply": 0.07,
+    "build": 5.56,
+    "delta": 0.59
+   },
+   "id": "0x8224f80701f95ec2dca2fa633e36f91642b6b50526ff9dd52fe6440faf11e406"
+  },
+  {
+   "haplotype": 7,
+   "variants": 46318,
+   "snv": 37215,
+   "indel": 9103,
+   "length": 46704937,
+   "shared bases %: fixed chunks": {
+    "1000 kb": 17.13,
+    "100 kb": 18.41,
+    "10 kb": 19.44,
+    "1 kb": 19.66
+   },
+   "shared non-N bases %: fixed chunks": {
+    "1000 kb": 5.46,
+    "100 kb": 6.39,
+    "10 kb": 6.39,
+    "1 kb": 6.42
+   },
+   "shared bases %: v3 leaves": 29.92,
+   "shared non-N bases %: v3 leaves": 18.58,
+   "shared non-N bases [numerator, denominator]": {
+    "v3 leaves": [
+     7447946,
+     40083573
+    ],
+    "1000 kb": [
+     2190000,
+     40083573
+    ],
+    "100 kb": [
+     2562359,
+     40083573
+    ],
+    "10 kb": [
+     2562359,
+     40083573
+    ],
+    "1 kb": [
+     2571999,
+     40083573
+    ]
+   },
+   "v3 new leaf bytes (materialized)": 8238798,
+   "v3 delta bytes (record tree)": 672298,
+   "v3 delta bytes, zstd -19 (transport)": 295794,
+   "VCF.gz bytes": 244203,
+   "seconds": {
+    "apply": 0.08,
+    "build": 5.81,
+    "delta": 0.41
+   },
+   "id": "0xca315d8f0529cd3f3dab2961ee70d8f497cbd8199c4ecd90201b57297ad06d6d"
+  }
+ ],
+ "mean": {
+  "variants": 46249.2,
+  "shared bases %: v3 leaves": 29.92,
+  "shared non-N bases %: v3 leaves": 18.54,
+  "shared bases %: fixed chunks": {
+   "1000 kb": 17.13,
+   "100 kb": 18.41,
+   "10 kb": 19.44,
+   "1 kb": 19.67
+  },
+  "shared non-N bases %: fixed chunks": {
+   "1000 kb": 5.46,
+   "100 kb": 6.39,
+   "10 kb": 6.39,
+   "1 kb": 6.43
+  },
+  "v3 new leaf bytes (materialized)": 8239074,
+  "v3 delta bytes": 670867,
+  "v3 delta bytes, zstd -19 (transport)": 293643,
+  "VCF.gz bytes": 243052,
+  "zstd --long collection, bytes per extra haplotype (1 byte per base)": 222710,
+  "zstd --long collection, bytes per extra haplotype (2-bit packed)": 2825158,
+  "2-bit fresh copy bytes": 11677496,
+  "reference N bases (%)": 14.18
+ },
+ "variant filtering (all haplotypes)": {
+  "sampled": 377581,
+  "skipped (overlap or contact)": 7587,
+  "skipped (no-op)": 0
+ },
+ "structural variants": {
+  "deletion": {
+   "events": 8,
+   "bases affected": 165008,
+   "new objects": 27,
+   "new object bytes": 33052,
+   "incremental edit s": 0.006,
+   "shared non-N bases %: v3 leaves": 99.85,
+   "shared non-N bases %: 1 kb fixed chunks": 18.6,
+   "delta bytes (record tree + referenced insertions)": 109,
+   "diff s": 0.0,
+   "diff edits": 8,
+   "diff exact": true
+  },
+  "insertion": {
+   "events": 8,
+   "bases affected": 24201,
+   "new objects": 30,
+   "new object bytes": 36219,
+   "incremental edit s": 0.011,
+   "shared non-N bases %: v3 leaves": 99.84,
+   "shared non-N bases %: 1 kb fixed chunks": 4.79,
+   "delta bytes (record tree + referenced insertions)": 6528,
+   "diff s": 0.0,
+   "diff edits": 8,
+   "diff exact": true
+  },
+  "duplication": {
+   "events": 8,
+   "bases affected": 28937,
+   "new objects": 28,
+   "new object bytes": 34730,
+   "incremental edit s": 0.011,
+   "shared non-N bases %: v3 leaves": 99.86,
+   "shared non-N bases %: 1 kb fixed chunks": 45.0,
+   "delta bytes (record tree + referenced insertions)": 7882,
+   "diff s": 0.01,
+   "diff edits": 8,
+   "diff exact": true
+  },
+  "inversion": {
+   "events": 8,
+   "bases affected": 29842,
+   "new objects": 36,
+   "new object bytes": 35841,
+   "incremental edit s": 0.01,
+   "shared non-N bases %: v3 leaves": 99.83,
+   "shared non-N bases %: 1 kb fixed chunks": 99.91,
+   "delta bytes (record tree + referenced insertions)": 8152,
+   "diff s": 0.17,
+   "diff edits": 16,
+   "diff exact": true
+  }
+ },
+ "cohort growth (independent haplotypes)": [
+  {
+   "haplotypes": 1,
+   "v3 new leaf bytes": 8230932,
+   "v3 new node bytes": 372565,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9644194,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1618867,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494624
+  },
+  {
+   "haplotypes": 2,
+   "v3 new leaf bytes": 8023960,
+   "v3 new node bytes": 370192,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9634393,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1619002,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494560
+  },
+  {
+   "haplotypes": 3,
+   "v3 new leaf bytes": 7922342,
+   "v3 new node bytes": 372082,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9632149,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1616115,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494624
+  },
+  {
+   "haplotypes": 4,
+   "v3 new leaf bytes": 7804967,
+   "v3 new node bytes": 371482,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9630067,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1620120,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494560
+  },
+  {
+   "haplotypes": 5,
+   "v3 new leaf bytes": 7669205,
+   "v3 new node bytes": 369575,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9629082,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1612093,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494592
+  },
+  {
+   "haplotypes": 6,
+   "v3 new leaf bytes": 7691218,
+   "v3 new node bytes": 373960,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9618786,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1618655,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494592
+  },
+  {
+   "haplotypes": 7,
+   "v3 new leaf bytes": 7574691,
+   "v3 new node bytes": 370022,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9621637,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1617580,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494592
+  },
+  {
+   "haplotypes": 8,
+   "v3 new leaf bytes": 7502249,
+   "v3 new node bytes": 370770,
+   "1 kb chunks: new chunk bytes (same leaf codec)": 9553112,
+   "1 kb chunks: new index node bytes (content-defined tree over chunk hashes)": 1600376,
+   "1 kb chunks: flat manifest bytes (32-byte hashes)": 1494560
+  }
+ ],
+ "merge of haplotypes 0 and 1": {
+  "conflicts": 621,
+  "seconds": 0.56,
+  "with prefer=ours: edits": 67761,
+  "seconds_prefer": 0.56
+ },
+ "zstd collection seconds": 577.0,
+ "zstd -19 --long, 1 byte/base: increment of haplotype 0 over the reference": 110161
+}

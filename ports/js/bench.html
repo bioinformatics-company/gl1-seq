@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gl1-seq JS benchmark</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1d2125; --muted: #5b6570; --panel: #f4f5f7; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15181b; --fg: #e3e6e9; --muted: #9aa4ad; --panel: #1f2327; } }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 24px 16px; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { color: var(--muted); }
+  pre { background: var(--panel); padding: 12px 14px; border-radius: 6px; overflow-x: auto; font: 13px/1.45 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>gl1-seq v3: JavaScript port benchmark</h1>
+  <p>Wall-clock timings in this browser (synchronous; the page is busy for a few seconds).</p>
+  <pre id="bench">running...</pre>
+</main>
+<script type="module">
+  // Deliberately synchronous (no fetch, no top-level await): headless Chromium's --dump-dom
+  // waits for module scripts before the load event, so the timings below are real time.
+  import * as G from "./gsq.mjs";
+  import { recipeBytes } from "./test/recipes.mjs";
+
+  const lines = [];
+  const time = (label, fn, runs = 5) => {
+    const ts = [];
+    let out;
+    for (let i = 0; i < runs; i++) {
+      const t0 = performance.now();
+      out = fn();
+      ts.push(performance.now() - t0);
+    }
+    ts.sort((a, b) => a - b);
+    lines.push(`${label}: min ${ts[0].toFixed(1)} ms, median ${ts[ts.length >> 1].toFixed(1)} ms (${runs} runs)`);
+    return out;
+  };
+  try {
+    // the 150,000-symbol DNA sequence of core_vectors.json, from its recipe
+    const txt = recipeBytes([["rnd", 150, "ACGT", 50000], ["rep", "N", 20000], ["rnd", 151, "ACGT", 80000]]);
+    const codes = G.normalize(txt, "dna").codes;
+    const t = time("buildTree, the 150,000-symbol vector sequence", () => G.buildTree(codes, "dna"));
+    const want = "0x0279b1a31029d45ea3c15957e7200cb6098c528000ef796bf5742bf424c0b844";
+    lines.push(`  id ${G.toHex(t.id)} ${G.toHex(t.id) === want ? "(matches the vector)" : "MISMATCH, want " + want}`);
+    time("normalize + buildTree from letters, same sequence", () => G.buildTree(G.normalize(txt, "dna").codes, "dna", { objects: false }));
+    // a larger sequence: 1 Mbp of DNA from a fast LCG
+    const big = new Uint8Array(1000000);
+    let s = 12345;
+    for (let i = 0; i < big.length; i++) {
+      s = (Math.imul(s, 1103515245) + 12345) >>> 0;
+      big[i] = [1, 2, 4, 8][s >>> 30];
+    }
+    const tb = time("buildTree, 1,000,000 random DNA symbols", () => G.buildTree(big, "dna"), 3);
+    const pr = G.prove(tb, 400000, 450000);
+    time("verifyProof, 50,000-symbol range of it", () => G.verifyProof(pr), 3);
+    const msg = new Uint8Array(4 << 20).map((_, i) => (i * 7 + 3) & 255);
+    const mbps = (label, fn) => {
+      fn(msg.subarray(0, 1 << 16));              // warm up
+      let best = Infinity;
+      for (let r = 0; r < 3; r++) {
+        const t0 = performance.now();
+        fn(msg);
+        best = Math.min(best, performance.now() - t0);
+      }
+      lines.push(`${label}: ${(msg.length / 1048576 / (best / 1000)).toFixed(0)} MB/s (best of 3 on 4 MB)`);
+    };
+    mbps("keccak256 throughput", G.keccak256);
+    mbps("sha512 throughput", G.sha512);
+    mbps("md5 throughput", G.md5);
+  } catch (e) {
+    lines.push("ERROR " + ((e && e.stack) || e));
+  }
+  document.getElementById("bench").textContent = lines.join("\n");
+  fetch("/__bench", { method: "POST", body: lines.join("\n") }).catch(() => {});   // for run_tests.sh --bench
+</script>
+</body>
+</html>

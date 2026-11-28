@@ -1,0 +1,5187 @@
+{
+ "schemes": {
+  "S1": {
+   "label": "AMST (gl1-seq v3)",
+   "window": 16,
+   "lmin": 1024,
+   "lmax": 16384,
+   "fixed leaf": null,
+   "leaf threshold": 3072.0,
+   "group flag 1/p": 16.0,
+   "G_MIN": 4,
+   "G_MAX": 64,
+   "fixed fan-out": null
+  },
+  "S2-w16": {
+   "label": "prolly/Noms, w=16, no min/max",
+   "window": 16,
+   "lmin": 1,
+   "lmax": null,
+   "fixed leaf": null,
+   "leaf threshold": "calibrated",
+   "group flag 1/p": 19.0,
+   "G_MIN": 1,
+   "G_MAX": null,
+   "fixed fan-out": null
+  },
+  "S2-w64": {
+   "label": "prolly/Noms, w=64, no min/max",
+   "window": 64,
+   "lmin": 1,
+   "lmax": null,
+   "fixed leaf": null,
+   "leaf threshold": "calibrated",
+   "group flag 1/p": 19.0,
+   "G_MIN": 1,
+   "G_MAX": null,
+   "fixed fan-out": null
+  },
+  "S3-w16": {
+   "label": "POS-tree, w=16, split at 16384",
+   "window": 16,
+   "lmin": 1,
+   "lmax": 16384,
+   "fixed leaf": null,
+   "leaf threshold": 4096.0,
+   "group flag 1/p": 16.0,
+   "G_MIN": 1,
+   "G_MAX": 64,
+   "fixed fan-out": null
+  },
+  "S3-w48": {
+   "label": "POS-tree, w=48, split at 16384",
+   "window": 48,
+   "lmin": 1,
+   "lmax": 16384,
+   "fixed leaf": null,
+   "leaf threshold": 4096.0,
+   "group flag 1/p": 16.0,
+   "G_MIN": 1,
+   "G_MAX": 64,
+   "fixed fan-out": null
+  },
+  "S4": {
+   "label": "fixed 4096 / fan-out 19",
+   "window": null,
+   "lmin": null,
+   "lmax": null,
+   "fixed leaf": 4096,
+   "leaf threshold": null,
+   "group flag 1/p": null,
+   "G_MIN": null,
+   "G_MAX": null,
+   "fixed fan-out": 19
+  },
+  "S5a": {
+   "label": "AMST, Lmin=1 (theta 1/3072)",
+   "window": 16,
+   "lmin": 1,
+   "lmax": 16384,
+   "fixed leaf": null,
+   "leaf threshold": 3072.0,
+   "group flag 1/p": 16.0,
+   "G_MIN": 4,
+   "G_MAX": 64,
+   "fixed fan-out": null
+  },
+  "S5a-t": {
+   "label": "AMST, Lmin=1, theta re-tuned",
+   "window": 16,
+   "lmin": 1,
+   "lmax": 16384,
+   "fixed leaf": null,
+   "leaf threshold": "calibrated",
+   "group flag 1/p": 16.0,
+   "G_MIN": 4,
+   "G_MAX": 64,
+   "fixed fan-out": null
+  },
+  "S5b": {
+   "label": "AMST, no Lmax",
+   "window": 16,
+   "lmin": 1024,
+   "lmax": null,
+   "fixed leaf": null,
+   "leaf threshold": 3072.0,
+   "group flag 1/p": 16.0,
+   "G_MIN": 4,
+   "G_MAX": 64,
+   "fixed fan-out": null
+  },
+  "S5c": {
+   "label": "AMST, groups w/o G_MIN/G_MAX",
+   "window": 16,
+   "lmin": 1024,
+   "lmax": 16384,
+   "fixed leaf": null,
+   "leaf threshold": 3072.0,
+   "group flag 1/p": 19.0,
+   "G_MIN": 1,
+   "G_MAX": null,
+   "fixed fan-out": null
+  }
+ },
+ "seconds": {
+  "chr21 build + M2 M3 M5 M7": 129.0,
+  "random + chr22 M1": 85.1,
+  "M4": 253.2,
+  "M6": 73.9,
+  "total": 541.2
+ },
+ "cpu count": 2,
+ "processes": 1,
+ "M1": {
+  "chr21": {
+   "info": {
+    "length": 46709983,
+    "AMST leaves (target)": 10709,
+    "AMST id": "0xd481b41bd0edcdb4e111c0a4a0c89e791cb3396482159849d68cc396499aca7c",
+    "calibrated thresholds": {
+     "S2-w16": {
+      "tau": 5315837963389305,
+      "effective 1/theta": 3470.1
+     },
+     "S2-w64": {
+      "tau": 5107569651752640,
+      "effective 1/theta": 3611.6
+     },
+     "S5a-t": {
+      "tau": 4750811504883365,
+      "effective 1/theta": 3882.9
+     }
+    },
+    "all-N window is a cut candidate": {
+     "S1": "never",
+     "S2-w16": "never",
+     "S2-w64": "never",
+     "S3-w16": "never",
+     "S3-w48": "never",
+     "S5a": "never",
+     "S5a-t": "never",
+     "S5b": "never",
+     "S5c": "never"
+    }
+   },
+   "schemes": {
+    "S1": {
+     "length": 46709983,
+     "leaves": 10709,
+     "unique leaves": 10151,
+     "nodes": 593,
+     "unique nodes": 588,
+     "unique leaf bytes": 10064185,
+     "unique node bytes": 445724,
+     "total bytes": 10509909,
+     "bits/base": 1.8,
+     "mean leaf": 4361.8,
+     "median leaf": 3022.0,
+     "max leaf": 16384,
+     "min leaf": 1024,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 19.08,
+     "mean fan-out (all nodes)": 19.06,
+     "leaf bytes at a random position (length-weighted mean)": 1910.5,
+     "level-1 node bytes at a random position (length-weighted mean)": 1325.0,
+     "top": "0x5e8c179fb5e7f43f9557ce29eb4f180f0ac084593c2d5eefb479dbe764f6e37b"
+    },
+    "S2-w16": {
+     "length": 46709983,
+     "leaves": 10709,
+     "unique leaves": 10479,
+     "nodes": 589,
+     "unique nodes": 589,
+     "unique leaf bytes": 11612909,
+     "unique node bytes": 453647,
+     "total bytes": 12066556,
+     "bits/base": 2.0666,
+     "mean leaf": 4361.8,
+     "median leaf": 2521.0,
+     "max leaf": 5017167,
+     "min leaf": 1,
+     "max leaf bytes": 1254310,
+     "leaves longer than 16384": 201,
+     "leaves shorter than 16": 38,
+     "leaves longer than 65535 (widened N2R fields)": 5,
+     "nodes with more than 64 children": 23,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 6603,
+     "max node children": 165,
+     "mean fan-out (non-top nodes)": 19.21,
+     "mean fan-out (all nodes)": 19.18,
+     "leaf bytes at a random position (length-weighted mean)": 137139.6,
+     "level-1 node bytes at a random position (length-weighted mean)": 1458.0,
+     "top": "0x905e2955a723d694fa77cb5ff5d193077582a5c32a47229b2ce5e63194f761f2"
+    },
+    "S2-w64": {
+     "length": 46709983,
+     "leaves": 10709,
+     "unique leaves": 10502,
+     "nodes": 575,
+     "unique nodes": 573,
+     "unique leaf bytes": 11607331,
+     "unique node bytes": 452639,
+     "total bytes": 12059970,
+     "bits/base": 2.0655,
+     "mean leaf": 4361.8,
+     "median leaf": 2585.0,
+     "max leaf": 5011482,
+     "min leaf": 1,
+     "max leaf bytes": 1252889,
+     "leaves longer than 16384": 177,
+     "leaves shorter than 16": 49,
+     "leaves longer than 65535 (widened N2R fields)": 9,
+     "nodes with more than 64 children": 19,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 6203,
+     "max node children": 155,
+     "mean fan-out (non-top nodes)": 19.65,
+     "mean fan-out (all nodes)": 19.62,
+     "leaf bytes at a random position (length-weighted mean)": 136783.6,
+     "level-1 node bytes at a random position (length-weighted mean)": 1447.5,
+     "top": "0x9325bf1f1318824379cad1bdb7937aebe453cfad3e941296409709b46a5b3c3d"
+    },
+    "S3-w16": {
+     "length": 46709983,
+     "leaves": 10411,
+     "unique leaves": 9823,
+     "nodes": 646,
+     "unique nodes": 642,
+     "unique leaf bytes": 10067207,
+     "unique node bytes": 436286,
+     "total bytes": 10503493,
+     "bits/base": 1.7989,
+     "mean leaf": 4486.6,
+     "median leaf": 2893.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4113,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 37,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 17.14,
+     "mean fan-out (all nodes)": 17.11,
+     "leaf bytes at a random position (length-weighted mean)": 2261.5,
+     "level-1 node bytes at a random position (length-weighted mean)": 1396.6,
+     "top": "0x0dcbae743790ed2a05ecdca593ed8874e7b9ca4ddc47991fbf035f531ef3e9a2"
+    },
+    "S3-w48": {
+     "length": 46709983,
+     "leaves": 10208,
+     "unique leaves": 9621,
+     "nodes": 688,
+     "unique nodes": 685,
+     "unique leaf bytes": 10067611,
+     "unique node bytes": 430175,
+     "total bytes": 10497786,
+     "bits/base": 1.798,
+     "mean leaf": 4575.8,
+     "median leaf": 3060.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 39,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 15.85,
+     "mean fan-out (all nodes)": 15.84,
+     "leaf bytes at a random position (length-weighted mean)": 2258.1,
+     "level-1 node bytes at a random position (length-weighted mean)": 1305.7,
+     "top": "0xce05905b868b155032f0b669e263fda7cfdeb8c38954a7cea213e9fe8de5cf82"
+    },
+    "S4": {
+     "length": 46709983,
+     "leaves": 11404,
+     "unique leaves": 9819,
+     "nodes": 636,
+     "unique nodes": 570,
+     "unique leaf bytes": 10123609,
+     "unique node bytes": 433110,
+     "total bytes": 10556719,
+     "bits/base": 1.808,
+     "mean leaf": 4095.9,
+     "median leaf": 4096.0,
+     "max leaf": 4096,
+     "min leaf": 3295,
+     "max leaf bytes": 1051,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 763,
+     "max node children": 19,
+     "mean fan-out (non-top nodes)": 18.96,
+     "mean fan-out (all nodes)": 18.93,
+     "leaf bytes at a random position (length-weighted mean)": 1031.7,
+     "level-1 node bytes at a random position (length-weighted mean)": 762.8,
+     "top": "0x86a3fd12ff04cc54994de08e767bad72ba250ff2e6bdad80cdca69587c3ef581"
+    },
+    "S5a": {
+     "length": 46709983,
+     "leaves": 13887,
+     "unique leaves": 13212,
+     "nodes": 774,
+     "unique nodes": 768,
+     "unique leaf bytes": 10080833,
+     "unique node bytes": 580304,
+     "total bytes": 10661137,
+     "bits/base": 1.8259,
+     "mean leaf": 3363.6,
+     "median leaf": 2076.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 54,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 18.96,
+     "mean fan-out (all nodes)": 18.94,
+     "leaf bytes at a random position (length-weighted mean)": 1859.6,
+     "level-1 node bytes at a random position (length-weighted mean)": 1347.6,
+     "top": "0x9f77974c70ced5bd7fe1b5c21dbb005f7351b734de402c4b941015bc5b256fe3"
+    },
+    "S5a-t": {
+     "length": 46709983,
+     "leaves": 10709,
+     "unique leaves": 10116,
+     "nodes": 594,
+     "unique nodes": 589,
+     "unique leaf bytes": 10069618,
+     "unique node bytes": 445767,
+     "total bytes": 10515385,
+     "bits/base": 1.801,
+     "mean leaf": 4361.8,
+     "median leaf": 2808.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4123,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 33,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 19.06,
+     "mean fan-out (all nodes)": 19.03,
+     "leaf bytes at a random position (length-weighted mean)": 2203.1,
+     "level-1 node bytes at a random position (length-weighted mean)": 1323.4,
+     "top": "0x2b689bcd6961281a161d2eb05c206f3e5d68d4afe74d5892fda06e5a4c4f74fa"
+    },
+    "S5b": {
+     "length": 46709983,
+     "leaves": 10243,
+     "unique leaves": 10058,
+     "nodes": 584,
+     "unique nodes": 582,
+     "unique leaf bytes": 11591239,
+     "unique node bytes": 434386,
+     "total bytes": 12025625,
+     "bits/base": 2.0596,
+     "mean leaf": 4560.2,
+     "median leaf": 2886.0,
+     "max leaf": 5013986,
+     "min leaf": 1024,
+     "max leaf bytes": 1253515,
+     "leaves longer than 16384": 93,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 6,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 18.56,
+     "mean fan-out (all nodes)": 18.54,
+     "leaf bytes at a random position (length-weighted mean)": 136671.0,
+     "level-1 node bytes at a random position (length-weighted mean)": 1070.3,
+     "top": "0x32222fde73a3e5de907245fba2d227b92443958cdb0fb2618ae024800a17d46a"
+    },
+    "S5c": {
+     "length": 46709983,
+     "leaves": 10709,
+     "unique leaves": 10151,
+     "nodes": 577,
+     "unique nodes": 573,
+     "unique leaf bytes": 10064185,
+     "unique node bytes": 452483,
+     "total bytes": 10516668,
+     "bits/base": 1.8012,
+     "mean leaf": 4361.8,
+     "median leaf": 3022.0,
+     "max leaf": 16384,
+     "min leaf": 1024,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 16,
+     "nodes with more than 255 children (escape header)": 1,
+     "depth": 4,
+     "max node bytes": 12287,
+     "max node children": 307,
+     "mean fan-out (non-top nodes)": 19.59,
+     "mean fan-out (all nodes)": 19.56,
+     "leaf bytes at a random position (length-weighted mean)": 1910.5,
+     "level-1 node bytes at a random position (length-weighted mean)": 2600.2,
+     "top": "0xd0abf467b9b28fc4ceae91623f545ac429ed264145b2a7d40bd28e6475bbdc26"
+    }
+   }
+  },
+  "random 20 Mb": {
+   "info": {
+    "length": 20000000,
+    "AMST leaves (target)": 4901,
+    "AMST id": "0x23b7c282988a531469537e011a88370d30222907a435e1b2633a1787d056cfb4",
+    "calibrated thresholds": {
+     "S2-w16": {
+      "tau": 4510236035150046,
+      "effective 1/theta": 4090.0
+     },
+     "S2-w64": {
+      "tau": 4536044148329118,
+      "effective 1/theta": 4066.7
+     },
+     "S5a-t": {
+      "tau": 4447495271225862,
+      "effective 1/theta": 4147.7
+     }
+    },
+    "all-N window is a cut candidate": {
+     "S1": "never",
+     "S2-w16": "never",
+     "S2-w64": "never",
+     "S3-w16": "never",
+     "S3-w48": "never",
+     "S5a": "never",
+     "S5a-t": "never",
+     "S5b": "never",
+     "S5c": "never"
+    }
+   },
+   "schemes": {
+    "S1": {
+     "length": 20000000,
+     "leaves": 4901,
+     "unique leaves": 4901,
+     "nodes": 280,
+     "unique nodes": 280,
+     "unique leaf bytes": 5036169,
+     "unique node bytes": 208040,
+     "total bytes": 5244209,
+     "bits/base": 2.0977,
+     "mean leaf": 4080.8,
+     "median leaf": 3150.0,
+     "max leaf": 16384,
+     "min leaf": 526,
+     "max leaf bytes": 4103,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 18.56,
+     "mean fan-out (all nodes)": 18.5,
+     "leaf bytes at a random position (length-weighted mean)": 1579.0,
+     "level-1 node bytes at a random position (length-weighted mean)": 1151.4,
+     "top": "0x4738e9b7c669c4f25ccc45aa531d82e17a53740030d83ebc10e8b01fd7c70b8b"
+    },
+    "S2-w16": {
+     "length": 20000000,
+     "leaves": 4901,
+     "unique leaves": 4901,
+     "nodes": 276,
+     "unique nodes": 276,
+     "unique leaf bytes": 5036125,
+     "unique node bytes": 207868,
+     "total bytes": 5243993,
+     "bits/base": 2.0976,
+     "mean leaf": 4080.8,
+     "median leaf": 2804.0,
+     "max leaf": 36366,
+     "min leaf": 1,
+     "max leaf bytes": 9099,
+     "leaves longer than 16384": 62,
+     "leaves shorter than 16": 17,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 11,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 4403,
+     "max node children": 110,
+     "mean fan-out (non-top nodes)": 18.81,
+     "mean fan-out (all nodes)": 18.75,
+     "leaf bytes at a random position (length-weighted mean)": 2021.6,
+     "level-1 node bytes at a random position (length-weighted mean)": 1539.7,
+     "top": "0xf7faf4e9816327da460480d196d58a44bd97e170da161eefe990cd0fe836a1de"
+    },
+    "S2-w64": {
+     "length": 20000000,
+     "leaves": 4901,
+     "unique leaves": 4900,
+     "nodes": 253,
+     "unique nodes": 253,
+     "unique leaf bytes": 5036143,
+     "unique node bytes": 206879,
+     "total bytes": 5243022,
+     "bits/base": 2.0972,
+     "mean leaf": 4080.8,
+     "median leaf": 2829.0,
+     "max leaf": 41363,
+     "min leaf": 1,
+     "max leaf bytes": 10348,
+     "leaves longer than 16384": 102,
+     "leaves shorter than 16": 16,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 12,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 4403,
+     "max node children": 110,
+     "mean fan-out (non-top nodes)": 20.4,
+     "mean fan-out (all nodes)": 20.37,
+     "leaf bytes at a random position (length-weighted mean)": 2078.7,
+     "level-1 node bytes at a random position (length-weighted mean)": 1594.9,
+     "top": "0x3c32cf126a1b7a00b4a61020647ae56225a316dd00bda37526e651237b03bd02"
+    },
+    "S3-w16": {
+     "length": 20000000,
+     "leaves": 4874,
+     "unique leaves": 4874,
+     "nodes": 321,
+     "unique nodes": 321,
+     "unique leaf bytes": 5035917,
+     "unique node bytes": 208723,
+     "total bytes": 5244640,
+     "bits/base": 2.0979,
+     "mean leaf": 4103.4,
+     "median leaf": 2939.0,
+     "max leaf": 16384,
+     "min leaf": 3,
+     "max leaf bytes": 4103,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 7,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 16.18,
+     "mean fan-out (all nodes)": 16.18,
+     "leaf bytes at a random position (length-weighted mean)": 1912.2,
+     "level-1 node bytes at a random position (length-weighted mean)": 1133.8,
+     "top": "0xfd707ef94b0ac7826c34886ce152afcb483415317e342d84b97595ee35602d91"
+    },
+    "S3-w48": {
+     "length": 20000000,
+     "leaves": 5017,
+     "unique leaves": 5017,
+     "nodes": 370,
+     "unique nodes": 370,
+     "unique leaf bytes": 5036961,
+     "unique node bytes": 216550,
+     "total bytes": 5253511,
+     "bits/base": 2.1014,
+     "mean leaf": 3986.4,
+     "median leaf": 2783.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4103,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 20,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 14.51,
+     "mean fan-out (all nodes)": 14.56,
+     "leaf bytes at a random position (length-weighted mean)": 1923.6,
+     "level-1 node bytes at a random position (length-weighted mean)": 1074.1,
+     "top": "0xd1b6cdc24d5c77cecf5aa285d1bc99ae2a27b3c577394a59744a5eab4afe34f4"
+    },
+    "S4": {
+     "length": 20000000,
+     "leaves": 4883,
+     "unique leaves": 4883,
+     "nodes": 272,
+     "unique nodes": 272,
+     "unique leaf bytes": 5034181,
+     "unique node bytes": 206976,
+     "total bytes": 5241157,
+     "bits/base": 2.0965,
+     "mean leaf": 4095.8,
+     "median leaf": 4096.0,
+     "max leaf": 4096,
+     "min leaf": 3328,
+     "max leaf bytes": 1031,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 763,
+     "max node children": 19,
+     "mean fan-out (non-top nodes)": 18.97,
+     "mean fan-out (all nodes)": 18.95,
+     "leaf bytes at a random position (length-weighted mean)": 1031.0,
+     "level-1 node bytes at a random position (length-weighted mean)": 763.0,
+     "top": "0x89ec3c36776105e0fbe955fcb596d608b534697513749d2d81685559cf1d5095"
+    },
+    "S5a": {
+     "length": 20000000,
+     "leaves": 6498,
+     "unique leaves": 6497,
+     "nodes": 384,
+     "unique nodes": 384,
+     "unique leaf bytes": 5047913,
+     "unique node bytes": 276392,
+     "total bytes": 5324305,
+     "bits/base": 2.1297,
+     "mean leaf": 3077.9,
+     "median leaf": 2142.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4103,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 33,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 17.91,
+     "mean fan-out (all nodes)": 17.92,
+     "leaf bytes at a random position (length-weighted mean)": 1519.4,
+     "level-1 node bytes at a random position (length-weighted mean)": 1168.4,
+     "top": "0x865fe8583442b1d6ee3c9aeef9a62e097023e7c3731f0b080c04f56bf6ea3fe8"
+    },
+    "S5a-t": {
+     "length": 20000000,
+     "leaves": 4901,
+     "unique leaves": 4901,
+     "nodes": 296,
+     "unique nodes": 296,
+     "unique leaf bytes": 5036069,
+     "unique node bytes": 208728,
+     "total bytes": 5244797,
+     "bits/base": 2.0979,
+     "mean leaf": 4080.8,
+     "median leaf": 2887.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4103,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 19,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 17.57,
+     "mean fan-out (all nodes)": 17.55,
+     "leaf bytes at a random position (length-weighted mean)": 1932.6,
+     "level-1 node bytes at a random position (length-weighted mean)": 1153.0,
+     "top": "0x243bafdf08fed77aa9c53893c973b6a3fe54fff0322c7b061aa0b9480754be3c"
+    },
+    "S5b": {
+     "length": 20000000,
+     "leaves": 4866,
+     "unique leaves": 4866,
+     "nodes": 279,
+     "unique nodes": 279,
+     "unique leaf bytes": 5035926,
+     "unique node bytes": 206597,
+     "total bytes": 5242523,
+     "bits/base": 2.097,
+     "mean leaf": 4110.2,
+     "median leaf": 3150.5,
+     "max leaf": 35566,
+     "min leaf": 526,
+     "max leaf bytes": 8899,
+     "leaves longer than 16384": 41,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 18.49,
+     "mean fan-out (all nodes)": 18.44,
+     "leaf bytes at a random position (length-weighted mean)": 1635.5,
+     "level-1 node bytes at a random position (length-weighted mean)": 1148.4,
+     "top": "0xd37cacd6b2760fb4f353220d8a845ff5ef6469cd0d672f523d3081f83140bfad"
+    },
+    "S5c": {
+     "length": 20000000,
+     "leaves": 4901,
+     "unique leaves": 4901,
+     "nodes": 263,
+     "unique nodes": 263,
+     "unique leaf bytes": 5036169,
+     "unique node bytes": 207309,
+     "total bytes": 5243478,
+     "bits/base": 2.0974,
+     "mean leaf": 4080.8,
+     "median leaf": 3150.0,
+     "max leaf": 16384,
+     "min leaf": 526,
+     "max leaf bytes": 4103,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 7,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 4843,
+     "max node children": 121,
+     "mean fan-out (non-top nodes)": 19.68,
+     "mean fan-out (all nodes)": 19.63,
+     "leaf bytes at a random position (length-weighted mean)": 1579.0,
+     "level-1 node bytes at a random position (length-weighted mean)": 1352.6,
+     "top": "0x8510cc672a86ec0ed58ace80919492df8cfc2db06d626aed5f6b49ad25f6282e"
+    }
+   }
+  },
+  "chr22": {
+   "info": {
+    "length": 50818468,
+    "AMST leaves (target)": 10060,
+    "AMST id": "0xff62f9f60bb7d4afb87dae74ba21e6600bac2d5f9f654b06a50f0e649e329b9b",
+    "calibrated thresholds": {
+     "S2-w16": {
+      "tau": 5374866403355898,
+      "effective 1/theta": 3432.0
+     },
+     "S2-w64": {
+      "tau": 5081629906168276,
+      "effective 1/theta": 3630.1
+     },
+     "S5a-t": {
+      "tau": 4252783372262877,
+      "effective 1/theta": 4337.6
+     }
+    },
+    "all-N window is a cut candidate": {
+     "S1": "never",
+     "S2-w16": "never",
+     "S2-w64": "never",
+     "S3-w16": "never",
+     "S3-w48": "never",
+     "S5a": "never",
+     "S5a-t": "never",
+     "S5b": "never",
+     "S5c": "never"
+    }
+   },
+   "schemes": {
+    "S1": {
+     "length": 50818468,
+     "leaves": 10060,
+     "unique leaves": 9241,
+     "nodes": 545,
+     "unique nodes": 535,
+     "unique leaf bytes": 9428557,
+     "unique node bytes": 400165,
+     "total bytes": 9828722,
+     "bits/base": 1.5473,
+     "mean leaf": 5051.5,
+     "median leaf": 3401.5,
+     "max leaf": 16384,
+     "min leaf": 1024,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 19.45,
+     "mean fan-out (all nodes)": 19.46,
+     "leaf bytes at a random position (length-weighted mean)": 2230.7,
+     "level-1 node bytes at a random position (length-weighted mean)": 1501.5,
+     "top": "0x6e4e0eb3cbcc47258d7d45ecfda538d373fb92d82081f7e2126ee8ed4a7dd3a1"
+    },
+    "S2-w16": {
+     "length": 50818468,
+     "leaves": 9985,
+     "unique leaves": 9946,
+     "nodes": 516,
+     "unique nodes": 516,
+     "unique leaf bytes": 12776512,
+     "unique node bytes": 421548,
+     "total bytes": 13198060,
+     "bits/base": 2.0777,
+     "mean leaf": 5089.5,
+     "median leaf": 2581.0,
+     "max leaf": 10510186,
+     "min leaf": 1,
+     "max leaf bytes": 2627565,
+     "leaves longer than 16384": 142,
+     "leaves shorter than 16": 38,
+     "leaves longer than 65535 (widened N2R fields)": 5,
+     "nodes with more than 64 children": 20,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 4563,
+     "max node children": 114,
+     "mean fan-out (non-top nodes)": 20.38,
+     "mean fan-out (all nodes)": 20.35,
+     "leaf bytes at a random position (length-weighted mean)": 570274.5,
+     "level-1 node bytes at a random position (length-weighted mean)": 1407.7,
+     "top": "0x3436f2fceabb1e5552a795c787321f9b82e7a16256b6bca436999ed1c9b91fd2"
+    },
+    "S2-w64": {
+     "length": 50818468,
+     "leaves": 10060,
+     "unique leaves": 10046,
+     "nodes": 560,
+     "unique nodes": 560,
+     "unique leaf bytes": 12777161,
+     "unique node bytes": 426440,
+     "total bytes": 13203601,
+     "bits/base": 2.0786,
+     "mean leaf": 5051.5,
+     "median leaf": 2499.5,
+     "max leaf": 10511901,
+     "min leaf": 1,
+     "max leaf bytes": 2627994,
+     "leaves longer than 16384": 137,
+     "leaves shorter than 16": 45,
+     "leaves longer than 65535 (widened N2R fields)": 6,
+     "nodes with more than 64 children": 18,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 4203,
+     "max node children": 105,
+     "mean fan-out (non-top nodes)": 18.99,
+     "mean fan-out (all nodes)": 18.96,
+     "leaf bytes at a random position (length-weighted mean)": 570533.2,
+     "level-1 node bytes at a random position (length-weighted mean)": 1273.3,
+     "top": "0xe5a80ce400896218d4122d535ebf5f88d525530c6b54c23673e919ff70dfde83"
+    },
+    "S3-w16": {
+     "length": 50818468,
+     "leaves": 9619,
+     "unique leaves": 8793,
+     "nodes": 618,
+     "unique nodes": 608,
+     "unique leaf bytes": 9431117,
+     "unique node bytes": 385664,
+     "total bytes": 9816781,
+     "bits/base": 1.5454,
+     "mean leaf": 5283.1,
+     "median leaf": 3461.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 34,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 16.59,
+     "mean fan-out (all nodes)": 16.56,
+     "leaf bytes at a random position (length-weighted mean)": 2562.8,
+     "level-1 node bytes at a random position (length-weighted mean)": 1501.9,
+     "top": "0x6d832365079bdc722f24e2867260aebe90ccbea259b43061611925e5ca9a0f94"
+    },
+    "S3-w48": {
+     "length": 50818468,
+     "leaves": 10345,
+     "unique leaves": 9517,
+     "nodes": 679,
+     "unique nodes": 669,
+     "unique leaf bytes": 9435243,
+     "unique node bytes": 417327,
+     "total bytes": 9852570,
+     "bits/base": 1.551,
+     "mean leaf": 4912.4,
+     "median leaf": 3090.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4113,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 38,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 16.26,
+     "mean fan-out (all nodes)": 16.23,
+     "leaf bytes at a random position (length-weighted mean)": 2472.0,
+     "level-1 node bytes at a random position (length-weighted mean)": 1488.5,
+     "top": "0x0b4bb84ce37b5ac63d1dad465133edffabc9695b4125df40309a65b6138ea720"
+    },
+    "S4": {
+     "length": 50818468,
+     "leaves": 12407,
+     "unique leaves": 9072,
+     "nodes": 691,
+     "unique nodes": 522,
+     "unique leaf bytes": 9353356,
+     "unique node bytes": 397006,
+     "total bytes": 9750362,
+     "bits/base": 1.5349,
+     "mean leaf": 4096.0,
+     "median leaf": 4096.0,
+     "max leaf": 4096,
+     "min leaf": 3492,
+     "max leaf bytes": 1041,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 763,
+     "max node children": 19,
+     "mean fan-out (non-top nodes)": 18.98,
+     "mean fan-out (all nodes)": 18.95,
+     "leaf bytes at a random position (length-weighted mean)": 1032.4,
+     "level-1 node bytes at a random position (length-weighted mean)": 763.0,
+     "top": "0xf9cfd647684ef61b8795304985191f0641a650d137a48dd99f196289604ba7ee"
+    },
+    "S5a": {
+     "length": 50818468,
+     "leaves": 13298,
+     "unique leaves": 12440,
+     "nodes": 686,
+     "unique nodes": 676,
+     "unique leaf bytes": 9450481,
+     "unique node bytes": 535748,
+     "total bytes": 9986229,
+     "bits/base": 1.5721,
+     "mean leaf": 3821.5,
+     "median leaf": 2270.5,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 50,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 4,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 20.41,
+     "mean fan-out (all nodes)": 20.38,
+     "leaf bytes at a random position (length-weighted mean)": 2182.9,
+     "level-1 node bytes at a random position (length-weighted mean)": 1555.8,
+     "top": "0x28ba86ae7a687f884c0356218872507b9478fcc797abb3c71a99f01e86a09d94"
+    },
+    "S5a-t": {
+     "length": 50818468,
+     "leaves": 10020,
+     "unique leaves": 9188,
+     "nodes": 557,
+     "unique nodes": 547,
+     "unique leaf bytes": 9428559,
+     "unique node bytes": 399081,
+     "total bytes": 9827640,
+     "bits/base": 1.5471,
+     "mean leaf": 5071.7,
+     "median leaf": 3234.0,
+     "max leaf": 16384,
+     "min leaf": 1,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 26,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 18.96,
+     "mean fan-out (all nodes)": 18.99,
+     "leaf bytes at a random position (length-weighted mean)": 2507.9,
+     "level-1 node bytes at a random position (length-weighted mean)": 1519.1,
+     "top": "0xd9f21c390e4041b72eab293bd178613a1c0962516e23dba85e84b0169ed8d640"
+    },
+    "S5b": {
+     "length": 50818468,
+     "leaves": 9188,
+     "unique leaves": 9185,
+     "nodes": 529,
+     "unique nodes": 529,
+     "unique leaf bytes": 12770425,
+     "unique node bytes": 390227,
+     "total bytes": 13160652,
+     "bits/base": 2.0718,
+     "mean leaf": 5531.0,
+     "median leaf": 3118.0,
+     "max leaf": 10510080,
+     "min leaf": 1024,
+     "max leaf bytes": 2627538,
+     "leaves longer than 16384": 78,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 4,
+     "nodes with more than 64 children": 0,
+     "nodes with more than 255 children (escape header)": 0,
+     "depth": 3,
+     "max node bytes": 2563,
+     "max node children": 64,
+     "mean fan-out (non-top nodes)": 18.36,
+     "mean fan-out (all nodes)": 18.37,
+     "leaf bytes at a random position (length-weighted mean)": 569828.3,
+     "level-1 node bytes at a random position (length-weighted mean)": 937.4,
+     "top": "0x07fc67876087aa428d4c63d83d48abbc2d94bf05215b81fc0b5739e60baf6643"
+    },
+    "S5c": {
+     "length": 50818468,
+     "leaves": 10060,
+     "unique leaves": 9241,
+     "nodes": 525,
+     "unique nodes": 525,
+     "unique leaf bytes": 9428557,
+     "unique node bytes": 424939,
+     "total bytes": 9853496,
+     "bits/base": 1.5512,
+     "mean leaf": 5051.5,
+     "median leaf": 3401.5,
+     "max leaf": 16384,
+     "min leaf": 1024,
+     "max leaf bytes": 4108,
+     "leaves longer than 16384": 0,
+     "leaves shorter than 16": 0,
+     "leaves longer than 65535 (widened N2R fields)": 0,
+     "nodes with more than 64 children": 14,
+     "nodes with more than 255 children (escape header)": 1,
+     "depth": 3,
+     "max node bytes": 25887,
+     "max node children": 647,
+     "mean fan-out (non-top nodes)": 20.15,
+     "mean fan-out (all nodes)": 20.16,
+     "leaf bytes at a random position (length-weighted mean)": 2230.7,
+     "level-1 node bytes at a random position (length-weighted mean)": 6774.1,
+     "top": "0xcec0e25ab3ccaf7062815024c0bba5e827f6ce9eed2c6ebf76113eecb250fcec"
+    }
+   }
+  }
+ },
+ "M2": {
+  "N bases": 6621364,
+  "N runs": 52,
+  "longest N run": 5010000,
+  "schemes": {
+   "S1": {
+    "all-N leaves": 373,
+    "unique all-N leaves": 1,
+    "leaves overlapping N": 446,
+    "unique leaves overlapping N": 73,
+    "bytes of unique leaves overlapping N": 183605,
+    "largest all-N leaf (symbols)": 16384,
+    "largest all-N leaf (bytes)": 4108,
+    "largest leaf overlapping N (symbols)": 16384,
+    "largest leaf overlapping N (bytes)": 4108,
+    "largest leaf (symbols)": 16384,
+    "largest leaf (bytes)": 4108,
+    "largest node (bytes)": 2563,
+    "largest node (children)": 64,
+    "largest object (bytes)": 4108
+   },
+   "S2-w16": {
+    "all-N leaves": 0,
+    "unique all-N leaves": 0,
+    "leaves overlapping N": 44,
+    "unique leaves overlapping N": 44,
+    "bytes of unique leaves overlapping N": 1740283,
+    "largest all-N leaf (symbols)": 0,
+    "largest all-N leaf (bytes)": 0,
+    "largest leaf overlapping N (symbols)": 5017167,
+    "largest leaf overlapping N (bytes)": 1254310,
+    "largest leaf (symbols)": 5017167,
+    "largest leaf (bytes)": 1254310,
+    "largest node (bytes)": 6603,
+    "largest node (children)": 165,
+    "largest object (bytes)": 1254310
+   },
+   "S2-w64": {
+    "all-N leaves": 0,
+    "unique all-N leaves": 0,
+    "leaves overlapping N": 47,
+    "unique leaves overlapping N": 47,
+    "bytes of unique leaves overlapping N": 1739975,
+    "largest all-N leaf (symbols)": 0,
+    "largest all-N leaf (bytes)": 0,
+    "largest leaf overlapping N (symbols)": 5011482,
+    "largest leaf overlapping N (bytes)": 1252889,
+    "largest leaf (symbols)": 5011482,
+    "largest leaf (bytes)": 1252889,
+    "largest node (bytes)": 6203,
+    "largest node (children)": 155,
+    "largest object (bytes)": 1252889
+   },
+   "S3-w16": {
+    "all-N leaves": 373,
+    "unique all-N leaves": 1,
+    "leaves overlapping N": 445,
+    "unique leaves overlapping N": 72,
+    "bytes of unique leaves overlapping N": 213540,
+    "largest all-N leaf (symbols)": 16384,
+    "largest all-N leaf (bytes)": 4108,
+    "largest leaf overlapping N (symbols)": 16384,
+    "largest leaf overlapping N (bytes)": 4108,
+    "largest leaf (symbols)": 16384,
+    "largest leaf (bytes)": 4113,
+    "largest node (bytes)": 2563,
+    "largest node (children)": 64,
+    "largest object (bytes)": 4113
+   },
+   "S3-w48": {
+    "all-N leaves": 374,
+    "unique all-N leaves": 1,
+    "leaves overlapping N": 449,
+    "unique leaves overlapping N": 75,
+    "bytes of unique leaves overlapping N": 202880,
+    "largest all-N leaf (symbols)": 16384,
+    "largest all-N leaf (bytes)": 4108,
+    "largest leaf overlapping N (symbols)": 16384,
+    "largest leaf overlapping N (bytes)": 4108,
+    "largest leaf (symbols)": 16384,
+    "largest leaf (bytes)": 4108,
+    "largest node (bytes)": 2563,
+    "largest node (children)": 64,
+    "largest object (bytes)": 4108
+   },
+   "S4": {
+    "all-N leaves": 1587,
+    "unique all-N leaves": 2,
+    "leaves overlapping N": 1663,
+    "unique leaves overlapping N": 78,
+    "bytes of unique leaves overlapping N": 80638,
+    "largest all-N leaf (symbols)": 4096,
+    "largest all-N leaf (bytes)": 1036,
+    "largest leaf overlapping N (symbols)": 4096,
+    "largest leaf overlapping N (bytes)": 1036,
+    "largest leaf (symbols)": 4096,
+    "largest leaf (bytes)": 1051,
+    "largest node (bytes)": 763,
+    "largest node (children)": 19,
+    "largest object (bytes)": 1051
+   },
+   "S5a": {
+    "all-N leaves": 373,
+    "unique all-N leaves": 1,
+    "leaves overlapping N": 446,
+    "unique leaves overlapping N": 73,
+    "bytes of unique leaves overlapping N": 181701,
+    "largest all-N leaf (symbols)": 16384,
+    "largest all-N leaf (bytes)": 4108,
+    "largest leaf overlapping N (symbols)": 16384,
+    "largest leaf overlapping N (bytes)": 4108,
+    "largest leaf (symbols)": 16384,
+    "largest leaf (bytes)": 4108,
+    "largest node (bytes)": 2563,
+    "largest node (children)": 64,
+    "largest object (bytes)": 4108
+   },
+   "S5a-t": {
+    "all-N leaves": 373,
+    "unique all-N leaves": 1,
+    "leaves overlapping N": 446,
+    "unique leaves overlapping N": 73,
+    "bytes of unique leaves overlapping N": 196705,
+    "largest all-N leaf (symbols)": 16384,
+    "largest all-N leaf (bytes)": 4108,
+    "largest leaf overlapping N (symbols)": 16384,
+    "largest leaf overlapping N (bytes)": 4108,
+    "largest leaf (symbols)": 16384,
+    "largest leaf (bytes)": 4123,
+    "largest node (bytes)": 2563,
+    "largest node (children)": 64,
+    "largest object (bytes)": 4123
+   },
+   "S5b": {
+    "all-N leaves": 0,
+    "unique all-N leaves": 0,
+    "leaves overlapping N": 45,
+    "unique leaves overlapping N": 45,
+    "bytes of unique leaves overlapping N": 1723516,
+    "largest all-N leaf (symbols)": 0,
+    "largest all-N leaf (bytes)": 0,
+    "largest leaf overlapping N (symbols)": 5013986,
+    "largest leaf overlapping N (bytes)": 1253515,
+    "largest leaf (symbols)": 5013986,
+    "largest leaf (bytes)": 1253515,
+    "largest node (bytes)": 2563,
+    "largest node (children)": 64,
+    "largest object (bytes)": 1253515
+   },
+   "S5c": {
+    "all-N leaves": 373,
+    "unique all-N leaves": 1,
+    "leaves overlapping N": 446,
+    "unique leaves overlapping N": 73,
+    "bytes of unique leaves overlapping N": 183605,
+    "largest all-N leaf (symbols)": 16384,
+    "largest all-N leaf (bytes)": 4108,
+    "largest leaf overlapping N (symbols)": 16384,
+    "largest leaf overlapping N (bytes)": 4108,
+    "largest leaf (symbols)": 16384,
+    "largest leaf (bytes)": 4108,
+    "largest node (bytes)": 12287,
+    "largest node (children)": 307,
+    "largest object (bytes)": 12287
+   }
+  }
+ },
+ "M3": {
+  "S1": {
+   "context symbols before a leaf (rule)": 0,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 0,
+   "chr21 leaves": 10709,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 0,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 0,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 2000,
+   "swap trials where the leaf is no longer canonical": 0,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 0,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 0,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 0,
+   "nodes": {
+    "sampled nodes": 592,
+    "false rejects": 0,
+    "near-miss groups tested": 1180,
+    "false accepts": 0
+   },
+   "disagreements with segment.leaf_is_valid": 0
+  },
+  "S2-w16": {
+   "context symbols before a leaf (rule)": 15,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 38,
+   "chr21 leaves": 10709,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 8,
+   "near-miss segments tested": 7998,
+   "false accepts among near misses": 8,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 1994,
+   "swap trials where the leaf is no longer canonical": 15,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 7,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 8,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 7,
+   "nodes": {
+    "sampled nodes": 588,
+    "false rejects": 0,
+    "near-miss groups tested": 1135,
+    "false accepts": 0
+   },
+   "example": {
+    "leaf": {
+     "chr21 start": 14403272,
+     "length": 17486,
+     "leaf hash": "0x4d00ac4ba157d8bc2635ec445759cb22e67b67e85b546f3f01339b647c3c5fbe",
+     "first letters": "TCTATCACCCAGGCTGGAGTGCAG"
+    },
+    "context A (chr21)": {
+     "predecessor tail": "GAGACAGGAGCTGGC",
+     "leaf is canonical": true
+    },
+    "context B": {
+     "predecessor": {
+      "chr21 start": 40618803,
+      "length": 5205
+     },
+     "predecessor tail": "GTTTGTCTTTCAGTC",
+     "predecessor is a leaf": true,
+     "leaf is canonical": false,
+     "leaf starting at the same place ends after (symbols)": 3,
+     "deciding window (ends at leaf offset)": 2,
+     "deciding window": "TTGTCTTTCAGTCTCT",
+     "window letters from the predecessor": 13
+    },
+    "leaf-only predicate on the leaf bytes": true
+   }
+  },
+  "S2-w64": {
+   "context symbols before a leaf (rule)": 63,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 199,
+   "chr21 leaves": 10709,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 38,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 36,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 1965,
+   "swap trials where the leaf is no longer canonical": 81,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 46,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 35,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 46,
+   "nodes": {
+    "sampled nodes": 574,
+    "false rejects": 0,
+    "near-miss groups tested": 1111,
+    "false accepts": 0
+   },
+   "example": {
+    "leaf": {
+     "chr21 start": 7260239,
+     "length": 7908,
+     "leaf hash": "0x020fc7a28f1bd946f26c949caea1e70d4d1778a8b8881c29083ecd284c3b4d4d",
+     "first letters": "GAAAGGAGTGGAGTGGTGTGGAATGGAATGGAGTGGAATGGAACGGAACCAAACTGAACAGAGTGGAAAGGA"
+    },
+    "context A (chr21)": {
+     "predecessor tail": "ATGGAGTGGAGTGGAGTGCAGTGGATTGGAGTGGAATGGAGTGGAGTGGAGTGCAGTGGAGTG",
+     "leaf is canonical": true
+    },
+    "context B": {
+     "predecessor": {
+      "chr21 start": 13999051,
+      "length": 1256
+     },
+     "predecessor tail": "GGAGTGTTAGAAAAGGATGGAACAGTTTATCATAGACCAGAGCCAAGAGAGTATAATATTTAG",
+     "predecessor is a leaf": true,
+     "leaf is canonical": false,
+     "leaf starting at the same place ends after (symbols)": 48,
+     "deciding window (ends at leaf offset)": 47,
+     "deciding window": "AGAGTATAATATTTAGGAAAGGAGTGGAGTGGTGTGGAATGGAATGGAGTGGAATGGAACGGAA",
+     "window letters from the predecessor": 16
+    },
+    "leaf-only predicate on the leaf bytes": true
+   }
+  },
+  "S3-w16": {
+   "context symbols before a leaf (rule)": 15,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 37,
+   "chr21 leaves": 10411,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 8,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 7,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 1996,
+   "swap trials where the leaf is no longer canonical": 17,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 9,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 8,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 9,
+   "nodes": {
+    "sampled nodes": 645,
+    "false rejects": 0,
+    "near-miss groups tested": 1249,
+    "false accepts": 0
+   },
+   "example": {
+    "leaf": {
+     "chr21 start": 15002447,
+     "length": 5336,
+     "leaf hash": "0xbef21a20158f0ba29c54e1f51067dfe30e8a5acc21f2d9de8d84492476ca15fa",
+     "first letters": "CACATGCACAGCATGGTCAAAATT"
+    },
+    "context A (chr21)": {
+     "predecessor tail": "TTGAGAGCAGCTAAA",
+     "leaf is canonical": true
+    },
+    "context B": {
+     "predecessor": {
+      "chr21 start": 12791075,
+      "length": 1190
+     },
+     "predecessor tail": "CAGAAATTTCTTTCT",
+     "predecessor is a leaf": true,
+     "leaf is canonical": false,
+     "leaf starting at the same place ends after (symbols)": 4,
+     "deciding window (ends at leaf offset)": 3,
+     "deciding window": "AAATTTCTTTCTCACA",
+     "window letters from the predecessor": 12
+    },
+    "leaf-only predicate on the leaf bytes": true
+   }
+  },
+  "S3-w48": {
+   "context symbols before a leaf (rule)": 47,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 115,
+   "chr21 leaves": 10208,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 36,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 35,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 1980,
+   "swap trials where the leaf is no longer canonical": 56,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 20,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 36,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 20,
+   "nodes": {
+    "sampled nodes": 687,
+    "false rejects": 0,
+    "near-miss groups tested": 1322,
+    "false accepts": 0
+   },
+   "example": {
+    "leaf": {
+     "chr21 start": 13910201,
+     "length": 9074,
+     "leaf hash": "0x0d2be9a01e94722f05dbb713680830a108f56874025d412a3c5d02bc409a6d37",
+     "first letters": "GCTGATATTTGGGCAATTTGAGTATGTCAAACTAAATAATACTTGTTTTCATTTGC"
+    },
+    "context A (chr21)": {
+     "predecessor tail": "TTACTAACCTTTACTAAAGTATCAATGATGACTTGGTTGTTTAAACA",
+     "leaf is canonical": true
+    },
+    "context B": {
+     "predecessor": {
+      "chr21 start": 37752612,
+      "length": 1122
+     },
+     "predecessor tail": "CATATTTGTTAGTGCCTGTTACCTGCAGATCGAGGGAACGCTGTCAC",
+     "predecessor is a leaf": true,
+     "leaf is canonical": false,
+     "leaf starting at the same place ends after (symbols)": 17,
+     "deciding window (ends at leaf offset)": 16,
+     "deciding window": "TGTTACCTGCAGATCGAGGGAACGCTGTCACGCTGATATTTGGGCAAT",
+     "window letters from the predecessor": 31
+    },
+    "leaf-only predicate on the leaf bytes": true
+   }
+  },
+  "S4": {
+   "context symbols before a leaf (rule)": 0,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 0,
+   "chr21 leaves": 11404,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 0,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 0,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 2000,
+   "swap trials where the leaf is no longer canonical": 0,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 0,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 0,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 0,
+   "nodes": {
+    "sampled nodes": 635,
+    "false rejects": 0,
+    "near-miss groups tested": 1267,
+    "false accepts": 0
+   }
+  },
+  "S5a": {
+   "context symbols before a leaf (rule)": 15,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 54,
+   "chr21 leaves": 13887,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 7,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 7,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 1992,
+   "swap trials where the leaf is no longer canonical": 15,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 9,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 6,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 9,
+   "nodes": {
+    "sampled nodes": 773,
+    "false rejects": 0,
+    "near-miss groups tested": 1542,
+    "false accepts": 0
+   },
+   "example": {
+    "leaf": {
+     "chr21 start": 9639445,
+     "length": 7272,
+     "leaf hash": "0x185756892558c7f3ba176b133990c192683c0d3aa1b978d9d30638080713e8b3",
+     "first letters": "TCACCTTTATTCATTTGGATACCT"
+    },
+    "context A (chr21)": {
+     "predecessor tail": "GGATAAGTGTCCAAG",
+     "leaf is canonical": true
+    },
+    "context B": {
+     "predecessor": {
+      "chr21 start": 38121516,
+      "length": 713
+     },
+     "predecessor tail": "GTTAGTGTTCCCCTG",
+     "predecessor is a leaf": true,
+     "leaf is canonical": false,
+     "leaf starting at the same place ends after (symbols)": 14,
+     "deciding window (ends at leaf offset)": 13,
+     "deciding window": "TGTCACCTTTATTCAT",
+     "window letters from the predecessor": 2
+    },
+    "leaf-only predicate on the leaf bytes": true
+   }
+  },
+  "S5a-t": {
+   "context symbols before a leaf (rule)": 15,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 33,
+   "chr21 leaves": 10709,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 4,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 4,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 1993,
+   "swap trials where the leaf is no longer canonical": 11,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 8,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 3,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 7,
+   "nodes": {
+    "sampled nodes": 593,
+    "false rejects": 0,
+    "near-miss groups tested": 1183,
+    "false accepts": 0
+   },
+   "example": {
+    "leaf": {
+     "chr21 start": 6048530,
+     "length": 2394,
+     "leaf hash": "0x21756bcb1b029d20c657e84f0c96d52dcf95ea65d0d160450a8cdbac76018c01",
+     "first letters": "AACACGCCCAGGGTTGGTCCCGCC"
+    },
+    "context A (chr21)": {
+     "predecessor tail": "TGCAGGGCTCTGTTG",
+     "leaf is canonical": true
+    },
+    "context B": {
+     "predecessor": {
+      "chr21 start": 39464687,
+      "length": 1775
+     },
+     "predecessor tail": "AAAGTAGCCCTTTGA",
+     "predecessor is a leaf": true,
+     "leaf is canonical": false,
+     "leaf starting at the same place ends after (symbols)": 15,
+     "deciding window (ends at leaf offset)": 14,
+     "deciding window": "AAACACGCCCAGGGTT",
+     "window letters from the predecessor": 1
+    },
+    "leaf-only predicate on the leaf bytes": true
+   }
+  },
+  "S5b": {
+   "context symbols before a leaf (rule)": 0,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 0,
+   "chr21 leaves": 10243,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 0,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 0,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 2000,
+   "swap trials where the leaf is no longer canonical": 0,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 0,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 0,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 0,
+   "nodes": {
+    "sampled nodes": 583,
+    "false rejects": 0,
+    "near-miss groups tested": 1163,
+    "false accepts": 0
+   }
+  },
+  "S5c": {
+   "context symbols before a leaf (rule)": 0,
+   "chr21 leaves shorter than the window (end window reaches into the predecessor)": 0,
+   "chr21 leaves": 10709,
+   "context items outside a node (rule)": 0,
+   "sampled canonical leaves": 2000,
+   "false rejects (canonical leaf refused without context)": 0,
+   "near-miss segments tested": 8000,
+   "false accepts among near misses": 0,
+   "swap trials (same leaf bytes after another canonical leaf that stays a leaf)": 2000,
+   "swap trials where the leaf is no longer canonical": 0,
+   "no longer canonical: cut earlier (a window across the leaf start passes)": 0,
+   "no longer canonical: cut later (its end window reaches into the predecessor and fails)": 0,
+   "swap false accepts (not canonical, leaf-only predicate accepts)": 0,
+   "nodes": {
+    "sampled nodes": 576,
+    "false rejects": 0,
+    "near-miss groups tested": 1114,
+    "false accepts": 0
+   }
+  }
+ },
+ "M5": {
+  "ranges per length": 200,
+  "1 bp": {
+   "ranges touching N": 22,
+   "S1": {
+    "mean": 5164.0,
+    "p50": 5044.5,
+    "max": 9569
+   },
+   "S2-w16": {
+    "mean": 112674.8,
+    "p50": 5870.0,
+    "max": 1256882
+   },
+   "S2-w64": {
+    "mean": 112427.0,
+    "p50": 6011.5,
+    "max": 1254741
+   },
+   "S3-w16": {
+    "mean": 6072.4,
+    "p50": 5943.0,
+    "max": 10529
+   },
+   "S3-w48": {
+    "mean": 5571.5,
+    "p50": 5645.5,
+    "max": 9875
+   },
+   "S4": {
+    "mean": 3302.6,
+    "p50": 3403.0,
+    "max": 3408
+   },
+   "S5a": {
+    "mean": 5233.2,
+    "p50": 5008.5,
+    "max": 8480
+   },
+   "S5a-t": {
+    "mean": 5220.7,
+    "p50": 5029.0,
+    "max": 8835
+   },
+   "S5b": {
+    "mean": 111157.3,
+    "p50": 4546.5,
+    "max": 1254327
+   },
+   "S5c": {
+    "mean": 6165.8,
+    "p50": 5357.5,
+    "max": 17724
+   }
+  },
+  "1000 bp": {
+   "ranges touching N": 28,
+   "S1": {
+    "mean": 5511.2,
+    "p50": 5360.0,
+    "max": 9525
+   },
+   "S2-w16": {
+    "mean": 138419.8,
+    "p50": 7118.0,
+    "max": 1256882
+   },
+   "S2-w64": {
+    "mean": 137748.3,
+    "p50": 6345.0,
+    "max": 1254741
+   },
+   "S3-w16": {
+    "mean": 6559.9,
+    "p50": 6739.5,
+    "max": 10795
+   },
+   "S3-w48": {
+    "mean": 5885.4,
+    "p50": 5872.5,
+    "max": 9655
+   },
+   "S4": {
+    "mean": 3506.8,
+    "p50": 3403.0,
+    "max": 4444
+   },
+   "S5a": {
+    "mean": 5764.5,
+    "p50": 5530.0,
+    "max": 10195
+   },
+   "S5a-t": {
+    "mean": 5724.8,
+    "p50": 5540.0,
+    "max": 11578
+   },
+   "S5b": {
+    "mean": 136842.5,
+    "p50": 5012.5,
+    "max": 1254327
+   },
+   "S5c": {
+    "mean": 6785.2,
+    "p50": 5793.0,
+    "max": 17724
+   }
+  },
+  "100000 bp": {
+   "ranges touching N": 48,
+   "S1": {
+    "mean": 28723.8,
+    "p50": 30698.0,
+    "max": 34964
+   },
+   "S2-w16": {
+    "mean": 136997.5,
+    "p50": 32688.5,
+    "max": 1271757
+   },
+   "S2-w64": {
+    "mean": 136633.9,
+    "p50": 32229.0,
+    "max": 1270368
+   },
+   "S3-w16": {
+    "mean": 29717.8,
+    "p50": 31519.0,
+    "max": 36395
+   },
+   "S3-w48": {
+    "mean": 29160.5,
+    "p50": 30896.5,
+    "max": 38559
+   },
+   "S4": {
+    "mean": 26344.3,
+    "p50": 28910.0,
+    "max": 30719
+   },
+   "S5a": {
+    "mean": 29303.0,
+    "p50": 31192.5,
+    "max": 35992
+   },
+   "S5a-t": {
+    "mean": 29055.3,
+    "p50": 30806.5,
+    "max": 37064
+   },
+   "S5b": {
+    "mean": 135171.9,
+    "p50": 30781.0,
+    "max": 1270334
+   },
+   "S5c": {
+    "mean": 29727.5,
+    "p50": 30397.5,
+    "max": 38245
+   }
+  },
+  "S1 sizes checked against gl1seq.proof.prove": 60
+ },
+ "M7": {
+  "S1": {
+   "reads": "the leaf",
+   "mean bytes": 1098.0,
+   "max bytes": 4108
+  },
+  "S2-w16": {
+   "reads": "the leaf + the leaves covering the 15 symbols before it + one root-to-leaf path",
+   "mean bytes": 6264.1,
+   "max bytes": 1257700,
+   "mean predecessor leaves needed": 1.003,
+   "max predecessor leaves needed": 2,
+   "estimate": true
+  },
+  "S2-w64": {
+   "reads": "the leaf + the leaves covering the 63 symbols before it + one root-to-leaf path",
+   "mean bytes": 5969.6,
+   "max bytes": 1255324,
+   "mean predecessor leaves needed": 1.0186,
+   "max predecessor leaves needed": 3,
+   "estimate": true
+  },
+  "S3-w16": {
+   "reads": "the leaf + the leaves covering the 15 symbols before it + one root-to-leaf path",
+   "mean bytes": 6276.5,
+   "max bytes": 14582,
+   "mean predecessor leaves needed": 1.0033,
+   "max predecessor leaves needed": 2,
+   "estimate": true
+  },
+  "S3-w48": {
+   "reads": "the leaf + the leaves covering the 47 symbols before it + one root-to-leaf path",
+   "mean bytes": 5619.0,
+   "max bytes": 12988,
+   "mean predecessor leaves needed": 1.0111,
+   "max predecessor leaves needed": 3,
+   "estimate": true
+  },
+  "S4": {
+   "reads": "the leaf",
+   "mean bytes": 1031.7,
+   "max bytes": 1051
+  },
+  "S5a": {
+   "reads": "the leaf + the leaves covering the 15 symbols before it + one root-to-leaf path",
+   "mean bytes": 5100.2,
+   "max bytes": 13058,
+   "mean predecessor leaves needed": 1.0035,
+   "max predecessor leaves needed": 2,
+   "estimate": true
+  },
+  "S5a-t": {
+   "reads": "the leaf + the leaves covering the 15 symbols before it + one root-to-leaf path",
+   "mean bytes": 5351.0,
+   "max bytes": 12958,
+   "mean predecessor leaves needed": 1.0027,
+   "max predecessor leaves needed": 2,
+   "estimate": true
+  },
+  "S5b": {
+   "reads": "the leaf",
+   "mean bytes": 1147.4,
+   "max bytes": 1253515
+  },
+  "S5c": {
+   "reads": "the leaf",
+   "mean bytes": 1098.0,
+   "max bytes": 4108
+  }
+ },
+ "M4": {
+  "chr21 30-34 Mb": {
+   "length": 4000000,
+   "N bases": 30,
+   "leaves in the window": {
+    "S1": 1025,
+    "S2-w16": 1058,
+    "S2-w64": 1062,
+    "S3-w16": 946,
+    "S3-w48": 1008,
+    "S4": 977,
+    "S5a": 1318,
+    "S5a-t": 1079,
+    "S5b": 1020,
+    "S5c": 1025
+   },
+   "snv": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.17,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4063.71,
+       "p50": 3993.0,
+       "p99": 7484.98,
+       "max": 8429
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.21,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 5734.79,
+       "p50": 5246.0,
+       "p99": 11421.43,
+       "max": 13122
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 4.08,
+       "p50": 4.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4953.16,
+       "p50": 4745.0,
+       "p99": 10336.43,
+       "max": 11762
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.26,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 3947.27,
+       "p50": 3868.0,
+       "p99": 6946.15,
+       "max": 7278
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.01,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.2,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 3960.54,
+       "p50": 3843.5,
+       "p99": 6792.05,
+       "max": 7875
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 3.0,
+       "p50": 3.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new bytes": {
+       "mean": 2618.51,
+       "p50": 2680.0,
+       "p99": 2680.0,
+       "max": 2680
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.15,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 3822.17,
+       "p50": 3686.5,
+       "p99": 6974.2,
+       "max": 7533
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.12,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4688.2,
+       "p50": 4650.0,
+       "p99": 8042.91,
+       "max": 8392
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.17,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4182.62,
+       "p50": 3982.5,
+       "p99": 7961.43,
+       "max": 8269
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.73,
+       "p50": 4.0,
+       "p99": 6.01,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4016.31,
+       "p50": 4048.0,
+       "p99": 7119.47,
+       "max": 8035
+      }
+     }
+    }
+   },
+   "indel": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.03,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.14,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 3991.59,
+       "p50": 3858.5,
+       "p99": 7924.01,
+       "max": 8427
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.13,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5665.16,
+       "p50": 5233.5,
+       "p99": 11326.0,
+       "max": 13126
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 4.06,
+       "p50": 4.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 5227.91,
+       "p50": 5010.0,
+       "p99": 11757.03,
+       "max": 11806
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.14,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.28,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 11
+      },
+      "new bytes": {
+       "mean": 4130.64,
+       "p50": 3816.5,
+       "p99": 7992.93,
+       "max": 9774
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.07,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.22,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 3989.98,
+       "p50": 3969.5,
+       "p99": 7416.8,
+       "max": 8740
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 470.07,
+       "p50": 480.0,
+       "p99": 958.01,
+       "max": 963
+      },
+      "new nodes": {
+       "mean": 28.82,
+       "p50": 29.0,
+       "p99": 55.01,
+       "max": 56
+      },
+      "new bytes": {
+       "mean": 504914.38,
+       "p50": 515277.5,
+       "p99": 1027966.86,
+       "max": 1033867
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.03,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.13,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 3765.99,
+       "p50": 3590.0,
+       "p99": 7445.06,
+       "max": 8291
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.05,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.09,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4688.34,
+       "p50": 4582.0,
+       "p99": 8037.09,
+       "max": 8491
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.13,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4078.85,
+       "p50": 3907.5,
+       "p99": 7958.06,
+       "max": 8267
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.03,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.71,
+       "p50": 4.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 3923.95,
+       "p50": 3838.0,
+       "p99": 7582.2,
+       "max": 7982
+      }
+     }
+    }
+   },
+   "ins1k": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.31,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.18,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4316.45,
+       "p50": 4176.0,
+       "p99": 8129.43,
+       "max": 10333
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.32,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.22,
+       "p50": 3.0,
+       "p99": 6.01,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 5853.34,
+       "p50": 5554.0,
+       "p99": 11734.54,
+       "max": 13415
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.3,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 5
+      },
+      "new nodes": {
+       "mean": 4.07,
+       "p50": 4.0,
+       "p99": 7.0,
+       "max": 10
+      },
+      "new bytes": {
+       "mean": 5237.14,
+       "p50": 4987.0,
+       "p99": 10586.0,
+       "max": 10586
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.4,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.25,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4234.83,
+       "p50": 3945.0,
+       "p99": 8744.56,
+       "max": 10074
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.32,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.27,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 4174.47,
+       "p50": 3947.0,
+       "p99": 7626.44,
+       "max": 9087
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 481.32,
+       "p50": 458.0,
+       "p99": 972.01,
+       "max": 977
+      },
+      "new nodes": {
+       "mean": 29.47,
+       "p50": 28.0,
+       "p99": 56.0,
+       "max": 56
+      },
+      "new bytes": {
+       "mean": 517250.12,
+       "p50": 492084.0,
+       "p99": 1043402.31,
+       "max": 1048547
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.37,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.18,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4096.14,
+       "p50": 3869.0,
+       "p99": 8129.0,
+       "max": 8619
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.32,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.16,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4991.14,
+       "p50": 4959.0,
+       "p99": 8801.82,
+       "max": 10162
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.27,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.2,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4413.04,
+       "p50": 4241.5,
+       "p99": 8110.0,
+       "max": 10366
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.31,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.78,
+       "p50": 4.0,
+       "p99": 6.01,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 4319.59,
+       "p50": 4226.0,
+       "p99": 8328.44,
+       "max": 9813
+      }
+     }
+    }
+   },
+   "edits checked against a full rebuild": {
+    "checked": 30,
+    "identical": 30
+   }
+  },
+  "chr21 centromeric satellite": {
+   "length": 4000000,
+   "N bases": 251200,
+   "leaves in the window": {
+    "S1": 1275,
+    "S2-w16": 673,
+    "S2-w64": 770,
+    "S3-w16": 1213,
+    "S3-w48": 827,
+    "S4": 977,
+    "S5a": 1475,
+    "S5a-t": 654,
+    "S5b": 1237,
+    "S5c": 1275
+   },
+   "leaves inside the edited region": {
+    "S1": {
+     "leaves": 859,
+     "mean leaf": 2381.5,
+     "bases in leaves of exactly 16384 (%)": 17.6,
+     "leaves longer than 16384": 0
+    },
+    "S2-w16": {
+     "leaves": 234,
+     "mean leaf": 8583.2,
+     "bases in leaves of exactly 16384 (%)": 0.0,
+     "leaves longer than 16384": 39
+    },
+    "S2-w64": {
+     "leaves": 302,
+     "mean leaf": 6651.0,
+     "bases in leaves of exactly 16384 (%)": 0.0,
+     "leaves longer than 16384": 28
+    },
+    "S3-w16": {
+     "leaves": 769,
+     "mean leaf": 2661.7,
+     "bases in leaves of exactly 16384 (%)": 21.6,
+     "leaves longer than 16384": 0
+    },
+    "S3-w48": {
+     "leaves": 376,
+     "mean leaf": 5439.5,
+     "bases in leaves of exactly 16384 (%)": 20.0,
+     "leaves longer than 16384": 0
+    },
+    "S4": {
+     "leaves": 499,
+     "mean leaf": 4096.0,
+     "bases in leaves of exactly 16384 (%)": 0.0,
+     "leaves longer than 16384": 0
+    },
+    "S5a": {
+     "leaves": 913,
+     "mean leaf": 2240.6,
+     "bases in leaves of exactly 16384 (%)": 17.6,
+     "leaves longer than 16384": 0
+    },
+    "S5a-t": {
+     "leaves": 211,
+     "mean leaf": 9695.3,
+     "bases in leaves of exactly 16384 (%)": 63.3,
+     "leaves longer than 16384": 0
+    },
+    "S5b": {
+     "leaves": 837,
+     "mean leaf": 2346.2,
+     "bases in leaves of exactly 16384 (%)": 0.0,
+     "leaves longer than 16384": 11
+    },
+    "S5c": {
+     "leaves": 859,
+     "mean leaf": 2381.5,
+     "bases in leaves of exactly 16384 (%)": 17.6,
+     "leaves longer than 16384": 0
+    }
+   },
+   "snv": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.22,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 3645.95,
+       "p50": 3443.5,
+       "p99": 7435.0,
+       "max": 7789
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 3.15,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 10
+      },
+      "new bytes": {
+       "mean": 7164.1,
+       "p50": 6673.0,
+       "p99": 17302.0,
+       "max": 17302
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.02,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 2.22,
+       "p50": 2.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 7792.24,
+       "p50": 7680.5,
+       "p99": 15158.69,
+       "max": 16613
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 3.27,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4007.36,
+       "p50": 3827.5,
+       "p99": 6712.0,
+       "max": 6841
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.13,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5238.93,
+       "p50": 5298.5,
+       "p99": 7786.0,
+       "max": 8124
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 3.0,
+       "p50": 3.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new bytes": {
+       "mean": 2676.13,
+       "p50": 2680.0,
+       "p99": 2685.0,
+       "max": 2700
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.19,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4098.41,
+       "p50": 3918.0,
+       "p99": 7792.0,
+       "max": 7835
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.02,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 2.19,
+       "p50": 2.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 6114.53,
+       "p50": 6549.0,
+       "p99": 7675.0,
+       "max": 21990
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.23,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5253.54,
+       "p50": 3281.5,
+       "p99": 27277.0,
+       "max": 27406
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.19,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 3769.19,
+       "p50": 3391.0,
+       "p99": 7592.0,
+       "max": 7635
+      }
+     }
+    }
+   },
+   "indel": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.29,
+       "p50": 1.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 3.26,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4346.69,
+       "p50": 3100.5,
+       "p99": 19047.14,
+       "max": 25179
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.01,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.15,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 7333.16,
+       "p50": 6688.0,
+       "p99": 17307.38,
+       "max": 17389
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.02,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 2.19,
+       "p50": 2.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 8033.14,
+       "p50": 7788.5,
+       "p99": 15060.02,
+       "max": 15147
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.2,
+       "p50": 1.0,
+       "p99": 2.01,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.24,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 9
+      },
+      "new bytes": {
+       "mean": 4406.29,
+       "p50": 3792.0,
+       "p99": 10731.55,
+       "max": 13143
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.23,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.12,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5578.02,
+       "p50": 5291.0,
+       "p99": 11241.89,
+       "max": 16076
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 478.66,
+       "p50": 464.0,
+       "p99": 722.02,
+       "max": 725
+      },
+      "new nodes": {
+       "mean": 30.03,
+       "p50": 29.0,
+       "p99": 44.0,
+       "max": 44
+      },
+      "new bytes": {
+       "mean": 514707.71,
+       "p50": 498814.5,
+       "p99": 776316.53,
+       "max": 779386
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.29,
+       "p50": 1.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 3.24,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4809.24,
+       "p50": 3670.5,
+       "p99": 19407.54,
+       "max": 25493
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 3.2,
+       "p50": 2.0,
+       "p99": 13.0,
+       "max": 15
+      },
+      "new nodes": {
+       "mean": 2.33,
+       "p50": 2.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 14119.28,
+       "p50": 9928.5,
+       "p99": 55249.39,
+       "max": 63582
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.23,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5098.34,
+       "p50": 3115.0,
+       "p99": 27279.01,
+       "max": 27359
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.29,
+       "p50": 1.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 3.22,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4521.52,
+       "p50": 3317.5,
+       "p99": 19247.14,
+       "max": 24493
+      }
+     }
+    }
+   },
+   "ins1k": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.58,
+       "p50": 1.0,
+       "p99": 6.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 3.24,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4896.69,
+       "p50": 3224.0,
+       "p99": 24504.0,
+       "max": 24505
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.37,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.16,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 7727.04,
+       "p50": 6547.5,
+       "p99": 17638.05,
+       "max": 17685
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.28,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 2.17,
+       "p50": 2.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 7969.41,
+       "p50": 7607.5,
+       "p99": 15308.47,
+       "max": 15444
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.54,
+       "p50": 1.0,
+       "p99": 3.01,
+       "max": 5
+      },
+      "new nodes": {
+       "mean": 3.34,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4811.97,
+       "p50": 4158.5,
+       "p99": 13311.0,
+       "max": 13406
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.54,
+       "p50": 1.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new nodes": {
+       "mean": 3.16,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5955.0,
+       "p50": 5433.0,
+       "p99": 12260.03,
+       "max": 16369
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 485.58,
+       "p50": 479.5,
+       "p99": 724.01,
+       "max": 727
+      },
+      "new nodes": {
+       "mean": 30.45,
+       "p50": 30.0,
+       "p99": 44.0,
+       "max": 44
+      },
+      "new bytes": {
+       "mean": 522419.27,
+       "p50": 515806.5,
+       "p99": 778613.31,
+       "max": 781696
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.71,
+       "p50": 1.0,
+       "p99": 6.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 3.35,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 5377.44,
+       "p50": 4014.0,
+       "p99": 24904.0,
+       "max": 24905
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 3.5,
+       "p50": 2.0,
+       "p99": 15.0,
+       "max": 16
+      },
+      "new nodes": {
+       "mean": 2.4,
+       "p50": 2.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 14233.03,
+       "p50": 9592.5,
+       "p99": 59819.22,
+       "max": 63788
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.27,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.24,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5363.95,
+       "p50": 3236.5,
+       "p99": 24125.35,
+       "max": 27527
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.58,
+       "p50": 1.0,
+       "p99": 6.0,
+       "max": 6
+      },
+      "new nodes": {
+       "mean": 3.25,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5067.12,
+       "p50": 3589.0,
+       "p99": 24705.0,
+       "max": 24790
+      }
+     }
+    }
+   },
+   "edits checked against a full rebuild": {
+    "checked": 30,
+    "identical": 30
+   },
+   "window": [
+    9925000,
+    13925000
+   ],
+   "edits placed in": [
+    10900000,
+    12950000
+   ]
+  },
+  "random 4 Mb": {
+   "length": 4000000,
+   "N bases": 0,
+   "leaves in the window": {
+    "S1": 989,
+    "S2-w16": 969,
+    "S2-w64": 936,
+    "S3-w16": 907,
+    "S3-w48": 1053,
+    "S4": 977,
+    "S5a": 1313,
+    "S5a-t": 986,
+    "S5b": 985,
+    "S5c": 989
+   },
+   "snv": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.01,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 3660.33,
+       "p50": 3483.0,
+       "p99": 6267.05,
+       "max": 6383
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.77,
+       "p50": 4.0,
+       "p99": 5.01,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4564.27,
+       "p50": 4313.0,
+       "p99": 9708.0,
+       "max": 11634
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.02,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 5.01,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4977.78,
+       "p50": 4880.0,
+       "p99": 9928.99,
+       "max": 11024
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.21,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4515.44,
+       "p50": 4499.0,
+       "p99": 7392.43,
+       "max": 7632
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.25,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 3837.68,
+       "p50": 3711.0,
+       "p99": 7472.0,
+       "max": 7601
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 3.0,
+       "p50": 3.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new bytes": {
+       "mean": 2624.13,
+       "p50": 2680.0,
+       "p99": 2680.0,
+       "max": 2680
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.15,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5015.12,
+       "p50": 4884.5,
+       "p99": 8026.45,
+       "max": 9155
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4092.98,
+       "p50": 3958.0,
+       "p99": 6993.25,
+       "max": 7512
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.01,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.12,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 3711.76,
+       "p50": 3505.5,
+       "p99": 7798.0,
+       "max": 8669
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.01,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.12,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4793.17,
+       "p50": 4712.5,
+       "p99": 7327.25,
+       "max": 7503
+      }
+     }
+    }
+   },
+   "indel": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.03,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 3831.9,
+       "p50": 3733.0,
+       "p99": 6435.01,
+       "max": 6837
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.88,
+       "p50": 4.0,
+       "p99": 6.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 4479.67,
+       "p50": 4330.5,
+       "p99": 9725.87,
+       "max": 11633
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.02,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.08,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5172.78,
+       "p50": 5091.0,
+       "p99": 9886.41,
+       "max": 11023
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.09,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.22,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4663.84,
+       "p50": 4442.0,
+       "p99": 8531.75,
+       "max": 9457
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.07,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.25,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 3972.42,
+       "p50": 3839.5,
+       "p99": 7931.94,
+       "max": 8548
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 481.22,
+       "p50": 481.5,
+       "p99": 960.03,
+       "max": 976
+      },
+      "new nodes": {
+       "mean": 29.48,
+       "p50": 29.0,
+       "p99": 56.0,
+       "max": 56
+      },
+      "new bytes": {
+       "mean": 516897.64,
+       "p50": 516823.0,
+       "p99": 1030786.94,
+       "max": 1047260
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.03,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.16,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5283.19,
+       "p50": 5251.5,
+       "p99": 9076.01,
+       "max": 10078
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.08,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4353.36,
+       "p50": 4256.5,
+       "p99": 7674.27,
+       "max": 9413
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.01,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.12,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 3842.82,
+       "p50": 3733.0,
+       "p99": 6453.37,
+       "max": 8673
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.03,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 3.09,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 5018.1,
+       "p50": 4869.0,
+       "p99": 7942.1,
+       "max": 7957
+      }
+     }
+    }
+   },
+   "ins1k": {
+    "edits": 300,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 1.34,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4119.26,
+       "p50": 3911.5,
+       "p99": 8096.07,
+       "max": 9014
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.28,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.82,
+       "p50": 4.0,
+       "p99": 5.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4633.36,
+       "p50": 4421.5,
+       "p99": 8356.35,
+       "max": 8590
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.3,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.06,
+       "p50": 3.0,
+       "p99": 4.01,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5343.42,
+       "p50": 5246.0,
+       "p99": 10871.48,
+       "max": 10919
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 1.31,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.34,
+       "p50": 3.0,
+       "p99": 7.0,
+       "max": 8
+      },
+      "new bytes": {
+       "mean": 4709.39,
+       "p50": 4586.0,
+       "p99": 8269.45,
+       "max": 9058
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.34,
+       "p50": 1.0,
+       "p99": 3.01,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.27,
+       "p50": 3.0,
+       "p99": 6.0,
+       "max": 6
+      },
+      "new bytes": {
+       "mean": 4239.52,
+       "p50": 3960.0,
+       "p99": 8677.21,
+       "max": 8797
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 486.03,
+       "p50": 475.0,
+       "p99": 973.01,
+       "max": 977
+      },
+      "new nodes": {
+       "mean": 29.72,
+       "p50": 29.0,
+       "p99": 56.0,
+       "max": 56
+      },
+      "new bytes": {
+       "mean": 522292.75,
+       "p50": 510374.0,
+       "p99": 1044423.31,
+       "max": 1048537
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 1.33,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.17,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5345.3,
+       "p50": 5148.5,
+       "p99": 9370.44,
+       "max": 9584
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 1.32,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 3.17,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4663.18,
+       "p50": 4643.0,
+       "p99": 7746.75,
+       "max": 8824
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.31,
+       "p50": 1.0,
+       "p99": 2.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.11,
+       "p50": 3.0,
+       "p99": 4.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 4122.35,
+       "p50": 3916.0,
+       "p99": 8096.0,
+       "max": 8967
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 1.34,
+       "p50": 1.0,
+       "p99": 3.0,
+       "max": 4
+      },
+      "new nodes": {
+       "mean": 3.09,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 5259.59,
+       "p50": 5193.0,
+       "p99": 9096.47,
+       "max": 9780
+      }
+     }
+    }
+   },
+   "edits checked against a full rebuild": {
+    "checked": 30,
+    "identical": 30
+   }
+  },
+  "chr21 N run": {
+   "length": 2266000,
+   "N bases": 2110000,
+   "leaves in the window": {
+    "S1": 163,
+    "S2-w16": 44,
+    "S2-w64": 40,
+    "S3-w16": 163,
+    "S3-w48": 176,
+    "S4": 554,
+    "S5a": 178,
+    "S5a-t": 170,
+    "S5b": 35,
+    "S5c": 163
+   },
+   "indel in N run": {
+    "edits": 50,
+    "schemes": {
+     "S1": {
+      "new leaves": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 2.54,
+       "p50": 2.5,
+       "p99": 4.0,
+       "max": 4
+      },
+      "new bytes": {
+       "mean": 8379.64,
+       "p50": 8333.0,
+       "p99": 12837.02,
+       "max": 12838
+      }
+     },
+     "S2-w16": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 2.18,
+       "p50": 2.0,
+       "p99": 4.0,
+       "max": 4
+      },
+      "new bytes": {
+       "mean": 530328.36,
+       "p50": 530326.0,
+       "p99": 530406.12,
+       "max": 530412
+      }
+     },
+     "S2-w64": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 2.18,
+       "p50": 2.0,
+       "p99": 4.51,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 528787.12,
+       "p50": 528785.0,
+       "p99": 528886.77,
+       "max": 528900
+      }
+     },
+     "S3-w16": {
+      "new leaves": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 2.64,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 8594.72,
+       "p50": 8610.0,
+       "p99": 11998.38,
+       "max": 12017
+      }
+     },
+     "S3-w48": {
+      "new leaves": {
+       "mean": 1.5,
+       "p50": 1.5,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new nodes": {
+       "mean": 2.64,
+       "p50": 3.0,
+       "p99": 5.0,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 7748.32,
+       "p50": 7762.0,
+       "p99": 11170.02,
+       "max": 11171
+      }
+     },
+     "S4": {
+      "new leaves": {
+       "mean": 39.5,
+       "p50": 39.5,
+       "p99": 40.0,
+       "max": 40
+      },
+      "new nodes": {
+       "mean": 5.88,
+       "p50": 5.5,
+       "p99": 7.0,
+       "max": 7
+      },
+      "new bytes": {
+       "mean": 42785.24,
+       "p50": 42495.5,
+       "p99": 44165.0,
+       "max": 44165
+      }
+     },
+     "S5a": {
+      "new leaves": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new bytes": {
+       "mean": 7971.88,
+       "p50": 7972.0,
+       "p99": 11315.0,
+       "max": 11315
+      }
+     },
+     "S5a-t": {
+      "new leaves": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new bytes": {
+       "mean": 7971.88,
+       "p50": 7972.0,
+       "p99": 11315.0,
+       "max": 11315
+      }
+     },
+     "S5b": {
+      "new leaves": {
+       "mean": 1.0,
+       "p50": 1.0,
+       "p99": 1.0,
+       "max": 1
+      },
+      "new nodes": {
+       "mean": 2.0,
+       "p50": 2.0,
+       "p99": 2.0,
+       "max": 2
+      },
+      "new bytes": {
+       "mean": 528845.38,
+       "p50": 528845.5,
+       "p99": 528855.0,
+       "max": 528855
+      }
+     },
+     "S5c": {
+      "new leaves": {
+       "mean": 2.5,
+       "p50": 2.5,
+       "p99": 3.0,
+       "max": 3
+      },
+      "new nodes": {
+       "mean": 2.16,
+       "p50": 2.0,
+       "p99": 4.02,
+       "max": 5
+      },
+      "new bytes": {
+       "mean": 12018.5,
+       "p50": 12031.0,
+       "p99": 14157.84,
+       "max": 14199
+      }
+     }
+    }
+   },
+   "edits checked against a full rebuild": {
+    "checked": 10,
+    "identical": 10
+   },
+   "window": [
+    2900000,
+    5166000
+   ],
+   "N run": [
+    0,
+    5010000
+   ]
+  }
+ },
+ "M6": {
+  "region": [
+   20000000,
+   28000000
+  ],
+  "gnomAD sites in region": 694849,
+  "haplotypes": [
+   {
+    "variants": 12059,
+    "snv": 9624,
+    "indels": 2435,
+    "length": 7998802,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       280776,
+       7998802
+      ],
+      "shared %": 3.51,
+      "new bytes vs reference": 2026475,
+      "new bytes vs reference and earlier haplotypes": 2026475
+     },
+     "S2-w16": {
+      "shared bases": [
+       394510,
+       7998802
+      ],
+      "shared %": 4.93,
+      "new bytes vs reference": 2009041,
+      "new bytes vs reference and earlier haplotypes": 2009041
+     },
+     "S2-w64": {
+      "shared bases": [
+       324032,
+       7998802
+      ],
+      "shared %": 4.05,
+      "new bytes vs reference": 2025628,
+      "new bytes vs reference and earlier haplotypes": 2025628
+     },
+     "S3-w16": {
+      "shared bases": [
+       284127,
+       7998802
+      ],
+      "shared %": 3.55,
+      "new bytes vs reference": 2023831,
+      "new bytes vs reference and earlier haplotypes": 2023831
+     },
+     "S3-w48": {
+      "shared bases": [
+       268170,
+       7998802
+      ],
+      "shared %": 3.35,
+      "new bytes vs reference": 2028525,
+      "new bytes vs reference and earlier haplotypes": 2028525
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7998802
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096182,
+      "new bytes vs reference and earlier haplotypes": 2096182
+     },
+     "S5a": {
+      "shared bases": [
+       437286,
+       7998802
+      ],
+      "shared %": 5.47,
+      "new bytes vs reference": 2016125,
+      "new bytes vs reference and earlier haplotypes": 2016125
+     },
+     "S5a-t": {
+      "shared bases": [
+       323570,
+       7998802
+      ],
+      "shared %": 4.05,
+      "new bytes vs reference": 2022311,
+      "new bytes vs reference and earlier haplotypes": 2022311
+     },
+     "S5b": {
+      "shared bases": [
+       280776,
+       7998802
+      ],
+      "shared %": 3.51,
+      "new bytes vs reference": 2026100,
+      "new bytes vs reference and earlier haplotypes": 2026100
+     },
+     "S5c": {
+      "shared bases": [
+       280776,
+       7998802
+      ],
+      "shared %": 3.51,
+      "new bytes vs reference": 2026561,
+      "new bytes vs reference and earlier haplotypes": 2026561
+     }
+    }
+   },
+   {
+    "variants": 11932,
+    "snv": 9519,
+    "indels": 2413,
+    "length": 7999556,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       309250,
+       7999556
+      ],
+      "shared %": 3.87,
+      "new bytes vs reference": 2019422,
+      "new bytes vs reference and earlier haplotypes": 1964613
+     },
+     "S2-w16": {
+      "shared bases": [
+       345674,
+       7999556
+      ],
+      "shared %": 4.32,
+      "new bytes vs reference": 2022475,
+      "new bytes vs reference and earlier haplotypes": 1980469
+     },
+     "S2-w64": {
+      "shared bases": [
+       312660,
+       7999556
+      ],
+      "shared %": 3.91,
+      "new bytes vs reference": 2029203,
+      "new bytes vs reference and earlier haplotypes": 1992320
+     },
+     "S3-w16": {
+      "shared bases": [
+       312436,
+       7999556
+      ],
+      "shared %": 3.91,
+      "new bytes vs reference": 2016441,
+      "new bytes vs reference and earlier haplotypes": 1992485
+     },
+     "S3-w48": {
+      "shared bases": [
+       260086,
+       7999556
+      ],
+      "shared %": 3.25,
+      "new bytes vs reference": 2030600,
+      "new bytes vs reference and earlier haplotypes": 1995881
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7999556
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096417,
+      "new bytes vs reference and earlier haplotypes": 2096417
+     },
+     "S5a": {
+      "shared bases": [
+       474668,
+       7999556
+      ],
+      "shared %": 5.93,
+      "new bytes vs reference": 2006324,
+      "new bytes vs reference and earlier haplotypes": 1944085
+     },
+     "S5a-t": {
+      "shared bases": [
+       352681,
+       7999556
+      ],
+      "shared %": 4.41,
+      "new bytes vs reference": 2013939,
+      "new bytes vs reference and earlier haplotypes": 1961455
+     },
+     "S5b": {
+      "shared bases": [
+       309250,
+       7999556
+      ],
+      "shared %": 3.87,
+      "new bytes vs reference": 2019000,
+      "new bytes vs reference and earlier haplotypes": 1964191
+     },
+     "S5c": {
+      "shared bases": [
+       309250,
+       7999556
+      ],
+      "shared %": 3.87,
+      "new bytes vs reference": 2019551,
+      "new bytes vs reference and earlier haplotypes": 1964742
+     }
+    }
+   },
+   {
+    "variants": 12049,
+    "snv": 9603,
+    "indels": 2446,
+    "length": 7998665,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       292142,
+       7998665
+      ],
+      "shared %": 3.65,
+      "new bytes vs reference": 2024456,
+      "new bytes vs reference and earlier haplotypes": 1955947
+     },
+     "S2-w16": {
+      "shared bases": [
+       346060,
+       7998665
+      ],
+      "shared %": 4.33,
+      "new bytes vs reference": 2021941,
+      "new bytes vs reference and earlier haplotypes": 1959483
+     },
+     "S2-w64": {
+      "shared bases": [
+       312207,
+       7998665
+      ],
+      "shared %": 3.9,
+      "new bytes vs reference": 2029047,
+      "new bytes vs reference and earlier haplotypes": 1972043
+     },
+     "S3-w16": {
+      "shared bases": [
+       275782,
+       7998665
+      ],
+      "shared %": 3.45,
+      "new bytes vs reference": 2026151,
+      "new bytes vs reference and earlier haplotypes": 1972283
+     },
+     "S3-w48": {
+      "shared bases": [
+       243665,
+       7998665
+      ],
+      "shared %": 3.05,
+      "new bytes vs reference": 2034052,
+      "new bytes vs reference and earlier haplotypes": 1979970
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7998665
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096148,
+      "new bytes vs reference and earlier haplotypes": 2095117
+     },
+     "S5a": {
+      "shared bases": [
+       437479,
+       7998665
+      ],
+      "shared %": 5.47,
+      "new bytes vs reference": 2017063,
+      "new bytes vs reference and earlier haplotypes": 1932944
+     },
+     "S5a-t": {
+      "shared bases": [
+       313956,
+       7998665
+      ],
+      "shared %": 3.93,
+      "new bytes vs reference": 2025297,
+      "new bytes vs reference and earlier haplotypes": 1959287
+     },
+     "S5b": {
+      "shared bases": [
+       291001,
+       7998665
+      ],
+      "shared %": 3.64,
+      "new bytes vs reference": 2024412,
+      "new bytes vs reference and earlier haplotypes": 1955903
+     },
+     "S5c": {
+      "shared bases": [
+       292142,
+       7998665
+      ],
+      "shared %": 3.65,
+      "new bytes vs reference": 2024757,
+      "new bytes vs reference and earlier haplotypes": 1956248
+     }
+    }
+   },
+   {
+    "variants": 11915,
+    "snv": 9485,
+    "indels": 2430,
+    "length": 7999165,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       326071,
+       7999165
+      ],
+      "shared %": 4.08,
+      "new bytes vs reference": 2015542,
+      "new bytes vs reference and earlier haplotypes": 1926262
+     },
+     "S2-w16": {
+      "shared bases": [
+       383282,
+       7999165
+      ],
+      "shared %": 4.79,
+      "new bytes vs reference": 2013344,
+      "new bytes vs reference and earlier haplotypes": 1924625
+     },
+     "S2-w64": {
+      "shared bases": [
+       352512,
+       7999165
+      ],
+      "shared %": 4.41,
+      "new bytes vs reference": 2017393,
+      "new bytes vs reference and earlier haplotypes": 1931430
+     },
+     "S3-w16": {
+      "shared bases": [
+       302595,
+       7999165
+      ],
+      "shared %": 3.78,
+      "new bytes vs reference": 2020316,
+      "new bytes vs reference and earlier haplotypes": 1950774
+     },
+     "S3-w48": {
+      "shared bases": [
+       298699,
+       7999165
+      ],
+      "shared %": 3.73,
+      "new bytes vs reference": 2020595,
+      "new bytes vs reference and earlier haplotypes": 1964536
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7999165
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096273,
+      "new bytes vs reference and earlier haplotypes": 2096273
+     },
+     "S5a": {
+      "shared bases": [
+       465594,
+       7999165
+      ],
+      "shared %": 5.82,
+      "new bytes vs reference": 2009379,
+      "new bytes vs reference and earlier haplotypes": 1903429
+     },
+     "S5a-t": {
+      "shared bases": [
+       368334,
+       7999165
+      ],
+      "shared %": 4.6,
+      "new bytes vs reference": 2010576,
+      "new bytes vs reference and earlier haplotypes": 1931407
+     },
+     "S5b": {
+      "shared bases": [
+       326071,
+       7999165
+      ],
+      "shared %": 4.08,
+      "new bytes vs reference": 2015124,
+      "new bytes vs reference and earlier haplotypes": 1926138
+     },
+     "S5c": {
+      "shared bases": [
+       326071,
+       7999165
+      ],
+      "shared %": 4.08,
+      "new bytes vs reference": 2015241,
+      "new bytes vs reference and earlier haplotypes": 1925961
+     }
+    }
+   },
+   {
+    "variants": 12166,
+    "snv": 9725,
+    "indels": 2441,
+    "length": 7998981,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       284137,
+       7998981
+      ],
+      "shared %": 3.55,
+      "new bytes vs reference": 2025399,
+      "new bytes vs reference and earlier haplotypes": 1904133
+     },
+     "S2-w16": {
+      "shared bases": [
+       327460,
+       7998981
+      ],
+      "shared %": 4.09,
+      "new bytes vs reference": 2027223,
+      "new bytes vs reference and earlier haplotypes": 1905342
+     },
+     "S2-w64": {
+      "shared bases": [
+       311714,
+       7998981
+      ],
+      "shared %": 3.9,
+      "new bytes vs reference": 2029470,
+      "new bytes vs reference and earlier haplotypes": 1931232
+     },
+     "S3-w16": {
+      "shared bases": [
+       283574,
+       7998981
+      ],
+      "shared %": 3.55,
+      "new bytes vs reference": 2024240,
+      "new bytes vs reference and earlier haplotypes": 1945286
+     },
+     "S3-w48": {
+      "shared bases": [
+       238611,
+       7998981
+      ],
+      "shared %": 2.98,
+      "new bytes vs reference": 2034662,
+      "new bytes vs reference and earlier haplotypes": 1957723
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7998981
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096227,
+      "new bytes vs reference and earlier haplotypes": 2095196
+     },
+     "S5a": {
+      "shared bases": [
+       440140,
+       7998981
+      ],
+      "shared %": 5.5,
+      "new bytes vs reference": 2015222,
+      "new bytes vs reference and earlier haplotypes": 1874633
+     },
+     "S5a-t": {
+      "shared bases": [
+       315688,
+       7998981
+      ],
+      "shared %": 3.95,
+      "new bytes vs reference": 2024167,
+      "new bytes vs reference and earlier haplotypes": 1914577
+     },
+     "S5b": {
+      "shared bases": [
+       284137,
+       7998981
+      ],
+      "shared %": 3.55,
+      "new bytes vs reference": 2024839,
+      "new bytes vs reference and earlier haplotypes": 1903573
+     },
+     "S5c": {
+      "shared bases": [
+       284137,
+       7998981
+      ],
+      "shared %": 3.55,
+      "new bytes vs reference": 2025528,
+      "new bytes vs reference and earlier haplotypes": 1904219
+     }
+    }
+   },
+   {
+    "variants": 11929,
+    "snv": 9483,
+    "indels": 2446,
+    "length": 7999248,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       356087,
+       7999248
+      ],
+      "shared %": 4.45,
+      "new bytes vs reference": 2007765,
+      "new bytes vs reference and earlier haplotypes": 1888237
+     },
+     "S2-w16": {
+      "shared bases": [
+       383545,
+       7999248
+      ],
+      "shared %": 4.79,
+      "new bytes vs reference": 2012793,
+      "new bytes vs reference and earlier haplotypes": 1891836
+     },
+     "S2-w64": {
+      "shared bases": [
+       334693,
+       7999248
+      ],
+      "shared %": 4.18,
+      "new bytes vs reference": 2023927,
+      "new bytes vs reference and earlier haplotypes": 1914902
+     },
+     "S3-w16": {
+      "shared bases": [
+       312770,
+       7999248
+      ],
+      "shared %": 3.91,
+      "new bytes vs reference": 2016972,
+      "new bytes vs reference and earlier haplotypes": 1925866
+     },
+     "S3-w48": {
+      "shared bases": [
+       282516,
+       7999248
+      ],
+      "shared %": 3.53,
+      "new bytes vs reference": 2023882,
+      "new bytes vs reference and earlier haplotypes": 1925880
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7999248
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096293,
+      "new bytes vs reference and earlier haplotypes": 2095262
+     },
+     "S5a": {
+      "shared bases": [
+       493385,
+       7999248
+      ],
+      "shared %": 6.17,
+      "new bytes vs reference": 2001938,
+      "new bytes vs reference and earlier haplotypes": 1855383
+     },
+     "S5a-t": {
+      "shared bases": [
+       370905,
+       7999248
+      ],
+      "shared %": 4.64,
+      "new bytes vs reference": 2010024,
+      "new bytes vs reference and earlier haplotypes": 1901729
+     },
+     "S5b": {
+      "shared bases": [
+       356087,
+       7999248
+      ],
+      "shared %": 4.45,
+      "new bytes vs reference": 2007291,
+      "new bytes vs reference and earlier haplotypes": 1887763
+     },
+     "S5c": {
+      "shared bases": [
+       356087,
+       7999248
+      ],
+      "shared %": 4.45,
+      "new bytes vs reference": 2007464,
+      "new bytes vs reference and earlier haplotypes": 1887936
+     }
+    }
+   },
+   {
+    "variants": 11926,
+    "snv": 9532,
+    "indels": 2394,
+    "length": 7999092,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       315050,
+       7999092
+      ],
+      "shared %": 3.94,
+      "new bytes vs reference": 2018122,
+      "new bytes vs reference and earlier haplotypes": 1882652
+     },
+     "S2-w16": {
+      "shared bases": [
+       372786,
+       7999092
+      ],
+      "shared %": 4.66,
+      "new bytes vs reference": 2015056,
+      "new bytes vs reference and earlier haplotypes": 1886275
+     },
+     "S2-w64": {
+      "shared bases": [
+       315930,
+       7999092
+      ],
+      "shared %": 3.95,
+      "new bytes vs reference": 2028145,
+      "new bytes vs reference and earlier haplotypes": 1913891
+     },
+     "S3-w16": {
+      "shared bases": [
+       291436,
+       7999092
+      ],
+      "shared %": 3.64,
+      "new bytes vs reference": 2022079,
+      "new bytes vs reference and earlier haplotypes": 1928441
+     },
+     "S3-w48": {
+      "shared bases": [
+       235548,
+       7999092
+      ],
+      "shared %": 2.94,
+      "new bytes vs reference": 2036296,
+      "new bytes vs reference and earlier haplotypes": 1943699
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7999092
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096254,
+      "new bytes vs reference and earlier haplotypes": 2096254
+     },
+     "S5a": {
+      "shared bases": [
+       461811,
+       7999092
+      ],
+      "shared %": 5.77,
+      "new bytes vs reference": 2009864,
+      "new bytes vs reference and earlier haplotypes": 1855325
+     },
+     "S5a-t": {
+      "shared bases": [
+       346349,
+       7999092
+      ],
+      "shared %": 4.33,
+      "new bytes vs reference": 2015920,
+      "new bytes vs reference and earlier haplotypes": 1899911
+     },
+     "S5b": {
+      "shared bases": [
+       313909,
+       7999092
+      ],
+      "shared %": 3.92,
+      "new bytes vs reference": 2017859,
+      "new bytes vs reference and earlier haplotypes": 1882389
+     },
+     "S5c": {
+      "shared bases": [
+       315050,
+       7999092
+      ],
+      "shared %": 3.94,
+      "new bytes vs reference": 2018294,
+      "new bytes vs reference and earlier haplotypes": 1882824
+     }
+    }
+   },
+   {
+    "variants": 12013,
+    "snv": 9552,
+    "indels": 2461,
+    "length": 7998842,
+    "schemes": {
+     "S1": {
+      "shared bases": [
+       317158,
+       7998842
+      ],
+      "shared %": 3.97,
+      "new bytes vs reference": 2017800,
+      "new bytes vs reference and earlier haplotypes": 1872339
+     },
+     "S2-w16": {
+      "shared bases": [
+       409764,
+       7998842
+      ],
+      "shared %": 5.12,
+      "new bytes vs reference": 2005582,
+      "new bytes vs reference and earlier haplotypes": 1871773
+     },
+     "S2-w64": {
+      "shared bases": [
+       331864,
+       7998842
+      ],
+      "shared %": 4.15,
+      "new bytes vs reference": 2023261,
+      "new bytes vs reference and earlier haplotypes": 1879902
+     },
+     "S3-w16": {
+      "shared bases": [
+       317804,
+       7998842
+      ],
+      "shared %": 3.97,
+      "new bytes vs reference": 2015580,
+      "new bytes vs reference and earlier haplotypes": 1904793
+     },
+     "S3-w48": {
+      "shared bases": [
+       253455,
+       7998842
+      ],
+      "shared %": 3.17,
+      "new bytes vs reference": 2031290,
+      "new bytes vs reference and earlier haplotypes": 1925651
+     },
+     "S4": {
+      "shared bases": [
+       0,
+       7998842
+      ],
+      "shared %": 0.0,
+      "new bytes vs reference": 2096192,
+      "new bytes vs reference and earlier haplotypes": 2095161
+     },
+     "S5a": {
+      "shared bases": [
+       466757,
+       7998842
+      ],
+      "shared %": 5.84,
+      "new bytes vs reference": 2009321,
+      "new bytes vs reference and earlier haplotypes": 1836065
+     },
+     "S5a-t": {
+      "shared bases": [
+       361815,
+       7998842
+      ],
+      "shared %": 4.52,
+      "new bytes vs reference": 2012685,
+      "new bytes vs reference and earlier haplotypes": 1880234
+     },
+     "S5b": {
+      "shared bases": [
+       317158,
+       7998842
+      ],
+      "shared %": 3.97,
+      "new bytes vs reference": 2017244,
+      "new bytes vs reference and earlier haplotypes": 1871783
+     },
+     "S5c": {
+      "shared bases": [
+       317158,
+       7998842
+      ],
+      "shared %": 3.97,
+      "new bytes vs reference": 2017714,
+      "new bytes vs reference and earlier haplotypes": 1872210
+     }
+    }
+   }
+  ],
+  "mean variants": 11998.6,
+  "mean variants per kb": 1.5,
+  "mean indels": 2433.2,
+  "mean": {
+   "S1": {
+    "shared %": 3.88,
+    "new bytes vs reference": 2019373,
+    "new bytes vs reference and earlier haplotypes": 1927582,
+    "reference tree bytes": 2098393
+   },
+   "S2-w16": {
+    "shared %": 4.63,
+    "new bytes vs reference": 2015932,
+    "new bytes vs reference and earlier haplotypes": 1928606,
+    "reference tree bytes": 2111889
+   },
+   "S2-w64": {
+    "shared %": 4.06,
+    "new bytes vs reference": 2025759,
+    "new bytes vs reference and earlier haplotypes": 1945168,
+    "reference tree bytes": 2109126
+   },
+   "S3-w16": {
+    "shared %": 3.72,
+    "new bytes vs reference": 2020701,
+    "new bytes vs reference and earlier haplotypes": 1955470,
+    "reference tree bytes": 2098359
+   },
+   "S3-w48": {
+    "shared %": 3.25,
+    "new bytes vs reference": 2029988,
+    "new bytes vs reference and earlier haplotypes": 1965233,
+    "reference tree bytes": 2097962
+   },
+   "S4": {
+    "shared %": 0.0,
+    "new bytes vs reference": 2096248,
+    "new bytes vs reference and earlier haplotypes": 2095733,
+    "reference tree bytes": 2096528
+   },
+   "S5a": {
+    "shared %": 5.75,
+    "new bytes vs reference": 2010654,
+    "new bytes vs reference and earlier haplotypes": 1902249,
+    "reference tree bytes": 2131350
+   },
+   "S5a-t": {
+    "shared %": 4.3,
+    "new bytes vs reference": 2016865,
+    "new bytes vs reference and earlier haplotypes": 1933864,
+    "reference tree bytes": 2106899
+   },
+   "S5b": {
+    "shared %": 3.87,
+    "new bytes vs reference": 2018984,
+    "new bytes vs reference and earlier haplotypes": 1927230,
+    "reference tree bytes": 2097923
+   },
+   "S5c": {
+    "shared %": 3.88,
+    "new bytes vs reference": 2019389,
+    "new bytes vs reference and earlier haplotypes": 1927588,
+    "reference tree bytes": 2098178
+   }
+  }
+ },
+ "peak RSS MB": 908.2,
+ "summary": {
+  "M1 total bytes relative to S1 (%)": {
+   "chr21": {
+    "S1": 0.0,
+    "S2-w16": 14.81,
+    "S2-w64": 14.75,
+    "S3-w16": -0.06,
+    "S3-w48": -0.12,
+    "S4": 0.45,
+    "S5a": 1.44,
+    "S5a-t": 0.05,
+    "S5b": 14.42,
+    "S5c": 0.06
+   },
+   "random 20 Mb": {
+    "S1": 0.0,
+    "S2-w16": 0.0,
+    "S2-w64": -0.02,
+    "S3-w16": 0.01,
+    "S3-w48": 0.18,
+    "S4": -0.06,
+    "S5a": 1.53,
+    "S5a-t": 0.01,
+    "S5b": -0.03,
+    "S5c": -0.01
+   },
+   "chr22": {
+    "S1": 0.0,
+    "S2-w16": 34.28,
+    "S2-w64": 34.34,
+    "S3-w16": -0.12,
+    "S3-w48": 0.24,
+    "S4": -0.8,
+    "S5a": 1.6,
+    "S5a-t": -0.01,
+    "S5b": 33.9,
+    "S5c": 0.25
+   }
+  },
+  "M5 mean proof bytes relative to S1 (x)": {
+   "1 bp": {
+    "S1": 1.0,
+    "S2-w16": 21.82,
+    "S2-w64": 21.77,
+    "S3-w16": 1.18,
+    "S3-w48": 1.08,
+    "S4": 0.64,
+    "S5a": 1.01,
+    "S5a-t": 1.01,
+    "S5b": 21.53,
+    "S5c": 1.19
+   },
+   "1000 bp": {
+    "S1": 1.0,
+    "S2-w16": 25.12,
+    "S2-w64": 24.99,
+    "S3-w16": 1.19,
+    "S3-w48": 1.07,
+    "S4": 0.64,
+    "S5a": 1.05,
+    "S5a-t": 1.04,
+    "S5b": 24.83,
+    "S5c": 1.23
+   },
+   "100000 bp": {
+    "S1": 1.0,
+    "S2-w16": 4.77,
+    "S2-w64": 4.76,
+    "S3-w16": 1.03,
+    "S3-w48": 1.02,
+    "S4": 0.92,
+    "S5a": 1.02,
+    "S5a-t": 1.01,
+    "S5b": 4.71,
+    "S5c": 1.03
+   }
+  },
+  "M7 mean bytes relative to S1 (x)": {
+   "S1": 1.0,
+   "S2-w16": 5.71,
+   "S2-w64": 5.44,
+   "S3-w16": 5.72,
+   "S3-w48": 5.12,
+   "S4": 0.94,
+   "S5a": 4.64,
+   "S5a-t": 4.87,
+   "S5b": 1.04,
+   "S5c": 1.0
+  },
+  "M4 mean new bytes relative to S1 (x)": {
+   "chr21 30-34 Mb": {
+    "snv": {
+     "S1": 1.0,
+     "S2-w16": 1.41,
+     "S2-w64": 1.22,
+     "S3-w16": 0.97,
+     "S3-w48": 0.97,
+     "S4": 0.64,
+     "S5a": 0.94,
+     "S5a-t": 1.15,
+     "S5b": 1.03,
+     "S5c": 0.99
+    },
+    "indel": {
+     "S1": 1.0,
+     "S2-w16": 1.42,
+     "S2-w64": 1.31,
+     "S3-w16": 1.03,
+     "S3-w48": 1.0,
+     "S4": 126.49,
+     "S5a": 0.94,
+     "S5a-t": 1.17,
+     "S5b": 1.02,
+     "S5c": 0.98
+    },
+    "ins1k": {
+     "S1": 1.0,
+     "S2-w16": 1.36,
+     "S2-w64": 1.21,
+     "S3-w16": 0.98,
+     "S3-w48": 0.97,
+     "S4": 119.83,
+     "S5a": 0.95,
+     "S5a-t": 1.16,
+     "S5b": 1.02,
+     "S5c": 1.0
+    }
+   },
+   "chr21 centromeric satellite": {
+    "snv": {
+     "S1": 1.0,
+     "S2-w16": 1.96,
+     "S2-w64": 2.14,
+     "S3-w16": 1.1,
+     "S3-w48": 1.44,
+     "S4": 0.73,
+     "S5a": 1.12,
+     "S5a-t": 1.68,
+     "S5b": 1.44,
+     "S5c": 1.03
+    },
+    "indel": {
+     "S1": 1.0,
+     "S2-w16": 1.69,
+     "S2-w64": 1.85,
+     "S3-w16": 1.01,
+     "S3-w48": 1.28,
+     "S4": 118.41,
+     "S5a": 1.11,
+     "S5a-t": 3.25,
+     "S5b": 1.17,
+     "S5c": 1.04
+    },
+    "ins1k": {
+     "S1": 1.0,
+     "S2-w16": 1.58,
+     "S2-w64": 1.63,
+     "S3-w16": 0.98,
+     "S3-w48": 1.22,
+     "S4": 106.69,
+     "S5a": 1.1,
+     "S5a-t": 2.91,
+     "S5b": 1.1,
+     "S5c": 1.03
+    }
+   },
+   "random 4 Mb": {
+    "snv": {
+     "S1": 1.0,
+     "S2-w16": 1.25,
+     "S2-w64": 1.36,
+     "S3-w16": 1.23,
+     "S3-w48": 1.05,
+     "S4": 0.72,
+     "S5a": 1.37,
+     "S5a-t": 1.12,
+     "S5b": 1.01,
+     "S5c": 1.31
+    },
+    "indel": {
+     "S1": 1.0,
+     "S2-w16": 1.17,
+     "S2-w64": 1.35,
+     "S3-w16": 1.22,
+     "S3-w48": 1.04,
+     "S4": 134.89,
+     "S5a": 1.38,
+     "S5a-t": 1.14,
+     "S5b": 1.0,
+     "S5c": 1.31
+    },
+    "ins1k": {
+     "S1": 1.0,
+     "S2-w16": 1.12,
+     "S2-w64": 1.3,
+     "S3-w16": 1.14,
+     "S3-w48": 1.03,
+     "S4": 126.79,
+     "S5a": 1.3,
+     "S5a-t": 1.13,
+     "S5b": 1.0,
+     "S5c": 1.28
+    }
+   }
+  },
+  "M4 N run: mean new bytes relative to S1 (x)": {
+   "S1": 1.0,
+   "S2-w16": 63.29,
+   "S2-w64": 63.1,
+   "S3-w16": 1.03,
+   "S3-w48": 0.92,
+   "S4": 5.11,
+   "S5a": 0.95,
+   "S5a-t": 0.95,
+   "S5b": 63.11,
+   "S5c": 1.43
+  },
+  "M6 new bytes vs reference relative to S1 (x)": {
+   "S1": 1.0,
+   "S2-w16": 1.0,
+   "S2-w64": 1.0,
+   "S3-w16": 1.0,
+   "S3-w48": 1.01,
+   "S4": 1.04,
+   "S5a": 1.0,
+   "S5a-t": 1.0,
+   "S5b": 1.0,
+   "S5c": 1.0
+  },
+  "M6 new bytes vs reference relative to S1 (%)": {
+   "S1": 0.0,
+   "S2-w16": -0.17,
+   "S2-w64": 0.32,
+   "S3-w16": 0.07,
+   "S3-w48": 0.53,
+   "S4": 3.81,
+   "S5a": -0.43,
+   "S5a-t": -0.12,
+   "S5b": -0.02,
+   "S5c": 0.0
+  }
+ }
+}

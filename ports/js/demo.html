@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>gl1-seq in the browser</title>
+<style>
+  :root {
+    --paper: #fafbf9; --ink: #1a2420; --muted: #5f6b66; --rule: #d5dcd8; --field: #ffffff;
+    --accent: #2f45b0; --accent-ink: #ffffff; --ok: #1e7a3c; --bad: #b3261e;
+    --track: #e4e9e6; --leaf: #8f9c96; --mask: rgba(47, 69, 176, 0.32); --range: #2f45b0;
+    --base-a: #23893a; --base-c: #2f6fd0; --base-g: #b96a00; --base-t: #c93030; --base-x: #6b7671;
+    --sans: "Source Sans 3", "Source Sans Pro", "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", "Cascadia Mono", Menlo, "DejaVu Sans Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #111614; --ink: #e3eae6; --muted: #98a6a0; --rule: #2b3531; --field: #171d1a;
+      --accent: #8ea2ff; --accent-ink: #0d1330; --ok: #6ccb8c; --bad: #ff8a80;
+      --track: #222b27; --leaf: #5c6b64; --mask: rgba(142, 162, 255, 0.4); --range: #8ea2ff;
+      --base-a: #63c77a; --base-c: #7aa7f0; --base-g: #e0a040; --base-t: #f07070; --base-x: #95a19c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .lede { color: var(--muted); max-width: 64ch; margin: 0 0 40px; }
+  section { border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 36px; }
+  h2 { font-size: 21px; font-weight: 650; margin: 0 0 6px; }
+  .hint { color: var(--muted); max-width: 70ch; margin: 0 0 16px; font-size: 15px; }
+  textarea, input[type=text] {
+    width: 100%; background: var(--field); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px;
+    font: 13px/1.5 var(--mono); padding: 10px 12px;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  textarea.drop { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 12px 0 4px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { border: 1px solid var(--rule); padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: 15px; }
+  .seg input:checked + label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: 600 15px/1 var(--sans); border-radius: 6px; padding: 9px 14px; cursor: pointer;
+    border: 1px solid var(--rule); background: transparent; color: var(--ink);
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .status { min-height: 24px; color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+  .status.bad { color: var(--bad); }
+  .record { padding: 20px 0 18px; border-bottom: 1px solid var(--rule); }
+  .record:last-child { border-bottom: 0; }
+  .record h3 { font-size: 17px; margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+  .record h3 span { font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+  canvas.ideogram { display: block; width: 100%; height: 22px; }
+  .scale { display: flex; justify-content: space-between; color: var(--muted); font: 12px/1.4 var(--mono); margin: 2px 0 10px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+  dt { color: var(--muted); font-size: 14px; padding-top: 1px; }
+  dd { margin: 0; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+  .val { font: 13px/1.5 var(--mono); overflow-wrap: anywhere; min-width: 0; }
+  .none { color: var(--muted); font-size: 14px; }
+  .copy { font: 13px/1 var(--sans); padding: 3px 8px; border-radius: 4px; flex: none; }
+  .error { color: var(--bad); }
+  .assembly { margin: 18px 0 4px; }
+  .verdict { font-size: 26px; font-weight: 650; margin: 18px 0 2px; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.bad { color: var(--bad); }
+  .letters { font: 13px/1.6 var(--mono); overflow-wrap: anywhere; background: var(--field); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 10px 12px; margin: 12px 0 0; max-height: 320px; overflow-y: auto; }
+  .bA { color: var(--base-a); } .bC { color: var(--base-c); } .bG { color: var(--base-g); } .bT { color: var(--base-t); } .bX { color: var(--base-x); }
+  .notice { border: 1px solid var(--bad); color: var(--bad); border-radius: 6px; padding: 10px 12px; margin: 0 0 24px; display: none; }
+  @media (max-width: 560px) {
+    h1 { font-size: 25px; }
+    dl { grid-template-columns: 1fr; gap: 0; }
+    dt { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="notice" id="notice">This page loads JavaScript modules, which browsers do not run from a file. Serve this folder over HTTP,
+    for example with <code>python3 -m http.server</code> in the repository root, and open
+    <code>http://localhost:8000/ports/js/demo.html</code>.</div>
+  <h1>gl1-seq in the browser</h1>
+  <p class="lede">Compute gl1-seq v3 sequence ids from FASTA and verify range proofs on this page. Everything runs locally:
+    nothing you paste or open is sent anywhere.</p>
+
+  <section aria-labelledby="ids-h">
+    <h2 id="ids-h">Sequence ids from FASTA</h2>
+    <p class="hint">Paste FASTA or drop a file (.fa, .fasta, .fna, .faa, also gzipped). Each record gets the id that the
+      Python reference and the contracts compute for the same letters, with its soft-mask layer, refget and MD5 aliases,
+      and the assembly id of the whole file.</p>
+    <textarea id="fasta" spellcheck="false" aria-label="FASTA text" placeholder=">chr_example description&#10;ACGTNNNNacgtACGT..."></textarea>
+    <div class="controls">
+      <fieldset class="seg" id="profile">
+        <legend>Alphabet</legend>
+        <input type="radio" name="profile" id="p-dna" value="dna" checked><label for="p-dna">DNA</label>
+        <input type="radio" name="profile" id="p-rna" value="rna"><label for="p-rna">RNA</label>
+        <input type="radio" name="profile" id="p-protein" value="protein"><label for="p-protein">Protein</label>
+        <input type="radio" name="profile" id="p-text" value="text"><label for="p-text">Text</label>
+      </fieldset>
+      <button class="primary" id="compute">Compute ids</button>
+      <button id="open-fasta">Open a file</button>
+      <button id="example">Load an example</button>
+      <input type="file" id="fasta-file" hidden accept=".fa,.fasta,.fna,.faa,.fas,.txt,.gz">
+    </div>
+    <p class="status" id="ids-status" role="status"></p>
+    <div id="ids-out"></div>
+  </section>
+
+  <section aria-labelledby="proof-h">
+    <h2 id="proof-h">Verify a range proof</h2>
+    <p class="hint">Paste the JSON of a range proof, as written by <code>gsq prove</code>, <code>gsq_get</code> with
+      <code>proof: true</code> or the Python <code>prove()</code>. The page recomputes every hash from the sequence id
+      down to the letters. A proof shows which letters belong to the id it names, so compare that id with one you trust.</p>
+    <textarea id="proof" spellcheck="false" aria-label="Range proof JSON" placeholder='{"gsq": 3, "kind": "range", "id": "0x...", ...}'></textarea>
+    <label class="hint" for="trusted" style="display:block;margin:12px 0 4px">Id you trust (optional)</label>
+    <input type="text" id="trusted" spellcheck="false" placeholder="0x...">
+    <div class="controls">
+      <button class="primary" id="verify">Verify proof</button>
+      <button id="open-proof">Open a file</button>
+      <button id="make-proof" disabled>Make a proof from the first record</button>
+      <input type="file" id="proof-file" hidden accept=".json,application/json">
+    </div>
+    <div id="proof-out" role="status"></div>
+  </section>
+</main>
+
+<script>
+  // ES modules do not load from file:// URLs; say so instead of showing a dead page
+  setTimeout(function () {
+    if (!document.body.dataset.ready) document.getElementById("notice").style.display = "block";
+  }, 1500);
+</script>
+<script type="module">
+  import * as G from "./gsq.mjs";
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  let lastTree = null;   // first record with a tree, for "Make a proof"
+
+  const EXAMPLE = [
+    ">chr_demo A synthetic chromosome with a soft-masked repeat and a gap of N",
+    ...wrap(makeDna(7000, 11) + "acgtacgtacgtacgtacgtacgtacgtacgt" + "N".repeat(2000) + makeDna(9000, 29), 70),
+    ">plasmid_fragment IUPAC codes are fine; letters outside the alphabet are not",
+    "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGRYKMSWN",
+    ">tiny",
+    "acgtACGT",
+  ].join("\n");
+
+  function makeDna(n, seed) {
+    let s = seed >>> 0, out = "";
+    for (let i = 0; i < n; i++) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      out += "ACGT"[s >>> 30];
+    }
+    return out;
+  }
+  function wrap(s, w) {
+    const out = [];
+    for (let i = 0; i < s.length; i += w) out.push(s.slice(i, i + w));
+    return out;
+  }
+
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k != null) e.append(k);
+    return e;
+  }
+
+  function copyButton(text) {
+    const b = el("button", { class: "copy", type: "button", text: "Copy", "aria-label": "Copy " + text });
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select it";
+      }
+      setTimeout(() => (b.textContent = "Copy"), 1400);
+    });
+    return b;
+  }
+
+  function idRow(label, value, note) {
+    const dd = value
+      ? el("dd", {}, el("span", { class: "val", text: value }), copyButton(value))
+      : el("dd", {}, el("span", { class: "none", text: note }));
+    return [el("dt", { text: label }), dd];
+  }
+
+  // a chromosome-style bar: leaf boundaries as ticks, soft-masked runs shaded, an optional range
+  function ideogram(n, cuts, runs, range, label) {
+    const c = el("canvas", { class: "ideogram", role: "img", "aria-label": label });
+    requestAnimationFrame(() => {
+      const css = getComputedStyle(document.documentElement);
+      const color = (v) => css.getPropertyValue(v).trim();
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth, h = c.clientHeight;
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      const g = c.getContext("2d");
+      g.scale(dpr, dpr);
+      const y = 4, bh = h - 8, r = bh / 2;
+      const body = () => {
+        g.beginPath();
+        if (g.roundRect) g.roundRect(0, y, w, bh, r);
+        else g.rect(0, y, w, bh);
+      };
+      g.fillStyle = color("--track");
+      body();
+      g.fill();
+      g.save();
+      body();
+      g.clip();
+      const x = (p) => (n ? (p / n) * w : 0);
+      g.fillStyle = color("--mask");
+      for (const [s, l] of runs) g.fillRect(x(s), y, Math.max(1, x(s + l) - x(s)), bh);
+      g.fillStyle = color("--leaf");
+      for (let i = 0; i < cuts.length - 1; i++) g.fillRect(Math.round(x(cuts[i])), y, 1, bh);
+      g.restore();
+      if (range) {
+        g.strokeStyle = color("--range");
+        g.lineWidth = 2;
+        const a = x(range[0]), b = Math.max(a + 2, x(range[1]));
+        g.strokeRect(a, 1, b - a, h - 2);
+      }
+    });
+    return c;
+  }
+
+  async function readFile(file) {
+    let stream = file.stream();
+    if (/\.gz$/i.test(file.name)) {
+      if (typeof DecompressionStream === "undefined") throw new Error("this browser cannot decompress gzip");
+      stream = stream.pipeThrough(new DecompressionStream("gzip"));
+    }
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+
+  // ---------------------------------------------------------------- ids
+  let pendingBytes = null;   // a dropped or opened file (kept as bytes, not shown in full)
+
+  async function computeIds() {
+    const out = $("ids-out"), status = $("ids-status");
+    out.replaceChildren();
+    status.className = "status";
+    const profile = document.querySelector("input[name=profile]:checked").value;
+    const bytes = pendingBytes || new TextEncoder().encode($("fasta").value);
+    let records = G.parseFasta(bytes);
+    if (!records.length) {
+      if (!bytes.some((b) => b > 0x20)) {
+        status.textContent = "Paste FASTA or open a file first.";
+        return;
+      }
+      records = [{ name: "seq", description: "(no FASTA header: read as one sequence)", seq: bytes }];
+    }
+    $("compute").disabled = true;
+    const seen = new Set(), entries = [];
+    let failed = 0, symbols = 0;
+    lastTree = null;
+    const t0 = performance.now();
+    for (let k = 0; k < records.length; k++) {
+      const r = records[k];
+      status.textContent = `Record ${k + 1} of ${records.length}: ${r.name} (${fmt(r.seq.length)} bytes)`;
+      await tick();
+      const row = seen.has(r.name)
+        ? { name: r.name, description: r.description, error: "another record has this name; an assembly needs unique names" }
+        : G.recordIds(r, profile, { trees: !lastTree && r.seq.length <= 50e6 });
+      seen.add(r.name);
+      if (row.tree && !lastTree && row.n > 0) {
+        lastTree = { tree: row.tree, name: row.name };
+        $("make-proof").disabled = false;
+      }
+      if (row.error) failed++;
+      if (row.assemblyRecord && !row.error) entries.push(row.assemblyRecord);
+      symbols += row.n || 0;
+      out.append(renderRecord(row));
+    }
+    const ms = performance.now() - t0;
+    if (!failed) {
+      const aid = G.assemblyId(entries);
+      out.prepend(el("div", { class: "assembly" },
+        el("dl", {}, ...idRow(`Assembly of ${records.length} record${records.length > 1 ? "s" : ""}`, aid))));
+    }
+    status.textContent = failed
+      ? `${failed} record${failed > 1 ? "s" : ""} could not be read, so there is no assembly id. Fix the letters or names shown below.`
+      : `${fmt(symbols)} symbols in ${records.length} record${records.length > 1 ? "s" : ""}, in ${fmt(Math.round(ms))} ms.`;
+    if (failed) status.className = "status bad";
+    $("compute").disabled = false;
+  }
+
+  function renderRecord(row) {
+    const head = el("h3", { text: row.name }, row.description ? el("span", { text: row.description }) : null);
+    if (row.n === undefined) return el("div", { class: "record" }, head, el("p", { class: "meta error", text: row.error }));
+    const leafWord = row.leaves === 1 ? "leaf" : "leaves";
+    const meta = el("p", { class: "meta", text: `${fmt(row.n)} symbols in ${fmt(row.leaves)} ${leafWord}, tree depth ${row.depth}` +
+      (row.maskRuns ? `, ${fmt(row.maskRuns)} soft-masked run${row.maskRuns > 1 ? "s" : ""}` : "") });
+    const kids = [head, meta];
+    if (row.n > 0) {
+      kids.push(ideogram(row.n, row.cuts, row.runs, null, `${row.leaves} ${leafWord} across ${row.n} symbols`));
+      kids.push(el("div", { class: "scale" }, el("span", { text: "0" }), el("span", { text: fmt(row.n) })));
+    }
+    kids.push(el("dl", {},
+      ...idRow("gl1-seq id", row.id),
+      ...idRow("Soft-mask layer", row.maskId, "none (no lowercase letters)"),
+      ...idRow("View (sequence and mask)", row.viewId, "none"),
+      ...idRow("refget", row.refget, "none: refget needs every symbol to be a letter A-Z"),
+      ...idRow("MD5", row.md5, "none")));
+    if (row.error) kids.push(el("p", { class: "meta error", text: row.error }));
+    return el("div", { class: "record" }, ...kids);
+  }
+
+  // ---------------------------------------------------------------- proofs
+  function coloredLetters(text, profile) {
+    const box = el("div", { class: "letters" });
+    const nuc = G.getProfile(profile).family === "nuc";
+    const show = text.length > 20000 ? text.slice(0, 20000) : text;
+    if (!nuc) box.textContent = show;
+    else {
+      let i = 0;
+      while (i < show.length) {
+        let j = i + 1;
+        while (j < show.length && show[j] === show[i]) j++;
+        const ch = show[i];
+        const cls = ch === "A" ? "bA" : ch === "C" ? "bC" : ch === "G" ? "bG" : ch === "T" || ch === "U" ? "bT" : "bX";
+        box.append(el("span", { class: cls, text: show.slice(i, j) }));
+        i = j;
+      }
+    }
+    if (show.length < text.length) box.append(el("span", { class: "none", text: ` ... (${fmt(text.length - show.length)} more letters)` }));
+    return box;
+  }
+
+  function verify() {
+    const out = $("proof-out");
+    out.replaceChildren();
+    const txt = $("proof").value.trim();
+    if (!txt) {
+      out.append(el("p", { class: "status", text: "Paste a proof or open a proof file first." }));
+      return;
+    }
+    let proof;
+    try {
+      proof = G.parseJson(txt);       // as strictly as the reference reads gl1-seq JSON (no repeated keys, NaN or fractions)
+    } catch (e) {
+      out.append(el("p", { class: "verdict bad", text: "Not JSON" }), el("p", { class: "meta", text: e.message }));
+      return;
+    }
+    if (proof && proof.proof && !proof.top) proof = proof.proof;
+    let res;
+    try {
+      res = G.verifyProof(proof, { maxRange: 50_000_000 });
+    } catch (e) {
+      out.append(el("p", { class: "verdict bad", text: "Not verified" }), el("p", { class: "meta", text: e.message }));
+      return;
+    }
+    const trusted = $("trusted").value.trim().toLowerCase();
+    const id = String(proof.id).toLowerCase();
+    if (trusted && trusted !== id) {
+      out.append(el("p", { class: "verdict bad", text: "Not verified" }),
+        el("p", { class: "meta", text: "The proof checks out, but for a different id than the one you trust: " + proof.id }));
+      return;
+    }
+    const prof = G.getProfile(proof.profile);
+    const kind = { 1: "DNA", 2: "RNA", 3: "protein", 4: "text" }[prof.id];
+    const n = Number(proof.n), start = Number(proof.start), end = Number(proof.end);
+    const nodes = proof.nodes || [], leaves = proof.leaves || [];
+    const size = G.proofSize({ nodes, leaves });
+    out.append(
+      el("p", { class: "verdict ok", text: "Verified" }),
+      el("p", { class: "meta", text: `Positions ${fmt(start)} to ${fmt(end)} (end excluded) of a ${kind} sequence of ${fmt(n)} symbols` +
+        (trusted ? ", whose id is the one you trust." : ".") }),
+      ideogram(n, [], [], [start, end], `range ${start} to ${end} of ${n}`),
+      el("div", { class: "scale" }, el("span", { text: "0" }), el("span", { text: fmt(n) })),
+      el("dl", {},
+        ...idRow("Sequence id", proof.id),
+        el("dt", { text: "Proof size" }),
+        el("dd", {}, el("span", { class: "val", text: `${fmt(size)} bytes: ${nodes.length} node${nodes.length === 1 ? "" : "s"}, ${leaves.length} lea${leaves.length === 1 ? "f" : "ves"}` }))),
+      res.text.length ? coloredLetters(res.text, prof.id) : el("p", { class: "none", text: "The range is empty." }));
+  }
+
+  function makeProof() {
+    if (!lastTree) return;
+    const t = lastTree.tree;
+    const a = Math.floor(t.n / 3), b = Math.min(t.n, a + 120);
+    $("proof").value = JSON.stringify(G.prove(t, a, b), null, 1);
+    $("trusted").value = G.toHex(t.id);
+    verify();
+  }
+
+  // ---------------------------------------------------------------- wiring
+  function dropZone(area, onBytes) {
+    area.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      area.classList.add("drop");
+    });
+    area.addEventListener("dragleave", () => area.classList.remove("drop"));
+    area.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      area.classList.remove("drop");
+      const f = e.dataTransfer.files[0];
+      if (f) onBytes(f);
+    });
+  }
+
+  async function takeFasta(file) {
+    try {
+      const bytes = await readFile(file);
+      pendingBytes = bytes;     // ids come from the file's exact bytes until the text is edited
+      $("fasta").value = bytes.length > 200000
+        ? `(${file.name}: ${fmt(bytes.length)} bytes, not shown; type here to compute pasted FASTA instead)`
+        : new TextDecoder().decode(bytes);
+      computeIds();
+    } catch (e) {
+      $("ids-status").textContent = `Could not read ${file.name}: ${e.message}`;
+      $("ids-status").className = "status bad";
+    }
+  }
+
+  async function takeProof(file) {
+    $("proof").value = new TextDecoder().decode(await readFile(file));
+    verify();
+  }
+
+  $("compute").addEventListener("click", computeIds);
+  $("fasta").addEventListener("input", () => (pendingBytes = null));
+  $("example").addEventListener("click", () => {
+    pendingBytes = null;
+    $("fasta").value = EXAMPLE;
+    computeIds();
+  });
+  $("open-fasta").addEventListener("click", () => $("fasta-file").click());
+  $("fasta-file").addEventListener("change", (e) => e.target.files[0] && takeFasta(e.target.files[0]));
+  $("verify").addEventListener("click", verify);
+  $("make-proof").addEventListener("click", makeProof);
+  $("open-proof").addEventListener("click", () => $("proof-file").click());
+  $("proof-file").addEventListener("change", (e) => e.target.files[0] && takeProof(e.target.files[0]));
+  dropZone($("fasta"), takeFasta);
+  dropZone($("proof"), takeProof);
+  document.body.dataset.ready = "1";
+  if (new URLSearchParams(location.search).has("example")) {
+    $("fasta").value = EXAMPLE;
+    await computeIds();
+    makeProof();
+  }
+</script>
+</body>
+</html>

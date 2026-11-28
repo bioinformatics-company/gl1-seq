@@ -1,0 +1,2071 @@
+{
+ "A": {
+  "GRCh37 chr22 -> GRCh38 chr22": {
+   "certificate": {
+    "pieces": 4279,
+    "splice_s": 0.8720739400000639,
+    "certify_s": 0.7432361749999927,
+    "certificate_compact_bytes": 2026713,
+    "decode_s": 0.33170533899988186,
+    "verify_s": 0.8728442879998966,
+    "change_detection_s": 3.56991706399981,
+    "anchor_leaves": 7809,
+    "blocks": 333,
+    "bridged": 283,
+    "bridge_edits": 2229,
+    "literal_bases": 3471855,
+    "n_bases_by_reference": 13593832,
+    "method": "shared unique leaves (b16)"
+   },
+   "input_n": 51304566,
+   "output_n": 50818468,
+   "copied_output_bases": 47346613,
+   "literal_output_bases": 3471855,
+   "literal_output_N": 1151,
+   "output_N": 13746483,
+   "copied_output_nonN": 33601281,
+   "copied_fraction_of_nonN": 0.9063793319942269,
+   "input_bases_not_copied": 7093102,
+   "input_N_bases_not_copied": 5798500,
+   "contexts": {
+    "gap": {
+     "output_bases": 13738468,
+     "changed_bases": 45293,
+     "share_of_changes": 0.013045763719971024,
+     "share_of_output": 0.27034400171213346,
+     "enrichment_all_windows": 0.04825616117742593
+    },
+    "duplicated": {
+     "output_bases": 2200000,
+     "changed_bases": 800155,
+     "share_of_changes": 0.23046901440296325,
+     "share_of_output": 0.043291348334231566,
+     "enrichment_all_windows": 5.323673742467512,
+     "share_of_nongap_changes": 0.23351540115135813,
+     "share_of_nongap_output": 0.0593311758360302,
+     "enrichment": 3.9357959430419815
+    },
+    "unique": {
+     "output_bases": 34880000,
+     "changed_bases": 2626407,
+     "share_of_changes": 0.7564852218770657,
+     "share_of_output": 0.686364649953635,
+     "enrichment_all_windows": 1.1021622718013921,
+     "share_of_nongap_changes": 0.7664845988486418,
+     "share_of_nongap_output": 0.9406688241639698,
+     "enrichment": 0.8148293843264804
+    }
+   }
+  },
+  "GRCh37 chr21 -> GRCh38 chr21": {
+   "certificate": {
+    "pieces": 1935,
+    "splice_s": 1.3978122969999731,
+    "certify_s": 0.8984949029998006,
+    "certificate_compact_bytes": 2889082,
+    "decode_s": 0.553092038999921,
+    "verify_s": 1.1156176319998394,
+    "change_detection_s": 2.522050227999898,
+    "anchor_leaves": 7885,
+    "blocks": 556,
+    "bridged": 490,
+    "bridge_edits": 974,
+    "literal_bases": 5508693,
+    "n_bases_by_reference": 6060000,
+    "method": "shared unique leaves (b16)"
+   },
+   "input_n": 48129895,
+   "output_n": 46709983,
+   "copied_output_bases": 41201290,
+   "literal_output_bases": 5508693,
+   "literal_output_N": 1201,
+   "output_N": 6621364,
+   "copied_output_nonN": 34581127,
+   "copied_fraction_of_nonN": 0.8626170684502751,
+   "input_bases_not_copied": 8028654,
+   "input_N_bases_not_copied": 7502590,
+   "contexts": {
+    "gap": {
+     "output_bases": 6619983,
+     "changed_bases": 54348,
+     "share_of_changes": 0.009865861103532181,
+     "share_of_output": 0.14172522820228814,
+     "enrichment_all_windows": 0.0696125963505268
+    },
+    "duplicated": {
+     "output_bases": 5360000,
+     "changed_bases": 4493893,
+     "share_of_changes": 0.8157820738966575,
+     "share_of_output": 0.11475063050226329,
+     "enrichment_all_windows": 7.109172911085376,
+     "share_of_nongap_changes": 0.8239106620501637,
+     "share_of_nongap_output": 0.13369917685208282,
+     "enrichment": 6.1624213510431085
+    },
+    "unique": {
+     "output_bases": 34730000,
+     "changed_bases": 960452,
+     "share_of_changes": 0.1743520649998103,
+     "share_of_output": 0.7435241412954485,
+     "enrichment_all_windows": 0.2344941546834447,
+     "share_of_nongap_changes": 0.17608933794983633,
+     "share_of_nongap_output": 0.8663008231479172,
+     "enrichment": 0.20326580934088506
+    }
+   }
+  },
+  "GRCh38 chr21 -> CHM13 chr21": {
+   "certificate": {
+    "pieces": 134865,
+    "splice_s": 6.583133720000205,
+    "certify_s": 10.987898243000018,
+    "certificate_compact_bytes": 12233291,
+    "decode_s": 3.1391523820002476,
+    "verify_s": 8.21993069400014,
+    "change_detection_s": 97.3489701429997,
+    "alignments": 381,
+    "reverse_strand_skipped": 127,
+    "overlapping_skipped": 57,
+    "aligner_s": 96.907,
+    "literal_bases": 9392706,
+    "method": "minimap2 -x asm5 --eqx"
+   },
+   "input_n": 46709983,
+   "output_n": 45090682,
+   "copied_output_bases": 35697976,
+   "literal_output_bases": 9392706,
+   "literal_output_N": 0,
+   "output_N": 0,
+   "copied_output_nonN": 35697976,
+   "copied_fraction_of_nonN": 0.7916929710666164,
+   "input_bases_not_copied": 12523694,
+   "input_N_bases_not_copied": 6620000,
+   "contexts": {
+    "gap": {
+     "output_bases": 0,
+     "changed_bases": 0,
+     "share_of_changes": 0.0,
+     "share_of_output": 0.0,
+     "enrichment_all_windows": 0.0
+    },
+    "duplicated": {
+     "output_bases": 7040682,
+     "changed_bases": 4926055,
+     "share_of_changes": 0.5244553592968842,
+     "share_of_output": 0.15614494364933312,
+     "enrichment_all_windows": 3.358772606013388,
+     "share_of_nongap_changes": 0.5244553592968842,
+     "share_of_nongap_output": 0.15614494364933312,
+     "enrichment": 3.358772606013388
+    },
+    "unique": {
+     "output_bases": 38050000,
+     "changed_bases": 4466651,
+     "share_of_changes": 0.4755446407031158,
+     "share_of_output": 0.8438550563506668,
+     "enrichment_all_windows": 0.563538296208895,
+     "share_of_nongap_changes": 0.4755446407031158,
+     "share_of_nongap_output": 0.8438550563506668,
+     "enrichment": 0.563538296208895
+    }
+   }
+  }
+ },
+ "A_s": 198.8620179999998,
+ "B": {
+  "GRCh37 -> GRCh38 chr22, Ensembl 75 CDS intervals": {
+   "intervals": 5410,
+   "categories": {
+    "both, same place": 5299,
+    "both, different place": 0,
+    "CrossMap only, identical content": 66,
+    "CrossMap only, content differs": 20,
+    "CrossMap only, split or resized": 5,
+    "certified only": 11,
+    "neither": 9
+   },
+   "certified_s": 0.006878350999613758,
+   "crossmap_s": 0.569929785999193,
+   "content_differs_examples": [
+    {
+     "source": [
+      21330939,
+      21331055
+     ],
+     "crossmap": [
+      20976650,
+      20976766
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      22842094,
+      22843723
+     ],
+     "crossmap": [
+      22487769,
+      22489398
+     ],
+     "bases_differing": 3
+    },
+    {
+     "source": [
+      22868328,
+      22869954
+     ],
+     "crossmap": [
+      22514004,
+      22515630
+     ],
+     "bases_differing": 12
+    },
+    {
+     "source": [
+      22890491,
+      22891065
+     ],
+     "crossmap": [
+      22548069,
+      22548643
+     ],
+     "bases_differing": 3
+    },
+    {
+     "source": [
+      24300471,
+      24300645
+     ],
+     "crossmap": [
+      23958284,
+      23958458
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      24300513,
+      24300645
+     ],
+     "crossmap": [
+      23958326,
+      23958458
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      24302480,
+      24302568
+     ],
+     "crossmap": [
+      23960293,
+      23960381
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      24325061,
+      24325193
+     ],
+     "crossmap": [
+      23982870,
+      23983002
+     ],
+     "bases_differing": 2
+    },
+    {
+     "source": [
+      24325061,
+      24325235
+     ],
+     "crossmap": [
+      23982870,
+      23983044
+     ],
+     "bases_differing": 2
+    },
+    {
+     "source": [
+      24325587,
+      24325794
+     ],
+     "crossmap": [
+      23983396,
+      23983603
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      24459421,
+      24459609
+     ],
+     "crossmap": [
+      24062958,
+      24063146
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      24717255,
+      24718886
+     ],
+     "crossmap": [
+      24321287,
+      24322918
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      29727775,
+      29727905
+     ],
+     "crossmap": [
+      29331786,
+      29331916
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      36623452,
+      36624326
+     ],
+     "crossmap": [
+      36227406,
+      36228280
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      38506481,
+      38506532
+     ],
+     "crossmap": [
+      38110474,
+      38110525
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      39497241,
+      39497509
+     ],
+     "crossmap": [
+      39101236,
+      39101504
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      42522578,
+      42522754
+     ],
+     "crossmap": [
+      42126576,
+      42126752
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      42523843,
+      42523985
+     ],
+     "crossmap": [
+      42127841,
+      42127983
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      42525034,
+      42525187
+     ],
+     "crossmap": [
+      42129032,
+      42129185
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      45789513,
+      45789721
+     ],
+     "crossmap": [
+      45393633,
+      45393841
+     ],
+     "bases_differing": 1
+    }
+   ]
+  },
+  "GRCh38 -> GRCh37 chr21, RefSeq CDS intervals": {
+   "intervals": 2148,
+   "categories": {
+    "both, same place": 1991,
+    "both, different place": 0,
+    "CrossMap only, identical content": 7,
+    "CrossMap only, content differs": 9,
+    "CrossMap only, split or resized": 5,
+    "certified only": 33,
+    "neither": 103
+   },
+   "certified_s": 0.002666227999725379,
+   "crossmap_s": 0.7640133479999349,
+   "content_differs_examples": [
+    {
+     "source": [
+      14144622,
+      14144799
+     ],
+     "crossmap": [
+      15516943,
+      15517120
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      14602022,
+      14602099
+     ],
+     "crossmap": [
+      15974343,
+      15974420
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      28878191,
+      28878333
+     ],
+     "crossmap": [
+      30250513,
+      30250655
+     ],
+     "bases_differing": 2
+    },
+    {
+     "source": [
+      28885211,
+      28885345
+     ],
+     "crossmap": [
+      30257533,
+      30257667
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      30282167,
+      30282932
+     ],
+     "crossmap": [
+      31654485,
+      31655250
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      32793761,
+      32794421
+     ],
+     "crossmap": [
+      34166072,
+      34166732
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      34095198,
+      34097355
+     ],
+     "crossmap": [
+      35467497,
+      35469654
+     ],
+     "bases_differing": 2
+    },
+    {
+     "source": [
+      37072433,
+      37072587
+     ],
+     "crossmap": [
+      38444733,
+      38444887
+     ],
+     "bases_differing": 1
+    },
+    {
+     "source": [
+      44894970,
+      44895060
+     ],
+     "crossmap": [
+      46314885,
+      46314975
+     ],
+     "bases_differing": 1
+    }
+   ]
+  }
+ },
+ "B_s": 57.04364560799877,
+ "C": {
+  "chr22 four conditions": {
+   "transcripts_matched": 1508,
+   "genes_matched": 406,
+   "lift": {
+    "certified": 1462,
+    "CrossMap": 46,
+    "none": 0
+   },
+   "protein_differs": {
+    "transcripts": 134,
+    "genes": 72
+   },
+   "reference_only": {
+    "transcripts": 18,
+    "genes": 7
+   },
+   "annotation_only": {
+    "transcripts": 115,
+    "genes": 65
+   },
+   "both": {
+    "transcripts": 1,
+    "genes": 1
+   },
+   "undecided": {
+    "transcripts": 0,
+    "genes": 0
+   },
+   "fraction_of_discrepant_transcripts_resolved_by_matching_models": 0.8582089552238806,
+   "reference_driven": [
+    {
+     "id": "ENST00000249066",
+     "gene": "APOL2",
+     "aa": "I245V",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000302097",
+     "gene": "ZNF280A",
+     "aa": "K71N;N136S;Y137S;N246S;G249A;N278D;...",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000314328",
+     "gene": "SPECC1L",
+     "aa": "D301G",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000317368",
+     "gene": "AP1B1",
+     "aa": "T750A",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000348946",
+     "gene": "APOBEC3H",
+     "aa": "K140E",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000357450",
+     "gene": "SMC1B",
+     "aa": "F473V",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000357586",
+     "gene": "AP1B1",
+     "aa": "T777A",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000358502",
+     "gene": "APOL2",
+     "aa": "I245V",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000359033",
+     "gene": "CYP2D6",
+     "aa": "C245R;T435S",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000401756",
+     "gene": "APOBEC3H",
+     "aa": "K140E",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000404354",
+     "gene": "SMC1B",
+     "aa": "F473V",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000405198",
+     "gene": "AP1B1",
+     "aa": "T777A",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000421374",
+     "gene": "SPECC1L",
+     "aa": "D301G",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000421988",
+     "gene": "APOBEC3H",
+     "aa": "N140D",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000432560",
+     "gene": "AP1B1",
+     "aa": "T770A",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000437398",
+     "gene": "SPECC1L",
+     "aa": "D301G",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000442487",
+     "gene": "APOBEC3H",
+     "aa": "K140E",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000451256",
+     "gene": "APOL2",
+     "aa": "I357V",
+     "lift": "CrossMap"
+    },
+    {
+     "id": "ENST00000541492",
+     "gene": "SPECC1L",
+     "aa": "D301G",
+     "lift": "CrossMap"
+    }
+   ]
+  },
+  "chr21 GRCh38 vs GRCh37, RefSeq, adjudicated by CHM13": {
+   "transcripts": 479,
+   "genes": 219,
+   "lift": {
+    "certified": 433,
+    "CrossMap": 21,
+    "none": 25
+   },
+   "protein_differs": {
+    "transcripts": 15,
+    "genes": 7
+   },
+   "base_verdicts": {
+    "CHM13 has the GRCh38 allele": 18,
+    "neither context in CHM13": 2
+   },
+   "carried_to_chm13_as_proven_copies": {
+    "transcripts": 234,
+    "genes_all_transcripts": 110
+   },
+   "differences": [
+    {
+     "id": "NM_000211",
+     "gene": "ITGB2",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": false,
+     "aa": "Q354H",
+     "verdicts": [
+      {
+       "cds_offset": 1061,
+       "grch38": 44894991,
+       "grch37": 46314906,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001127491",
+     "gene": "ITGB2",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": false,
+     "aa": "Q354H",
+     "verdicts": [
+      {
+       "cds_offset": 1061,
+       "grch38": 44894991,
+       "grch37": 46314906,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001162495",
+     "gene": "C21orf62",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "F181L",
+     "verdicts": [
+      {
+       "cds_offset": 542,
+       "grch38": 32793878,
+       "grch37": 34166189,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001162496",
+     "gene": "C21orf62",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "F181L",
+     "verdicts": [
+      {
+       "cds_offset": 542,
+       "grch38": 32793878,
+       "grch37": 34166189,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001256579",
+     "gene": "LOC388813",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "N84D",
+     "verdicts": [
+      {
+       "cds_offset": 249,
+       "grch38": 14602087,
+       "grch37": 15974408,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001302998",
+     "gene": "LIPI",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "R421S",
+     "verdicts": [
+      {
+       "cds_offset": 1262,
+       "grch38": 14144654,
+       "grch37": 15516975,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001302999",
+     "gene": "LIPI",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "R391S",
+     "verdicts": [
+      {
+       "cds_offset": 1172,
+       "grch38": 14144654,
+       "grch37": 15516975,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001303000",
+     "gene": "LIPI",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "R415S",
+     "verdicts": [
+      {
+       "cds_offset": 1244,
+       "grch38": 14144654,
+       "grch37": 15516975,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_001303238",
+     "gene": "ITGB2",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": false,
+     "aa": "Q285H",
+     "verdicts": [
+      {
+       "cds_offset": 854,
+       "grch38": 44894991,
+       "grch37": 46314906,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_006933",
+     "gene": "SLC5A3",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "T50A;Q566K",
+     "verdicts": [
+      {
+       "cds_offset": 147,
+       "grch38": 34095345,
+       "grch37": 35467644,
+       "verdict": "CHM13 has the GRCh38 allele"
+      },
+      {
+       "cds_offset": 1695,
+       "grch38": 34096893,
+       "grch37": 35469192,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_013240",
+     "gene": "N6AMT1",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": false,
+     "aa": "N34D;K146R;K166R",
+     "verdicts": [
+      {
+       "cds_offset": 99,
+       "grch38": 28885245,
+       "grch37": 30257567,
+       "verdict": "neither context in CHM13"
+      },
+      {
+       "cds_offset": 436,
+       "grch38": 28878292,
+       "grch37": 30250614,
+       "verdict": "CHM13 has the GRCh38 allele"
+      },
+      {
+       "cds_offset": 496,
+       "grch38": 28878232,
+       "grch37": 30250554,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_019596",
+     "gene": "C21orf62",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "F181L",
+     "verdicts": [
+      {
+       "cds_offset": 542,
+       "grch38": 32793878,
+       "grch37": 34166189,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_153681",
+     "gene": "PIGP",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "A9T",
+     "verdicts": [
+      {
+       "cds_offset": 24,
+       "grch38": 37072562,
+       "grch37": 38444862,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_182749",
+     "gene": "N6AMT1",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": false,
+     "aa": "N34D;K118R;K138R",
+     "verdicts": [
+      {
+       "cds_offset": 99,
+       "grch38": 28885245,
+       "grch37": 30257567,
+       "verdict": "neither context in CHM13"
+      },
+      {
+       "cds_offset": 352,
+       "grch38": 28878292,
+       "grch37": 30250614,
+       "verdict": "CHM13 has the GRCh38 allele"
+      },
+      {
+       "cds_offset": 412,
+       "grch38": 28878232,
+       "grch37": 30250554,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    },
+    {
+     "id": "NM_198996",
+     "gene": "LIPI",
+     "lift": "CrossMap",
+     "differs": true,
+     "carried_to_chm13": true,
+     "aa": "R442S",
+     "verdicts": [
+      {
+       "cds_offset": 1325,
+       "grch38": 14144654,
+       "grch37": 15516975,
+       "verdict": "CHM13 has the GRCh38 allele"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "C_s": 969.0781242949997,
+ "D": {
+  "blocks": [
+   {
+    "start": 5010000,
+    "end": 5170000,
+    "kb": 160,
+    "mean_flag_fraction": 0.8760094428801288,
+    "partner_Mb_bins": [
+     [
+      44,
+      154022
+     ],
+     [
+      33,
+      13126
+     ],
+     [
+      36,
+      13030
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf33",
+     "ICOSLG",
+     "PWP2"
+    ]
+   },
+   {
+    "start": 5320000,
+    "end": 5350000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5488333333333334,
+    "partner_Mb_bins": [
+     [
+      7,
+      34450
+     ],
+     [
+      10,
+      10556
+     ],
+     [
+      11,
+      10090
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 5510000,
+    "end": 5540000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5442,
+    "partner_Mb_bins": [
+     [
+      6,
+      62592
+     ],
+     [
+      7,
+      62536
+     ],
+     [
+      5,
+      1323
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 5560000,
+    "end": 5610000,
+    "kb": 50,
+    "mean_flag_fraction": 0.666,
+    "partner_Mb_bins": [
+     [
+      7,
+      142598
+     ],
+     [
+      6,
+      69484
+     ],
+     [
+      17,
+      958
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 5680000,
+    "end": 5800000,
+    "kb": 120,
+    "mean_flag_fraction": 0.7670567915690866,
+    "partner_Mb_bins": [
+     [
+      8,
+      161957
+     ],
+     [
+      7,
+      140087
+     ],
+     [
+      5,
+      84098
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 5840000,
+    "end": 5920000,
+    "kb": 80,
+    "mean_flag_fraction": 0.764218870606724,
+    "partner_Mb_bins": [
+     [
+      8,
+      138093
+     ],
+     [
+      5,
+      73111
+     ],
+     [
+      7,
+      49925
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 5960000,
+    "end": 6170000,
+    "kb": 210,
+    "mean_flag_fraction": 0.9296962591128387,
+    "partner_Mb_bins": [
+     [
+      43,
+      198200
+     ],
+     [
+      36,
+      13229
+     ],
+     [
+      33,
+      12544
+     ]
+    ],
+    "genes_with_cds": [
+     "SIK1"
+    ]
+   },
+   {
+    "start": 6210000,
+    "end": 6260000,
+    "kb": 50,
+    "mean_flag_fraction": 0.6744820489048557,
+    "partner_Mb_bins": [
+     [
+      7,
+      139377
+     ],
+     [
+      5,
+      49525
+     ],
+     [
+      6,
+      18867
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 6280000,
+    "end": 6310000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5376666666666666,
+    "partner_Mb_bins": [
+     [
+      7,
+      62066
+     ],
+     [
+      6,
+      32122
+     ],
+     [
+      5,
+      31088
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 6330000,
+    "end": 6360000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5518333333333333,
+    "partner_Mb_bins": [
+     [
+      6,
+      34318
+     ],
+     [
+      5,
+      8672
+     ],
+     [
+      7,
+      8417
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 6420000,
+    "end": 6580000,
+    "kb": 160,
+    "mean_flag_fraction": 0.849840882567469,
+    "partner_Mb_bins": [
+     [
+      43,
+      154040
+     ],
+     [
+      33,
+      16421
+     ],
+     [
+      36,
+      16305
+     ]
+    ],
+    "genes_with_cds": [
+     "CBS",
+     "CRYAA",
+     "U2AF1"
+    ]
+   },
+   {
+    "start": 6630000,
+    "end": 6660000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5702764300505822,
+    "partner_Mb_bins": [
+     [
+      6,
+      36119
+     ],
+     [
+      5,
+      8592
+     ],
+     [
+      7,
+      8107
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 6680000,
+    "end": 6710000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5342333333333333,
+    "partner_Mb_bins": [
+     [
+      7,
+      61024
+     ],
+     [
+      6,
+      31080
+     ],
+     [
+      5,
+      30567
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 6720000,
+    "end": 6740000,
+    "kb": 20,
+    "mean_flag_fraction": 0.56099586922907,
+    "partner_Mb_bins": [
+     [
+      7,
+      41969
+     ],
+     [
+      6,
+      25578
+     ],
+     [
+      5,
+      20486
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 6790000,
+    "end": 6940000,
+    "kb": 150,
+    "mean_flag_fraction": 0.8867535689270933,
+    "partner_Mb_bins": [
+     [
+      13,
+      139102
+     ],
+     [
+      17,
+      8725
+     ],
+     [
+      36,
+      6302
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7020000,
+    "end": 7040000,
+    "kb": 20,
+    "mean_flag_fraction": 0.5425500000000001,
+    "partner_Mb_bins": [
+     [
+      6,
+      46902
+     ],
+     [
+      7,
+      26916
+     ],
+     [
+      5,
+      23464
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7050000,
+    "end": 7150000,
+    "kb": 100,
+    "mean_flag_fraction": 0.6605531929233361,
+    "partner_Mb_bins": [
+     [
+      7,
+      156163
+     ],
+     [
+      5,
+      114431
+     ],
+     [
+      6,
+      82790
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7390000,
+    "end": 7420000,
+    "kb": 30,
+    "mean_flag_fraction": 0.5346333333333333,
+    "partner_Mb_bins": [
+     [
+      6,
+      60077
+     ],
+     [
+      5,
+      30052
+     ],
+     [
+      7,
+      30047
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7430000,
+    "end": 7500000,
+    "kb": 70,
+    "mean_flag_fraction": 0.6226428571428572,
+    "partner_Mb_bins": [
+     [
+      7,
+      126034
+     ],
+     [
+      6,
+      86828
+     ],
+     [
+      5,
+      80413
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7550000,
+    "end": 7640000,
+    "kb": 90,
+    "mean_flag_fraction": 0.7540823149164532,
+    "partner_Mb_bins": [
+     [
+      5,
+      145080
+     ],
+     [
+      8,
+      116465
+     ],
+     [
+      7,
+      36582
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7650000,
+    "end": 7700000,
+    "kb": 50,
+    "mean_flag_fraction": 0.6640360043608613,
+    "partner_Mb_bins": [
+     [
+      7,
+      87567
+     ],
+     [
+      6,
+      51907
+     ],
+     [
+      5,
+      44473
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7740000,
+    "end": 7870000,
+    "kb": 130,
+    "mean_flag_fraction": 0.9059302817916991,
+    "partner_Mb_bins": [
+     [
+      34,
+      124407
+     ],
+     [
+      33,
+      10999
+     ],
+     [
+      36,
+      10911
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf140",
+     "SMIM11"
+    ]
+   },
+   {
+    "start": 8100000,
+    "end": 8200000,
+    "kb": 100,
+    "mean_flag_fraction": 0.7856200000000001,
+    "partner_Mb_bins": [
+     [
+      5,
+      167285
+     ],
+     [
+      7,
+      89232
+     ],
+     [
+      8,
+      73605
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 8310000,
+    "end": 8380000,
+    "kb": 70,
+    "mean_flag_fraction": 0.7980754663544453,
+    "partner_Mb_bins": [
+     [
+      5,
+      134582
+     ],
+     [
+      8,
+      70443
+     ],
+     [
+      7,
+      45382
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 13660000,
+    "end": 13800000,
+    "kb": 140,
+    "mean_flag_fraction": 0.8828642857142857,
+    "partner_Mb_bins": [
+     [
+      6,
+      132515
+     ],
+     [
+      17,
+      8696
+     ],
+     [
+      36,
+      5856
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 34370000,
+    "end": 34500000,
+    "kb": 130,
+    "mean_flag_fraction": 0.8477923076923075,
+    "partner_Mb_bins": [
+     [
+      7,
+      121393
+     ],
+     [
+      33,
+      12034
+     ],
+     [
+      36,
+      11946
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf140",
+     "KCNE1",
+     "KCNE2",
+     "SMIM11"
+    ]
+   },
+   {
+    "start": 43040000,
+    "end": 43190000,
+    "kb": 150,
+    "mean_flag_fraction": 0.85244,
+    "partner_Mb_bins": [
+     [
+      6,
+      144400
+     ],
+     [
+      36,
+      16345
+     ],
+     [
+      33,
+      16268
+     ]
+    ],
+    "genes_with_cds": [
+     "CBS",
+     "CRYAA",
+     "U2AF1"
+    ]
+   },
+   {
+    "start": 43380000,
+    "end": 43570000,
+    "kb": 190,
+    "mean_flag_fraction": 0.9346706877143658,
+    "partner_Mb_bins": [
+     [
+      6,
+      156569
+     ],
+     [
+      5,
+      33206
+     ],
+     [
+      36,
+      13116
+     ]
+    ],
+    "genes_with_cds": [
+     "HSF2BP",
+     "SIK1"
+    ]
+   },
+   {
+    "start": 44100000,
+    "end": 44250000,
+    "kb": 150,
+    "mean_flag_fraction": 0.8663799999999999,
+    "partner_Mb_bins": [
+     [
+      5,
+      140922
+     ],
+     [
+      33,
+      12487
+     ],
+     [
+      36,
+      12442
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf33",
+     "DNMT3L",
+     "ICOSLG",
+     "PWP2"
+    ]
+   }
+  ],
+  "with_distant_partner": [
+   {
+    "start": 5010000,
+    "end": 5170000,
+    "kb": 160,
+    "mean_flag_fraction": 0.8760094428801288,
+    "partner_Mb_bins": [
+     [
+      44,
+      154022
+     ],
+     [
+      33,
+      13126
+     ],
+     [
+      36,
+      13030
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf33",
+     "ICOSLG",
+     "PWP2"
+    ]
+   },
+   {
+    "start": 5960000,
+    "end": 6170000,
+    "kb": 210,
+    "mean_flag_fraction": 0.9296962591128387,
+    "partner_Mb_bins": [
+     [
+      43,
+      198200
+     ],
+     [
+      36,
+      13229
+     ],
+     [
+      33,
+      12544
+     ]
+    ],
+    "genes_with_cds": [
+     "SIK1"
+    ]
+   },
+   {
+    "start": 6420000,
+    "end": 6580000,
+    "kb": 160,
+    "mean_flag_fraction": 0.849840882567469,
+    "partner_Mb_bins": [
+     [
+      43,
+      154040
+     ],
+     [
+      33,
+      16421
+     ],
+     [
+      36,
+      16305
+     ]
+    ],
+    "genes_with_cds": [
+     "CBS",
+     "CRYAA",
+     "U2AF1"
+    ]
+   },
+   {
+    "start": 6790000,
+    "end": 6940000,
+    "kb": 150,
+    "mean_flag_fraction": 0.8867535689270933,
+    "partner_Mb_bins": [
+     [
+      13,
+      139102
+     ],
+     [
+      17,
+      8725
+     ],
+     [
+      36,
+      6302
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 7740000,
+    "end": 7870000,
+    "kb": 130,
+    "mean_flag_fraction": 0.9059302817916991,
+    "partner_Mb_bins": [
+     [
+      34,
+      124407
+     ],
+     [
+      33,
+      10999
+     ],
+     [
+      36,
+      10911
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf140",
+     "SMIM11"
+    ]
+   },
+   {
+    "start": 13660000,
+    "end": 13800000,
+    "kb": 140,
+    "mean_flag_fraction": 0.8828642857142857,
+    "partner_Mb_bins": [
+     [
+      6,
+      132515
+     ],
+     [
+      17,
+      8696
+     ],
+     [
+      36,
+      5856
+     ]
+    ],
+    "genes_with_cds": []
+   },
+   {
+    "start": 34370000,
+    "end": 34500000,
+    "kb": 130,
+    "mean_flag_fraction": 0.8477923076923075,
+    "partner_Mb_bins": [
+     [
+      7,
+      121393
+     ],
+     [
+      33,
+      12034
+     ],
+     [
+      36,
+      11946
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf140",
+     "KCNE1",
+     "KCNE2",
+     "SMIM11"
+    ]
+   },
+   {
+    "start": 43040000,
+    "end": 43190000,
+    "kb": 150,
+    "mean_flag_fraction": 0.85244,
+    "partner_Mb_bins": [
+     [
+      6,
+      144400
+     ],
+     [
+      36,
+      16345
+     ],
+     [
+      33,
+      16268
+     ]
+    ],
+    "genes_with_cds": [
+     "CBS",
+     "CRYAA",
+     "U2AF1"
+    ]
+   },
+   {
+    "start": 43380000,
+    "end": 43570000,
+    "kb": 190,
+    "mean_flag_fraction": 0.9346706877143658,
+    "partner_Mb_bins": [
+     [
+      6,
+      156569
+     ],
+     [
+      5,
+      33206
+     ],
+     [
+      36,
+      13116
+     ]
+    ],
+    "genes_with_cds": [
+     "HSF2BP",
+     "SIK1"
+    ]
+   },
+   {
+    "start": 44100000,
+    "end": 44250000,
+    "kb": 150,
+    "mean_flag_fraction": 0.8663799999999999,
+    "partner_Mb_bins": [
+     [
+      5,
+      140922
+     ],
+     [
+      33,
+      12487
+     ],
+     [
+      36,
+      12442
+     ]
+    ],
+    "genes_with_cds": [
+     "C21orf33",
+     "DNMT3L",
+     "ICOSLG",
+     "PWP2"
+    ]
+   }
+  ],
+  "masks_used_by_b19": [
+   [
+    5009999,
+    5166246
+   ],
+   [
+    5966592,
+    6161371
+   ],
+   [
+    6427258,
+    6580181
+   ],
+   [
+    6789000,
+    6934000
+   ],
+   [
+    7744000,
+    7866000
+   ]
+  ]
+ },
+ "D_s": 338.4347177119989,
+ "E": {
+  "certificate": {
+   "pieces": 134865,
+   "splice_s": 6.583133720000205,
+   "certify_s": 10.987898243000018,
+   "certificate_compact_bytes": 12233291,
+   "decode_s": 3.1391523820002476,
+   "verify_s": 8.21993069400014,
+   "change_detection_s": 97.3489701429997,
+   "alignments": 381,
+   "reverse_strand_skipped": 127,
+   "overlapping_skipped": 57,
+   "aligner_s": 96.907,
+   "literal_bases": 9392706,
+   "method": "minimap2 -x asm5 --eqx"
+  },
+  "transcripts_carried": 234,
+  "transcripts": 479,
+  "semantics": {
+   "protein/1": {
+    "semantics": "protein/1",
+    "pairs": 234,
+    "check_s": 0.005413228000179515,
+    "touched_kmers": null,
+    "symbols_read_for_touched": 0,
+    "full_recompute_s": 0.12609529799965458,
+    "recompute_refused_s": 6.968100024096202e-05,
+    "evaluated": 234,
+    "reused": 234,
+    "wrong_reuse": 0,
+    "refused_changed": 0,
+    "refused_unchanged": 0,
+    "reasons": {
+     "reused": 234
+    },
+    "reuse_recall": 1.0
+   },
+   "promoter/1": {
+    "semantics": "promoter/1",
+    "pairs": 234,
+    "check_s": 0.0011430859999563836,
+    "touched_kmers": null,
+    "symbols_read_for_touched": 0,
+    "full_recompute_s": 0.005664318000071944,
+    "recompute_refused_s": 0.0030347470001288457,
+    "evaluated": 234,
+    "reused": 105,
+    "wrong_reuse": 0,
+    "refused_changed": 123,
+    "refused_unchanged": 6,
+    "reasons": {
+     "footprint not a proven copy": 129,
+     "reused": 105
+    },
+    "reuse_recall": 0.9459459459459459
+   },
+   "uniq/1": {
+    "semantics": "uniq/1",
+    "pairs": 234,
+    "check_s": 39.426397074000306,
+    "touched_kmers": 9520014,
+    "symbols_read_for_touched": 28567323,
+    "full_index_s": 8.897821882999779,
+    "index_bytes": 449869716,
+    "full_recompute_s": 9.081688748000033,
+    "recompute_refused_s": 0.07117856400009259,
+    "incremental_recompute_exact": true,
+    "evaluated": 234,
+    "reused": 195,
+    "wrong_reuse": 0,
+    "refused_changed": 13,
+    "refused_unchanged": 26,
+    "reasons": {
+     "reused": 195,
+     "footprint not a proven copy": 22,
+     "a k-mer of the footprint is touched": 17
+    },
+    "reuse_recall": 0.8823529411764706
+   }
+  },
+  "uniqueness_changed": {
+   "transcripts": 13,
+   "genes": [
+    "C21orf140",
+    "DNMT3L",
+    "HSF2BP",
+    "ICOSLG",
+    "KRTAP10-12",
+    "KRTAP12-1",
+    "KRTAP21-2",
+    "SMIM11",
+    "TRAPPC10",
+    "U2AF1"
+   ],
+   "more_unique_in_chm13": 13,
+   "less_unique_in_chm13": 0,
+   "rows": [
+    {
+     "id": "NM_001025203",
+     "gene": "U2AF1",
+     "unique_grch38": 0,
+     "unique_chm13": 723,
+     "positions": 723
+    },
+    {
+     "id": "NM_001025204_1",
+     "gene": "U2AF1",
+     "unique_grch38": 0,
+     "unique_chm13": 504,
+     "positions": 504
+    },
+    {
+     "id": "NM_001282537",
+     "gene": "C21orf140",
+     "unique_grch38": 0,
+     "unique_chm13": 756,
+     "positions": 756
+    },
+    {
+     "id": "NM_001283051",
+     "gene": "ICOSLG",
+     "unique_grch38": 0,
+     "unique_chm13": 558,
+     "positions": 558
+    },
+    {
+     "id": "NM_003274",
+     "gene": "TRAPPC10",
+     "unique_grch38": 3168,
+     "unique_chm13": 3780,
+     "positions": 3780
+    },
+    {
+     "id": "NM_006758_1",
+     "gene": "U2AF1",
+     "unique_grch38": 0,
+     "unique_chm13": 723,
+     "positions": 723
+    },
+    {
+     "id": "NM_007031",
+     "gene": "HSF2BP",
+     "unique_grch38": 796,
+     "unique_chm13": 1005,
+     "positions": 1005
+    },
+    {
+     "id": "NM_013369",
+     "gene": "DNMT3L",
+     "unique_grch38": 693,
+     "unique_chm13": 1164,
+     "positions": 1164
+    },
+    {
+     "id": "NM_058182_1",
+     "gene": "SMIM11",
+     "unique_grch38": 0,
+     "unique_chm13": 177,
+     "positions": 177
+    },
+    {
+     "id": "NM_175867",
+     "gene": "DNMT3L",
+     "unique_grch38": 693,
+     "unique_chm13": 1161,
+     "positions": 1161
+    },
+    {
+     "id": "NM_181617",
+     "gene": "KRTAP21-2",
+     "unique_grch38": 247,
+     "unique_chm13": 248,
+     "positions": 252
+    },
+    {
+     "id": "NM_181686",
+     "gene": "KRTAP12-1",
+     "unique_grch38": 242,
+     "unique_chm13": 260,
+     "positions": 291
+    },
+    {
+     "id": "NM_198699",
+     "gene": "KRTAP10-12",
+     "unique_grch38": 356,
+     "unique_chm13": 369,
+     "positions": 738
+    }
+   ]
+  }
+ },
+ "E_s": 84.16942275600013
+}

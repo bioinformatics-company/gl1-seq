@@ -1,0 +1,151 @@
+{
+ "model": {
+  "nuc leaf": {
+   "mean": 4074.3,
+   "P(cut at Lmax)": 0.00673
+  },
+  "aa leaf": {
+   "mean": 3993.2,
+   "P(cut at Lmax)": 0.04975
+  },
+  "node fanout": 18.69
+ },
+ "random DNA 20 Mb": {
+  "leaves": 4831,
+  "mean": 4140.5,
+  "sd": 3057.5,
+  "p5": 1178,
+  "median": 3156,
+  "p95": 10642,
+  "cut at Lmax (%)": 0.81,
+  "mean fanout": 19.32,
+  "depth": 3
+ },
+ "chr21": {
+  "leaves": 10709,
+  "mean": 4361.0,
+  "sd": 3763.2,
+  "p5": 1192,
+  "median": 3022,
+  "p95": 14482,
+  "cut at Lmax (%)": 4.45,
+  "mean fanout": 19.08,
+  "depth": 4
+ },
+ "chr21 edit locality": {
+  "edits": 400,
+  "new leaves per edit (mean)": 1.055,
+  "new leaves per edit (max)": 3,
+  "new objects per edit (mean)": 5.26,
+  "old leaves re-cut per edit (mean)": 4.76,
+  "old leaves re-cut per edit (max)": 301,
+  "incremental edit ms (median)": 1.72,
+  "incremental edit ms (mean)": 3.96,
+  "incremental edit ms (max)": 170.1,
+  "N runs >= 1 kb: bases (%)": 14.17,
+  "edits outside N runs": {
+   "edits": 336,
+   "new leaves per edit (mean)": 1.015,
+   "new leaves per edit (max)": 2,
+   "new objects per edit (mean)": 5.22,
+   "old leaves re-cut per edit (mean)": 1.01,
+   "old leaves re-cut per edit (max)": 2,
+   "incremental edit ms (median)": 1.69,
+   "incremental edit ms (mean)": 1.9,
+   "incremental edit ms (max)": 6.4,
+   "SNVs: new leaves per edit (mean)": 1.005,
+   "indels: new leaves per edit (mean)": 1.034
+  },
+  "edits inside N runs": {
+   "edits": 64,
+   "new leaves per edit (mean)": 1.266,
+   "new leaves per edit (max)": 3,
+   "new objects per edit (mean)": 5.48,
+   "old leaves re-cut per edit (mean)": 24.45,
+   "old leaves re-cut per edit (max)": 301,
+   "incremental edit ms (median)": 1.98,
+   "incremental edit ms (mean)": 14.81,
+   "incremental edit ms (max)": 170.1
+  }
+ },
+ "chr21 centromeric satellite": {
+  "region": {
+   "span": [
+    10900000,
+    12950000
+   ],
+   "distinct 20-mers (%)": 8.9,
+   "leaves": 860,
+   "mean leaf": 2380.1,
+   "Lmax cuts (%)": 2.6
+  },
+  "edit locality": {
+   "edits": 300,
+   "new leaves per edit (mean)": 1.127,
+   "new leaves per edit (max)": 6,
+   "new objects per edit (mean)": 5.35,
+   "old leaves re-cut per edit (mean)": 1.17,
+   "old leaves re-cut per edit (max)": 6,
+   "incremental edit ms (median)": 1.99,
+   "incremental edit ms (mean)": 2.15,
+   "incremental edit ms (max)": 6.8,
+   "N runs >= 1 kb: bases (%)": 14.17,
+   "edits outside N runs": {
+    "edits": 290,
+    "new leaves per edit (mean)": 1.124,
+    "new leaves per edit (max)": 6,
+    "new objects per edit (mean)": 5.34,
+    "old leaves re-cut per edit (mean)": 1.15,
+    "old leaves re-cut per edit (max)": 6,
+    "incremental edit ms (median)": 1.96,
+    "incremental edit ms (mean)": 2.11,
+    "incremental edit ms (max)": 6.8,
+    "SNVs: new leaves per edit (mean)": 1.005,
+    "indels: new leaves per edit (mean)": 1.361
+   },
+   "edits inside N runs": {
+    "edits": 10,
+    "new leaves per edit (mean)": 1.2,
+    "new leaves per edit (max)": 2,
+    "new objects per edit (mean)": 5.6,
+    "old leaves re-cut per edit (mean)": 1.8,
+    "old leaves re-cut per edit (max)": 4,
+    "incremental edit ms (median)": 2.8,
+    "incremental edit ms (mean)": 3.13,
+    "incremental edit ms (max)": 5.5
+   }
+  }
+ },
+ "chr21 batch of 1000 SNVs": {
+  "SNVs": 1000,
+  "incremental s": 0.52,
+  "rebuild s": 5.45,
+  "identical id": true
+ },
+ "chr21 soft-mask layer under indels": {
+  "indels": 50,
+  "mask runs": 48677,
+  "absolute records rewritten (mean)": 29175,
+  "absolute objects rewritten (mean)": 1663,
+  "gap-encoded records rewritten (mean)": 1,
+  "gap-encoded objects rewritten (mean)": 5.08,
+  "gap-encoded layer bytes": 374795,
+  "gap-encoded + subtree spans, layer bytes": 397291,
+  "leaf-aligned records rewritten (mean)": 1.04,
+  "leaf-aligned objects rewritten (mean)": 3.94,
+  "absolute layer bytes": 604206,
+  "leaf-aligned layer bytes": 263067
+ },
+ "chr21 full rebuild ms": 5740,
+ "history independence": {
+  "trials": 20,
+  "edits": 60,
+  "indels": 37,
+  "identical ids": 20
+ },
+ "human proteome": {
+  "proteins": 20610,
+  "single-leaf proteins (%)": 97.92,
+  "longest": 34350
+ }
+}

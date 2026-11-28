@@ -1,0 +1,43 @@
+name: Specification change
+description: A change to identifiers, objects, proofs or SPEC.md.
+labels: ["specification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Changes to the specification follow [GOVERNANCE.md](https://github.com/bioinformatics-company/gl1-seq/blob/main/GOVERNANCE.md):
+        a proposal stays open for comment for at least 14 days, and an accepted change lands with its
+        conformance vectors and the same values from every implementation.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What the change makes possible, or what it fixes, and for whom.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change to SPEC.md
+      description: The exact text, or a diff, with the sections it touches.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Which identifiers, objects or proofs of earlier versions it changes, if any, and how a reader tells the versions apart.
+    validations:
+      required: true
+  - type: textarea
+    id: vectors
+    attributes:
+      label: Conformance vectors
+      description: The cases to add to tests/vectors/, accepted and rejected.
+    validations:
+      required: true
+  - type: textarea
+    id: implementations
+    attributes:
+      label: Implementations
+      description: What changes in the Python package, the Go, C++ and JavaScript ports, the contracts and the engine.

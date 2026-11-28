@@ -1,0 +1,462 @@
+{
+ "updates": {
+  "U2AF1 correction": {
+   "info": {
+    "masked_bases": 152923,
+    "certificate": {
+     "pieces": 3,
+     "splice_s": 0.01089633200172102,
+     "certify_s": 0.006831713999417843,
+     "certificate_compact_bytes": 55433,
+     "decode_s": 0.007552972001576563,
+     "verify_s": 0.015384049998829141
+    },
+    "certify_build_and_write_s": 8.169077847000153
+   },
+   "NA19401": {
+    "full_map_s": 0.5504965489999449,
+    "decide_s": 0.3598699510002916,
+    "pairs": 4703,
+    "pairs_reused": 3969,
+    "pairs_remapped": 734,
+    "fraction_reused": 0.8439294067616415,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 146190,
+    "with_exemption": {
+     "decide_s": 0.4689845460015931,
+     "pairs_reused": 3984,
+     "pairs_remapped": 719,
+     "block_set": 146187,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 0.42678195199914626,
+    "alignments": {
+     "pairs_whose_alignment_changed": 66,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 668,
+     "pairs_reused_with_exemption": 3984,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 0.024231012001109775,
+    "full_call_s": 0.5189951909997035,
+    "region_call_s": 0.4025669030015706,
+    "calls": {
+     "regions": 5,
+     "region_bases": 166103,
+     "fraction_replaced": 0.0035560492496860894,
+     "computed_bases_with_guard": 183111,
+     "fraction_computed": 0.00392016841453357,
+     "records_full": 36,
+     "records_kept": 23,
+     "records_recomputed": 13,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   },
+   "NA12878": {
+    "full_map_s": 0.5020845729995926,
+    "decide_s": 0.2988530670008913,
+    "pairs": 4693,
+    "pairs_reused": 3989,
+    "pairs_remapped": 704,
+    "fraction_reused": 0.8499893458342211,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 146190,
+    "with_exemption": {
+     "decide_s": 0.3165375140015385,
+     "pairs_reused": 4002,
+     "pairs_remapped": 691,
+     "block_set": 146187,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 0.40645094999854336,
+    "alignments": {
+     "pairs_whose_alignment_changed": 53,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 651,
+     "pairs_reused_with_exemption": 4002,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 0.023052846001519356,
+    "full_call_s": 0.5050105279988202,
+    "region_call_s": 0.36025971799972467,
+    "calls": {
+     "regions": 6,
+     "region_bases": 167768,
+     "fraction_replaced": 0.0035916947347208413,
+     "computed_bases_with_guard": 191768,
+     "fraction_computed": 0.004105503528014557,
+     "records_full": 12,
+     "records_kept": 8,
+     "records_recomputed": 4,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   },
+   "simulated": {
+    "full_map_s": 214.98005609400207,
+    "decide_s": 39.65748452900152,
+    "pairs": 1965868,
+    "pairs_reused": 1537414,
+    "pairs_remapped": 428454,
+    "fraction_reused": 0.7820535254655958,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 146190,
+    "with_exemption": {
+     "decide_s": 39.76504599400141,
+     "pairs_reused": 1545511,
+     "pairs_remapped": 420357,
+     "block_set": 146187,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 46.85384116900241,
+    "alignments": {
+     "pairs_whose_alignment_changed": 19645,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 408809,
+     "pairs_reused_with_exemption": 1545511,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 23.223734477996913,
+    "full_call_s": 206.67259978999937,
+    "region_call_s": 39.472379267997894,
+    "calls": {
+     "regions": 1129,
+     "region_bases": 3578194,
+     "fraction_replaced": 0.07660448088795066,
+     "computed_bases_with_guard": 7673684,
+     "fraction_computed": 0.16428359650655408,
+     "records_full": 54298,
+     "records_kept": 48939,
+     "records_recomputed": 5359,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   }
+  },
+  "point corrections": {
+   "info": {
+    "substitutions": 1000,
+    "certificate": {
+     "pieces": 2001,
+     "splice_s": 0.4528250510011276,
+     "certify_s": 0.5072400339995511,
+     "certificate_compact_bytes": 1916441,
+     "decode_s": 0.15964994999740156,
+     "verify_s": 0.4422793539997656
+    },
+    "certify_build_and_write_s": 10.0347378760016
+   },
+   "NA19401": {
+    "full_map_s": 1.0946799529992859,
+    "decide_s": 4.901069597999594,
+    "pairs": 4703,
+    "pairs_reused": 3374,
+    "pairs_remapped": 1329,
+    "fraction_reused": 0.7174144163300021,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 3429080,
+    "with_exemption": {
+     "decide_s": 5.428013790999103,
+     "pairs_reused": 3374,
+     "pairs_remapped": 1329,
+     "block_set": 3429077,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 0.44021579599939287,
+    "alignments": {
+     "pairs_whose_alignment_changed": 31,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 1298,
+     "pairs_reused_with_exemption": 3374,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 0.03659763800169458,
+    "full_call_s": 0.5852263579981809,
+    "region_call_s": 0.2683669650032243,
+    "calls": {
+     "regions": 951,
+     "region_bases": 1955358,
+     "fraction_replaced": 0.04186167226821727,
+     "computed_bases_with_guard": 5585461,
+     "fraction_computed": 0.11957745734996307,
+     "records_full": 37,
+     "records_kept": 32,
+     "records_recomputed": 5,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   },
+   "NA12878": {
+    "full_map_s": 0.4957558499991137,
+    "decide_s": 5.034363351998763,
+    "pairs": 4693,
+    "pairs_reused": 3358,
+    "pairs_remapped": 1335,
+    "fraction_reused": 0.7155337737055188,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 3429080,
+    "with_exemption": {
+     "decide_s": 5.029253897999297,
+     "pairs_reused": 3358,
+     "pairs_remapped": 1335,
+     "block_set": 3429077,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 0.4865139809990069,
+    "alignments": {
+     "pairs_whose_alignment_changed": 29,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 1306,
+     "pairs_reused_with_exemption": 3358,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 0.04082395699879271,
+    "full_call_s": 0.507249864996993,
+    "region_call_s": 0.24420745499810437,
+    "calls": {
+     "regions": 953,
+     "region_bases": 1959327,
+     "fraction_replaced": 0.041946643397408216,
+     "computed_bases_with_guard": 5597430,
+     "fraction_computed": 0.11983369807691858,
+     "records_full": 13,
+     "records_kept": 12,
+     "records_recomputed": 1,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   },
+   "simulated": {
+    "full_map_s": 214.48818574899997,
+    "decide_s": 50.98532944500039,
+    "pairs": 1965868,
+    "pairs_reused": 1026501,
+    "pairs_remapped": 939367,
+    "fraction_reused": 0.5221617117731201,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 3429080,
+    "with_exemption": {
+     "decide_s": 53.60841106099542,
+     "pairs_reused": 1026501,
+     "pairs_remapped": 939367,
+     "block_set": 3429077,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 187.45104432500375,
+    "alignments": {
+     "pairs_whose_alignment_changed": 17520,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 921847,
+     "pairs_reused_with_exemption": 1026501,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 35.0553813239967,
+    "full_call_s": 204.07238810900162,
+    "region_call_s": 50.50282116499875,
+    "calls": {
+     "regions": 1438,
+     "region_bases": 5053886,
+     "fraction_replaced": 0.10819712779600027,
+     "computed_bases_with_guard": 9762808,
+     "fraction_computed": 0.20900902490159332,
+     "records_full": 55130,
+     "records_kept": 50049,
+     "records_recomputed": 5081,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   }
+  },
+  "major alleles": {
+   "info": {
+    "substitutions": 27013,
+    "gnomad_ref_mismatches_skipped": 0,
+    "certificate": {
+     "pieces": 53583,
+     "splice_s": 3.4209467050022795,
+     "certify_s": 4.952332062999631,
+     "certificate_compact_bytes": 8214694,
+     "decode_s": 1.2615158619992144,
+     "verify_s": 3.544782437998947
+    },
+    "certify_build_and_write_s": 22.672025345000293
+   },
+   "NA19401": {
+    "full_map_s": 0.8094688739984122,
+    "decide_s": 43.385105352997925,
+    "pairs": 4703,
+    "pairs_reused": 2677,
+    "pairs_remapped": 2026,
+    "fraction_reused": 0.5692111418243674,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 24378484,
+    "with_exemption": {
+     "decide_s": 47.2016777630015,
+     "pairs_reused": 2677,
+     "pairs_remapped": 2026,
+     "block_set": 24378481,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 0.5511445219999587,
+    "alignments": {
+     "pairs_whose_alignment_changed": 132,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 1894,
+     "pairs_reused_with_exemption": 2677,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 0.07233846100280061,
+    "full_call_s": 0.5346349840001494,
+    "region_call_s": 0.3844634339984623,
+    "calls": {
+     "regions": 4408,
+     "region_bases": 20438166,
+     "fraction_replaced": 0.43755455873319415,
+     "computed_bases_with_guard": 28900270,
+     "fraction_computed": 0.6187172022734412,
+     "records_full": 38,
+     "records_kept": 28,
+     "records_recomputed": 10,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   },
+   "NA12878": {
+    "full_map_s": 0.5306275929979165,
+    "decide_s": 42.57802282900229,
+    "pairs": 4693,
+    "pairs_reused": 2778,
+    "pairs_remapped": 1915,
+    "fraction_reused": 0.5919454506712124,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 24378484,
+    "with_exemption": {
+     "decide_s": 47.93289770699994,
+     "pairs_reused": 2778,
+     "pairs_remapped": 1915,
+     "block_set": 24378481,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 0.48609191899959114,
+    "alignments": {
+     "pairs_whose_alignment_changed": 123,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 1792,
+     "pairs_reused_with_exemption": 2778,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 0.07022757900267607,
+    "full_call_s": 0.4912866269987717,
+    "region_call_s": 0.3322313659991778,
+    "calls": {
+     "regions": 4407,
+     "region_bases": 20437737,
+     "fraction_replaced": 0.43754537440101404,
+     "computed_bases_with_guard": 28898016,
+     "fraction_computed": 0.618668947064271,
+     "records_full": 10,
+     "records_kept": 8,
+     "records_recomputed": 2,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   },
+   "simulated": {
+    "full_map_s": 211.49253655600478,
+    "decide_s": 127.01651203700021,
+    "pairs": 1965868,
+    "pairs_reused": 321423,
+    "pairs_remapped": 1644445,
+    "fraction_reused": 0.16350182209588843,
+    "semantics": "align/minimap2-sr/2",
+    "block_set": 24378484,
+    "with_exemption": {
+     "decide_s": 149.37850781900488,
+     "pairs_reused": 321423,
+     "pairs_remapped": 1644445,
+     "block_set": 24378481,
+     "semantics": "align/minimap2-sr/1"
+    },
+    "remap_s": 132.82400724000036,
+    "alignments": {
+     "pairs_whose_alignment_changed": 321739,
+     "reused_pairs_differing_from_full_remap": 0,
+     "remapped_pairs_differing_from_full_remap": 0,
+     "remapped_but_unchanged": 1322706,
+     "pairs_reused_with_exemption": 321423,
+     "reused_with_exemption_differing_from_full_remap": 0
+    },
+    "regions_s": 51.794125862994406,
+    "full_call_s": 208.60544749900146,
+    "region_call_s": 167.29554685499897,
+    "calls": {
+     "regions": 3149,
+     "region_bases": 25526544,
+     "fraction_replaced": 0.5464901153999564,
+     "computed_bases_with_guard": 32042890,
+     "fraction_computed": 0.6859966101893037,
+     "records_full": 44523,
+     "records_kept": 7830,
+     "records_recomputed": 36693,
+     "merged_equals_full_every_field": true,
+     "lines_differing_every_field": 0,
+     "lines_differing_without_z_scores": 0
+    }
+   }
+  }
+ },
+ "read_sets": {
+  "NA12878": {
+   "pairs_on_chr21": 4693,
+   "old_map_s": 0.543477195999003,
+   "old_call_s": 0.6199088899993512,
+   "old_calls": 12
+  },
+  "NA19401": {
+   "pairs_on_chr21": 4703,
+   "old_map_s": 0.9374284529985744,
+   "old_call_s": 0.5731920209982491,
+   "old_calls": 36
+  },
+  "simulated": {
+   "old_map_s": 211.05460398800278,
+   "old_call_s": 215.51031321399932,
+   "old_calls": 54223
+  }
+ },
+ "kmer_counts_s": 10.900883243000862,
+ "b20_update_exemption_ablation": {
+  "with exemption (max_occ 5,000)": {
+   "decide_s": 86.31127648399706,
+   "pairs": 1965868,
+   "pairs_reused": 1411639,
+   "pairs_remapped": 554229,
+   "block_set": 738422
+  },
+  "no exemption": {
+   "decide_s": 43.611740829001064,
+   "pairs": 1965868,
+   "pairs_reused": 1411258,
+   "pairs_remapped": 554610,
+   "block_set": 738425
+  }
+ },
+ "total_s": 3653.8445882119995
+}

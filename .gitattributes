@@ -1,0 +1,12 @@
+# Every file is kept byte for byte, with no end-of-line conversion on any platform: identifiers are
+# computed from bytes, and the tests read fixtures, vectors and records exactly as committed (one
+# fixture has CRLF line ends on purpose).
+* -text
+
+# Built and generated files: collapsed in diffs and left out of the language statistics.
+ui/dist/** linguist-generated
+genome/ui/dist/** linguist-generated
+genome/contracts/build/** linguist-generated
+pilot/contracts/build/** linguist-generated
+tests/vectors/** linguist-generated
+bench/results/** linguist-generated
